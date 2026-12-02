@@ -14,7 +14,7 @@
  *              If Hit@1 / Hit@3 does not collapse toward chance, the test is broken.
  */
 
-import { readFileSync } from 'node:fs';
+import { readFileSync, realpathSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { performance } from 'node:perf_hooks';
@@ -210,7 +210,7 @@ export function resolveAdapter(name) {
     case 'bad-control': return createBadControlAdapter();
     case 'cachly': return createCachlyAdapter();
     default:
-      throw new Error(`Unknown adapter "${name}". Available: none, claude-md, bm25, bad-control, cachly`);
+      throw new Error(`Unknown adapter "${name}". Available: all, none, claude-md, bm25, bad-control, cachly`);
   }
 }
 
@@ -236,14 +236,35 @@ function printReport(results) {
   }
 }
 
-const isMain = process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url;
-if (isMain) {
-  const args = process.argv.slice(2);
-  const idx = args.indexOf('--adapter');
-  const names = (idx > -1 && args[idx + 1] ? args[idx + 1] : 'none,claude-md,bm25')
+/** The offline baselines: no network, no key. "all" means exactly these. */
+export const LOCAL_BASELINES = ['none', 'claude-md', 'bm25'];
+
+/** Turns the value of --adapter into adapter names ("all" = the offline baselines). */
+export function adapterNames(spec) {
+  return (spec || 'all')
     .split(',')
     .map((s) => s.trim())
-    .filter(Boolean);
+    .filter(Boolean)
+    .flatMap((s) => (s === 'all' ? LOCAL_BASELINES : [s]));
+}
+
+/**
+ * True when this file is the program being run. Installed via npm, the command
+ * is a link (node_modules/.bin/engineering-memory-bench), so compare real paths.
+ */
+function runAsProgram() {
+  if (!process.argv[1]) return false;
+  try {
+    return pathToFileURL(realpathSync(process.argv[1])).href === pathToFileURL(realpathSync(fileURLToPath(import.meta.url))).href;
+  } catch {
+    return false;
+  }
+}
+
+if (runAsProgram()) {
+  const args = process.argv.slice(2);
+  const idx = args.indexOf('--adapter');
+  const names = adapterNames(idx > -1 ? args[idx + 1] : undefined);
   const permute = args.includes('--permute');
   const asJson = args.includes('--json');
 

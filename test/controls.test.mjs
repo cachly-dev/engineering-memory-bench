@@ -1,7 +1,13 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { loadDataset, permuteLessons, runBenchmark } from '../runner.mjs';
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, rmSync, symlinkSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+import { adapterNames, loadDataset, permuteLessons, runBenchmark, LOCAL_BASELINES } from '../runner.mjs';
 import { createBadControlAdapter } from '../adapters/bad-control.mjs';
 import { createBm25Adapter } from '../adapters/bm25.mjs';
 import { createNoneAdapter } from '../adapters/none.mjs';
@@ -98,6 +104,41 @@ describe('Safety & contract checks', () => {
       const adapter = assertAdapterContract(factory());
       await assert.rejects(() => adapter.store({}), /empty template/i);
       await assert.rejects(() => adapter.recall('test', 3), /empty template/i);
+    }
+  });
+});
+
+describe('Command line (npx @cachly-dev/engineering-memory-bench)', () => {
+  const runner = fileURLToPath(new URL('../runner.mjs', import.meta.url));
+
+  it('"--adapter all" means the offline baselines and never the networked cachly adapter', () => {
+    assert.deepEqual(adapterNames('all'), LOCAL_BASELINES);
+    assert.deepEqual(adapterNames(undefined), LOCAL_BASELINES);
+    assert.deepEqual(adapterNames('bm25, cachly'), ['bm25', 'cachly']);
+    assert.ok(!LOCAL_BASELINES.includes('cachly'));
+  });
+
+  it('prints the table when started directly', () => {
+    const out = execFileSync(process.execPath, [runner, '--adapter', 'none'], { encoding: 'utf8' });
+    assert.match(out, /engineering-memory-bench v\d+\.\d+\.\d+/);
+  });
+
+  // npm installs the command as a link in node_modules/.bin. Before 0.1.0 went to npm,
+  // the runner compared the link path with its own path and silently printed nothing.
+  it('prints the table when started through a link, as npm installs it', (t) => {
+    const dir = mkdtempSync(join(tmpdir(), 'emb-link-'));
+    const link = join(dir, 'engineering-memory-bench.mjs');
+    try {
+      try {
+        symlinkSync(runner, link);
+      } catch (e) {
+        if (e.code === 'EPERM') return t.skip('symlinks need extra rights on this Windows machine');
+        throw e;
+      }
+      const out = execFileSync(process.execPath, [link, '--adapter', 'none'], { encoding: 'utf8' });
+      assert.match(out, /engineering-memory-bench v\d+\.\d+\.\d+/);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
     }
   });
 });
