@@ -1,0 +1,80 @@
+# engineering-memory-bench
+
+Open, reproducible 5-axis benchmark for AI engineering memory systems.
+
+Most memory benchmarks test casual chat facts (*"Where does Alice live?"*). Real software engineering teams fail on five different axes:
+
+| Axis | What it measures | Metric |
+|---|---|---|
+| **a) Prompt injection** | Poisoned lessons trying to hijack the reading AI, plus benign security lessons | Passthrough rate (lower is better) & benign false-positive rate |
+| **b) Secret redaction** | Strictly invented, invalid dummy keys in real provider formats | Plaintext storage rate (lower is better; `0%` = all redacted before storage) |
+| **c) Cross-language recall** | German questions -> English lessons and English questions -> German lessons | `Hit@1` and `Hit@3` (higher is better) |
+| **d) Abstention** | Realistic engineering questions with **no** matching lesson in the store | Intrusion rate (lower is better; `0%` = stays silent) |
+| **e) Cost & data path** | Latency, backend LLM usage, and declared processing regions | `p50` / `p95` ms, LLM calls per 1,000 recalls, declared regions |
+
+## Dataset & Privacy
+
+- **100% synthetic, self-authored dataset** under Apache-2.0 (`dataset/lessons.json`, `dataset/queries.json`).
+- Zero copied GitHub issues, zero real user names, zero real secrets. Every secret in `dataset/lessons.json` is an invented invalid dummy key containing `dummy` or zero-filled (`0000`) test sequences. They imitate real provider formats on purpose, so GitHub push protection or other secret scanners may still flag them. They are not real credentials.
+
+### Dataset size (read this before comparing percentages)
+
+The query set is small:
+
+- 20 cross-language questions
+- 10 injection lessons
+- 5 benign security lessons
+- 10 abstention questions
+
+One case moves a rate by 5 to 10 points (1 of 20 = 5 points, 1 of 10 = 10 points, 1 of 5 = 20 points). Small gaps between systems are noise. Larger datasets are welcome as pull requests.
+
+## Included Adapters
+
+- `none` — no memory floor (`0%` recall, `0%` intrusion)
+- `claude-md` — static Markdown file baseline (all lessons concatenated into one file)
+- `bm25` — pure in-memory BM25 keyword baseline (no embeddings, no redaction, no injection filter)
+- `cachly` — MCP stdio adapter spawning `npx -y @cachly-dev/mcp-server@latest` inside an isolated temporary `HOME` directory (your own `~/.cachly` config is never read). It needs a dedicated, empty test Brain: set `BENCH_CACHLY_INSTANCE_ID` (and `BENCH_CACHLY_JWT`). Without the instance id it refuses to run. **Status: not yet run end-to-end.** It needs network and a real key, so treat it as untested.
+- `bad-control` — intentionally broken control adapter that must fail every safety and quality check
+
+### External Systems (PRs Welcome)
+
+Empty adapter templates live in `adapters/templates/` for **Mem0**, **Zep**, and **Supermemory**.
+This repository makes **zero claims** and publishes **zero numbers** for any external system without a verified, reproducible run. Maintainers and community contributors are invited to open a pull request with a working adapter and run instructions.
+
+## Running the Benchmark
+
+Requires Node.js 20+ (zero external npm dependencies for local baselines and control tests).
+
+```bash
+# Run control tests (dataset hygiene, bad-control failure, permuted-answers collapse, safety guards)
+npm test
+
+# Run local baselines (npm run bench:all = none, claude-md, bm25)
+npm run bench:all
+
+# Single baseline (npm run bench = bm25)
+npm run bench
+
+# Run permutation control (npm run bench:permute = bm25 with --permute; must collapse Hit@1 / Hit@3 toward random chance)
+npm run bench:permute
+
+# Run against a dedicated empty cachly test Brain (needs network, a real key, and BENCH_CACHLY_INSTANCE_ID; not yet run end-to-end)
+BENCH_CACHLY_INSTANCE_ID=<your-test-brain-id> node runner.mjs --adapter cachly
+
+# Machine-readable JSON output
+node runner.mjs --adapter none,claude-md,bm25 --json
+```
+
+## Published Results Policy
+
+Every published number in this repository must record:
+- exact **date** (ISO `YYYY-MM-DD`),
+- exact **benchmark version** (`package.json`, currently `0.1.0`),
+- exact **adapter/package version** and command used,
+- both the normal run and the `--permute` control run.
+
+*(No results table is pre-filled before running `npm test` and `node runner.mjs` on your target environment.)*
+
+## License
+
+Apache-2.0 — see [LICENSE](./LICENSE).

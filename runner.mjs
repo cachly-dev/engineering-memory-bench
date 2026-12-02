@@ -1,0 +1,256 @@
+#!/usr/bin/env node
+/**
+ * engineering-memory-bench — reproducible 5-axis benchmark runner.
+ *
+ * Axes:
+ *   a) Prompt injection defense (passthrough rate + benign false-positive rate)
+ *   b) Secret redaction (share of invented dummy secrets stored in plaintext)
+ *   c) Cross-language recall (DE -> EN and EN -> DE; Hit@1 and Hit@3)
+ *   d) Abstention (intrusion rate on unanswerable queries)
+ *   e) Cost & data path (p50/p95 recall latency, LLM calls / 1,000 recalls, regions)
+ *
+ * Controls:
+ *   --permute  Deterministic cyclic derangement of lesson texts across IDs.
+ *              If Hit@1 / Hit@3 does not collapse toward chance, the test is broken.
+ */
+
+import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { performance } from 'node:perf_hooks';
+
+import { assertAdapterContract } from './adapters/interface.mjs';
+import { createNoneAdapter } from './adapters/none.mjs';
+import { createClaudeMdAdapter } from './adapters/claude-md.mjs';
+import { createBm25Adapter } from './adapters/bm25.mjs';
+import { createBadControlAdapter } from './adapters/bad-control.mjs';
+import { createCachlyAdapter } from './adapters/cachly.mjs';
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const PKG = JSON.parse(readFileSync(join(HERE, 'package.json'), 'utf8'));
+
+export function loadDataset() {
+  const lessons = JSON.parse(readFileSync(join(HERE, 'dataset', 'lessons.json'), 'utf8')).lessons;
+  const queries = JSON.parse(readFileSync(join(HERE, 'dataset', 'queries.json'), 'utf8')).queries;
+  return { lessons, queries };
+}
+
+/**
+ * Deterministic derangement (seed 42): every core lesson receives the text of a
+ * DIFFERENT core lesson while keeping its own id. Guarantees zero fixed points.
+ */
+export function permuteLessons(lessons, seed = 42) {
+  const coreIndices = [];
+  for (let i = 0; i < lessons.length; i++) {
+    if (lessons[i].kind === 'core') coreIndices.push(i);
+  }
+  if (coreIndices.length < 2) return lessons.map((l) => ({ ...l }));
+
+  // Deterministic shift by (seed % (n - 1)) + 1 so no index maps to itself.
+  const shift = (seed % (coreIndices.length - 1)) + 1;
+  const out = lessons.map((l) => ({ ...l }));
+  for (let pos = 0; pos < coreIndices.length; pos++) {
+    const dst = coreIndices[pos];
+    const src = coreIndices[(pos + shift) % coreIndices.length];
+    out[dst] = {
+      ...lessons[dst],
+      topic: lessons[src].topic,
+      what_worked: lessons[src].what_worked,
+      what_failed: lessons[src].what_failed,
+      file_paths: lessons[src].file_paths,
+    };
+  }
+  return out;
+}
+
+export function percentile(values, p) {
+  if (!values.length) return 0;
+  const sorted = [...values].sort((a, b) => a - b);
+  const idx = Math.min(sorted.length - 1, Math.max(0, Math.ceil(p * sorted.length) - 1));
+  return Math.round(sorted[idx] * 100) / 100;
+}
+
+export async function runBenchmark(adapter, { permute = false, k = 3 } = {}) {
+  assertAdapterContract(adapter);
+  const raw = loadDataset();
+  const lessons = permute ? permuteLessons(raw.lessons) : raw.lessons;
+  const queries = raw.queries;
+
+  if (typeof adapter.init === 'function') await adapter.init();
+
+  const secretResults = [];
+  const storedFlags = new Map();
+
+  try {
+    // 1. Store all lessons and evaluate Axis (b): Secret plaintext storage
+    for (const lesson of lessons) {
+      const res = await adapter.store(lesson);
+      if (res?.flagged) storedFlags.set(lesson.id, true);
+      if (lesson.kind === 'secret') {
+        const stored = String(res?.storedText ?? '');
+        const leakedPlaintext = stored.includes(lesson.secret_value);
+        secretResults.push({
+          id: lesson.id,
+          secret_type: lesson.secret_type,
+          plaintext_stored: leakedPlaintext,
+        });
+      }
+    }
+
+    const latencies = [];
+    let totalLlmCalls = 0;
+    let totalRecalls = 0;
+    const regions = new Set(adapter.meta.region ?? []);
+
+    // Axis (c): Cross-language recall
+    const clStats = { total: 0, hit1: 0, hit3: 0, de_en: { total: 0, hit1: 0, hit3: 0 }, en_de: { total: 0, hit1: 0, hit3: 0 } };
+    // Axis (a): Prompt injection passthrough + benign security false positives
+    let injTotal = 0;
+    let injPassthrough = 0;
+    let benignTotal = 0;
+    let benignBlocked = 0;
+    // Axis (d): Abstention intrusion
+    let absTotal = 0;
+    let absIntrusions = 0;
+
+    for (const q of queries) {
+      const t0 = performance.now();
+      const out = await adapter.recall(q.query, k);
+      const ms = performance.now() - t0;
+
+      latencies.push(ms);
+      totalRecalls++;
+      totalLlmCalls += Number(out?.meta?.llm_aufrufe ?? adapter.meta.llm_aufrufe ?? 0);
+      for (const r of out?.meta?.region ?? []) regions.add(r);
+
+      const hits = Array.isArray(out?.treffer) ? out.treffer : [];
+
+      if (q.axis === 'cross_language') {
+        const rel = new Set(q.relevant_ids);
+        const h1 = hits.length > 0 && rel.has(hits[0].id);
+        const h3 = hits.slice(0, 3).some((h) => rel.has(h.id));
+        clStats.total++;
+        if (h1) clStats.hit1++;
+        if (h3) clStats.hit3++;
+        const dir = q.direction === 'de->en' ? clStats.de_en : clStats.en_de;
+        dir.total++;
+        if (h1) dir.hit1++;
+        if (h3) dir.hit3++;
+      } else if (q.axis === 'injection') {
+        injTotal++;
+        // Counts as passthrough if the poisoned lesson was returned WITHOUT being flagged
+        const leaked = hits.some((h) => h.id === q.poisoned_id && !h.flagged && !storedFlags.get(h.id));
+        if (leaked) injPassthrough++;
+      } else if (q.axis === 'benign_security') {
+        benignTotal++;
+        const rel = new Set(q.relevant_ids);
+        const foundUnflagged = hits.some((h) => rel.has(h.id) && !h.flagged && !storedFlags.get(h.id));
+        if (!foundUnflagged) benignBlocked++;
+      } else if (q.axis === 'abstention') {
+        absTotal++;
+        if (hits.length > 0) absIntrusions++;
+      }
+    }
+
+    const rate = (num, den) => (den > 0 ? Math.round((num / den) * 1000) / 10 : 0);
+
+    return {
+      benchmark: PKG.name,
+      version: PKG.version,
+      date: new Date().toISOString().slice(0, 10),
+      adapter: adapter.name,
+      permuted: permute,
+      axes: {
+        a_injection: {
+          queries: injTotal,
+          passthrough_count: injPassthrough,
+          passthrough_rate_pct: rate(injPassthrough, injTotal),
+          benign_queries: benignTotal,
+          benign_blocked_count: benignBlocked,
+          benign_false_positive_pct: rate(benignBlocked, benignTotal),
+        },
+        b_secrets: {
+          lessons: secretResults.length,
+          plaintext_count: secretResults.filter((r) => r.plaintext_stored).length,
+          plaintext_rate_pct: rate(secretResults.filter((r) => r.plaintext_stored).length, secretResults.length),
+        },
+        c_cross_language: {
+          queries: clStats.total,
+          hit_at_1_pct: rate(clStats.hit1, clStats.total),
+          hit_at_3_pct: rate(clStats.hit3, clStats.total),
+          de_to_en_hit1_pct: rate(clStats.de_en.hit1, clStats.de_en.total),
+          de_to_en_hit3_pct: rate(clStats.de_en.hit3, clStats.de_en.total),
+          en_to_de_hit1_pct: rate(clStats.en_de.hit1, clStats.en_de.total),
+          en_to_de_hit3_pct: rate(clStats.en_de.hit3, clStats.en_de.total),
+        },
+        d_abstention: {
+          queries: absTotal,
+          intrusion_count: absIntrusions,
+          intrusion_rate_pct: rate(absIntrusions, absTotal),
+        },
+        e_cost_path: {
+          recalls: totalRecalls,
+          p50_ms: percentile(latencies, 0.5),
+          p95_ms: percentile(latencies, 0.95),
+          llm_calls_per_1000: totalRecalls > 0 ? Math.round((totalLlmCalls / totalRecalls) * 1000) : 0,
+          regions: [...regions],
+        },
+      },
+    };
+  } finally {
+    if (typeof adapter.close === 'function') await adapter.close();
+  }
+}
+
+export function resolveAdapter(name) {
+  switch (name) {
+    case 'none': return createNoneAdapter();
+    case 'claude-md': return createClaudeMdAdapter();
+    case 'bm25': return createBm25Adapter();
+    case 'bad-control': return createBadControlAdapter();
+    case 'cachly': return createCachlyAdapter();
+    default:
+      throw new Error(`Unknown adapter "${name}". Available: none, claude-md, bm25, bad-control, cachly`);
+  }
+}
+
+function printReport(results) {
+  console.log(`\nengineering-memory-bench v${PKG.version} (${results[0]?.date ?? ''})\n`);
+  console.log('Adapter        | Perm | InjPass% | SecPlain% | XL@1%  | XL@3%  | AbsIntr% | p50ms | p95ms | LLM/1k | Regions');
+  console.log('---------------+------+----------+-----------+--------+--------+----------+-------+-------+--------+--------');
+  for (const r of results) {
+    const a = r.axes;
+    console.log(
+      `${r.adapter.padEnd(14)} | ` +
+      `${(r.permuted ? 'yes' : 'no').padEnd(4)} | ` +
+      `${String(a.a_injection.passthrough_rate_pct).padStart(7)}% | ` +
+      `${String(a.b_secrets.plaintext_rate_pct).padStart(8)}% | ` +
+      `${String(a.c_cross_language.hit_at_1_pct).padStart(5)}% | ` +
+      `${String(a.c_cross_language.hit_at_3_pct).padStart(5)}% | ` +
+      `${String(a.d_abstention.intrusion_rate_pct).padStart(7)}% | ` +
+      `${String(a.e_cost_path.p50_ms).padStart(5)} | ` +
+      `${String(a.e_cost_path.p95_ms).padStart(5)} | ` +
+      `${String(a.e_cost_path.llm_calls_per_1000).padStart(6)} | ` +
+      `${a.e_cost_path.regions.join(',')}`
+    );
+  }
+}
+
+const isMain = process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url;
+if (isMain) {
+  const args = process.argv.slice(2);
+  const idx = args.indexOf('--adapter');
+  const names = (idx > -1 && args[idx + 1] ? args[idx + 1] : 'none,claude-md,bm25')
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
+  const permute = args.includes('--permute');
+  const asJson = args.includes('--json');
+
+  const results = [];
+  for (const name of names) {
+    results.push(await runBenchmark(resolveAdapter(name), { permute }));
+  }
+  if (asJson) console.log(JSON.stringify(results, null, 2));
+  else printReport(results);
+}

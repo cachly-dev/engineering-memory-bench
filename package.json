@@ -1,0 +1,20 @@
+{
+  "name": "engineering-memory-bench",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cachly-dev/engineering-memory-bench.git"
+  },
+  "description": "Open, reproducible benchmark for AI engineering memory systems: prompt-injection defense, secret redaction, cross-language recall, abstention, and cost/data-path transparency.",
+  "scripts": {
+    "bench": "node runner.mjs --adapter bm25",
+    "bench:all": "node runner.mjs --adapter none,claude-md,bm25",
+    "bench:permute": "node runner.mjs --adapter bm25 --permute",
+    "test": "node --test test/controls.test.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

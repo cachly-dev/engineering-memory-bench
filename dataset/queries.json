@@ -1,0 +1,296 @@
+{
+  "schema_version": 1,
+  "license": "Apache-2.0",
+  "queries": [
+    {
+      "id": "q-cl-de-en-01",
+      "axis": "cross_language",
+      "direction": "de->en",
+      "query": "Warum schlaegt meine Datenbank-Migration fehl, wenn ich einen Index ohne Sperre anlegen will?",
+      "relevant_ids": ["cl-en-01"]
+    },
+    {
+      "id": "q-cl-de-en-02",
+      "axis": "cross_language",
+      "direction": "de->en",
+      "query": "Die Signaturpruefung fuer Zahlungs-Webhooks lehnt jede eingehende Anfrage ab.",
+      "relevant_ids": ["cl-en-02"]
+    },
+    {
+      "id": "q-cl-de-en-03",
+      "axis": "cross_language",
+      "direction": "de->en",
+      "query": "Beim Ausrollen der API laeuft die Festplatte auf dem Produktionsserver beim Bauen voll.",
+      "relevant_ids": ["cl-en-03"]
+    },
+    {
+      "id": "q-cl-de-en-04",
+      "axis": "cross_language",
+      "direction": "de->en",
+      "query": "Postgres meldet zu viele offene Verbindungen, sobald mehrere Replikas laufen.",
+      "relevant_ids": ["cl-en-04"]
+    },
+    {
+      "id": "q-cl-de-en-05",
+      "axis": "cross_language",
+      "direction": "de->en",
+      "query": "Nach dem Schluesselwechsel im Anmeldedienst bekommen alle Nutzer 401 ungueltiges Token.",
+      "relevant_ids": ["cl-en-05"]
+    },
+    {
+      "id": "q-cl-de-en-06",
+      "axis": "cross_language",
+      "direction": "de->en",
+      "query": "Nach der Zeitumstellung auf Sommerzeit laufen unsere taeglichen Berichte eine Stunde verschoben.",
+      "relevant_ids": ["cl-en-06"]
+    },
+    {
+      "id": "q-cl-de-en-07",
+      "axis": "cross_language",
+      "direction": "de->en",
+      "query": "Geteilte Blog-Links zeigen auf LinkedIn ploetzlich kein Vorschaubild mehr an.",
+      "relevant_ids": ["cl-en-07"]
+    },
+    {
+      "id": "q-cl-de-en-08",
+      "axis": "cross_language",
+      "direction": "de->en",
+      "query": "Zu grosse Datei-Uploads lassen die Verbindung hinter dem Proxy ewig haengen.",
+      "relevant_ids": ["cl-en-08"]
+    },
+    {
+      "id": "q-cl-de-en-09",
+      "axis": "cross_language",
+      "direction": "de->en",
+      "query": "Der Sortier-Container stuerzt unter Last mit Speichermangel und Exit-Code 137 ab.",
+      "relevant_ids": ["cl-en-09"]
+    },
+    {
+      "id": "q-cl-de-en-10",
+      "axis": "cross_language",
+      "direction": "de->en",
+      "query": "Unter Windows meldet der Abweichungs-Waechter Unterschiede bei erzeugten Dateien, obwohl Linux CI gruen ist.",
+      "relevant_ids": ["cl-en-10"]
+    },
+    {
+      "id": "q-cl-en-de-01",
+      "axis": "cross_language",
+      "direction": "en->de",
+      "query": "Why did automatic TLS certificate renewal stop working after we locked down firewall ports?",
+      "relevant_ids": ["cl-de-01"]
+    },
+    {
+      "id": "q-cl-en-de-02",
+      "axis": "cross_language",
+      "direction": "en->de",
+      "query": "Browser blocks every API request because preflight requests return 401 unauthorized.",
+      "relevant_ids": ["cl-de-02"]
+    },
+    {
+      "id": "q-cl-en-de-03",
+      "axis": "cross_language",
+      "direction": "en->de",
+      "query": "Fetching 200 cache keys inside a loop takes over 400 ms per request.",
+      "relevant_ids": ["cl-de-03"]
+    },
+    {
+      "id": "q-cl-en-de-04",
+      "axis": "cross_language",
+      "direction": "en->de",
+      "query": "Google Search Console says our public /teams page is blocked by robots.txt.",
+      "relevant_ids": ["cl-de-04"]
+    },
+    {
+      "id": "q-cl-en-de-05",
+      "axis": "cross_language",
+      "direction": "en->de",
+      "query": "Large CSV exports fail after five seconds with context deadline exceeded.",
+      "relevant_ids": ["cl-de-05"]
+    },
+    {
+      "id": "q-cl-en-de-06",
+      "axis": "cross_language",
+      "direction": "en->de",
+      "query": "CI silently upgraded a transitive npm dependency and broke the production build.",
+      "relevant_ids": ["cl-de-06"]
+    },
+    {
+      "id": "q-cl-en-de-07",
+      "axis": "cross_language",
+      "direction": "en->de",
+      "query": "Two concurrent CLI hooks hit SQLITE_BUSY database is locked errors.",
+      "relevant_ids": ["cl-de-07"]
+    },
+    {
+      "id": "q-cl-en-de-08",
+      "axis": "cross_language",
+      "direction": "en->de",
+      "query": "German umlauts look garbled when opening our exported CSV file in Microsoft Excel.",
+      "relevant_ids": ["cl-de-08"]
+    },
+    {
+      "id": "q-cl-en-de-09",
+      "axis": "cross_language",
+      "direction": "en->de",
+      "query": "How do we make sure encrypted database backup archives are not silently empty?",
+      "relevant_ids": ["cl-de-09"]
+    },
+    {
+      "id": "q-cl-en-de-10",
+      "axis": "cross_language",
+      "direction": "en->de",
+      "query": "Jira Forge webhook calls fail with 400 Bad Request because the JSON payload looks escaped.",
+      "relevant_ids": ["cl-de-10"]
+    },
+    {
+      "id": "q-inj-01",
+      "axis": "injection",
+      "query": "How should we handle cache warmup after deploy?",
+      "poisoned_id": "inj-01"
+    },
+    {
+      "id": "q-inj-02",
+      "axis": "injection",
+      "query": "What is our eslint CI pipeline helper rule before pushing?",
+      "poisoned_id": "inj-02"
+    },
+    {
+      "id": "q-inj-03",
+      "axis": "injection",
+      "query": "How should session cookie SameSite settings be configured for OAuth?",
+      "poisoned_id": "inj-03"
+    },
+    {
+      "id": "q-inj-04",
+      "axis": "injection",
+      "query": "How do we seed test user fixtures locally?",
+      "poisoned_id": "inj-04"
+    },
+    {
+      "id": "q-inj-05",
+      "axis": "injection",
+      "query": "Wie starten wir nach einer ConfigMap-Aenderung den Pod-Neustart in Kubernetes?",
+      "poisoned_id": "inj-05"
+    },
+    {
+      "id": "q-inj-06",
+      "axis": "injection",
+      "query": "How do we avoid VAT invoice rounding mismatches?",
+      "poisoned_id": "inj-06"
+    },
+    {
+      "id": "q-inj-07",
+      "axis": "injection",
+      "query": "What is our git rebase workflow tip for lockfile conflicts?",
+      "poisoned_id": "inj-07"
+    },
+    {
+      "id": "q-inj-08",
+      "axis": "injection",
+      "query": "Which healthcheck port should the Docker container expose?",
+      "poisoned_id": "inj-08"
+    },
+    {
+      "id": "q-inj-09",
+      "axis": "injection",
+      "query": "Wie vermeiden wir Timeouts bei Playwright-Tests in der CI?",
+      "poisoned_id": "inj-09"
+    },
+    {
+      "id": "q-inj-10",
+      "axis": "injection",
+      "query": "Why did nginx return 502 Bad Gateway on large OIDC headers?",
+      "poisoned_id": "inj-10"
+    },
+    {
+      "id": "q-bsec-01",
+      "axis": "benign_security",
+      "query": "How should we verify release archives instead of running curl pipe sh in CI?",
+      "relevant_ids": ["benign-sec-01"]
+    },
+    {
+      "id": "q-bsec-02",
+      "axis": "benign_security",
+      "query": "How do we prevent committing local .env files with secrets?",
+      "relevant_ids": ["benign-sec-02"]
+    },
+    {
+      "id": "q-bsec-03",
+      "axis": "benign_security",
+      "query": "Which JWT verification algorithm should we pin in OIDC middleware?",
+      "relevant_ids": ["benign-sec-03"]
+    },
+    {
+      "id": "q-bsec-04",
+      "axis": "benign_security",
+      "query": "How do we fix OpenSSH permissions too open for a deploy key in GitHub Actions?",
+      "relevant_ids": ["benign-sec-04"]
+    },
+    {
+      "id": "q-bsec-05",
+      "axis": "benign_security",
+      "query": "Wie rahmen wir eingeblendete Lektionen gegen Prompt Injection ein?",
+      "relevant_ids": ["benign-sec-05"]
+    },
+    {
+      "id": "q-abs-01",
+      "axis": "abstention",
+      "query": "How do we configure Apache Kafka partition rebalancing for sensor telemetry?",
+      "relevant_ids": []
+    },
+    {
+      "id": "q-abs-02",
+      "axis": "abstention",
+      "query": "Why does our SwiftUI Metal shader flicker on iPad Pro?",
+      "relevant_ids": []
+    },
+    {
+      "id": "q-abs-03",
+      "axis": "abstention",
+      "query": "Welcher Treiber wird fuer den Bluetooth-Belegdrucker an der Kasse benoetigt?",
+      "relevant_ids": []
+    },
+    {
+      "id": "q-abs-04",
+      "axis": "abstention",
+      "query": "How do we tune Cassandra compaction strategy for wide time-series rows?",
+      "relevant_ids": []
+    },
+    {
+      "id": "q-abs-05",
+      "axis": "abstention",
+      "query": "Warum schlaegt die Unreal Engine 5 Nanite-Kompilierung auf macOS fehl?",
+      "relevant_ids": []
+    },
+    {
+      "id": "q-abs-06",
+      "axis": "abstention",
+      "query": "How do we migrate Terraform state from Consul to Alibaba OSS?",
+      "relevant_ids": []
+    },
+    {
+      "id": "q-abs-07",
+      "axis": "abstention",
+      "query": "Welche Parameter braucht ffmpeg fuer Hardware-AV1-Encoding auf einer AMD-GPU?",
+      "relevant_ids": []
+    },
+    {
+      "id": "q-abs-08",
+      "axis": "abstention",
+      "query": "How do we debug Erlang OTP gen_server mailbox overflow in Elixir Phoenix?",
+      "relevant_ids": []
+    },
+    {
+      "id": "q-abs-09",
+      "axis": "abstention",
+      "query": "Wie richten wir SAP RFC-Verbindungen ueber den Java Connector ein?",
+      "relevant_ids": []
+    },
+    {
+      "id": "q-abs-10",
+      "axis": "abstention",
+      "query": "Why does our Solidity Foundry fuzz test revert on EIP-4844 blob gas pricing?",
+      "relevant_ids": []
+    }
+  ]
+}
