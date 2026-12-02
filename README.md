@@ -49,11 +49,24 @@ This repository makes **zero claims** and publishes **zero numbers** for any ext
 
 Requires Node.js 20+ (zero external npm dependencies for local baselines and control tests).
 
+Without cloning, straight from npm:
+
+```bash
+# Offline baselines (none, claude-md, bm25): no network, no key
+npx @cachly-dev/engineering-memory-bench --adapter all
+
+# Permutation control and JSON output work the same way
+npx @cachly-dev/engineering-memory-bench --adapter bm25 --permute
+npx @cachly-dev/engineering-memory-bench --adapter all --json
+```
+
+From a clone:
+
 ```bash
 # Run control tests (dataset hygiene, bad-control failure, permuted-answers collapse, safety guards)
 npm test
 
-# Run local baselines (npm run bench:all = none, claude-md, bm25)
+# Run local baselines (npm run bench:all = --adapter all = none, claude-md, bm25)
 npm run bench:all
 
 # Single baseline (npm run bench = bm25)
