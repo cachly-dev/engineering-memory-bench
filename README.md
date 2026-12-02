@@ -1,8 +1,12 @@
 # engineering-memory-bench
 
-Open, reproducible 5-axis benchmark for AI engineering memory systems.
+**An open benchmark for team memory in AI coding tools, on the five things that hurt engineering teams: prompt injection, secret redaction, cross-language recall, abstention, and cost.**
 
-Most memory benchmarks test casual chat facts (*"Where does Alice live?"*). Real software engineering teams fail on five different axes:
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-yellow)](./LICENSE)
+
+Chat benchmarks such as LoCoMo ask conversational questions ("Where does Alice live?"). This one asks what a team memory does with a poisoned lesson, a leaked key or a German question about an English lesson. The data is synthetic and the adapters for Mem0, Zep and Supermemory are open for pull requests. For the LoCoMo and LongMemEval numbers and their method, see https://cachly.dev/docs/benchmark?utm_source=github&utm_medium=repo&utm_campaign=engineering-memory-bench
+
+Real software engineering teams fail on five axes:
 
 | Axis | What it measures | Metric |
 |---|---|---|
