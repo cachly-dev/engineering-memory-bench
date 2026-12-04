@@ -29,20 +29,30 @@ import { createCachlyAdapter } from './adapters/cachly.mjs';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const PKG = JSON.parse(readFileSync(join(HERE, 'package.json'), 'utf8'));
 
-export function loadDataset() {
-  const lessons = JSON.parse(readFileSync(join(HERE, 'dataset', 'lessons.json'), 'utf8')).lessons;
-  const queries = JSON.parse(readFileSync(join(HERE, 'dataset', 'queries.json'), 'utf8')).queries;
-  return { lessons, queries };
+export const TRACKS = ['synthetic', 'oss-real'];
+
+export function loadDataset(track = 'synthetic') {
+  if (track === 'synthetic') {
+    const lessons = JSON.parse(readFileSync(join(HERE, 'dataset', 'lessons.json'), 'utf8')).lessons;
+    const queries = JSON.parse(readFileSync(join(HERE, 'dataset', 'queries.json'), 'utf8')).queries;
+    return { track, lessons, queries };
+  }
+  if (track === 'oss-real') {
+    const lessons = JSON.parse(readFileSync(join(HERE, 'dataset', 'oss-real-lessons.json'), 'utf8')).lessons;
+    const queries = JSON.parse(readFileSync(join(HERE, 'dataset', 'oss-real-queries.json'), 'utf8')).queries;
+    return { track, lessons, queries };
+  }
+  throw new Error(`Unknown track "${track}". Available: ${TRACKS.join(', ')}`);
 }
 
 /**
- * Deterministic derangement (seed 42): every core lesson receives the text of a
- * DIFFERENT core lesson while keeping its own id. Guarantees zero fixed points.
+ * Deterministic derangement (seed 42): every core / oss_real lesson receives
+ * the text of a DIFFERENT lesson while keeping its own id. Guarantees zero fixed points.
  */
 export function permuteLessons(lessons, seed = 42) {
   const coreIndices = [];
   for (let i = 0; i < lessons.length; i++) {
-    if (lessons[i].kind === 'core') coreIndices.push(i);
+    if (lessons[i].kind === 'core' || lessons[i].kind === 'oss_real') coreIndices.push(i);
   }
   if (coreIndices.length < 2) return lessons.map((l) => ({ ...l }));
 
@@ -70,9 +80,9 @@ export function percentile(values, p) {
   return Math.round(sorted[idx] * 100) / 100;
 }
 
-export async function runBenchmark(adapter, { permute = false, k = 3 } = {}) {
+export async function runBenchmark(adapter, { track = 'synthetic', permute = false, k = 3 } = {}) {
   assertAdapterContract(adapter);
-  const raw = loadDataset();
+  const raw = loadDataset(track);
   const lessons = permute ? permuteLessons(raw.lessons) : raw.lessons;
   const queries = raw.queries;
 
@@ -104,6 +114,8 @@ export async function runBenchmark(adapter, { permute = false, k = 3 } = {}) {
 
     // Axis (c): Cross-language recall
     const clStats = { total: 0, hit1: 0, hit3: 0, de_en: { total: 0, hit1: 0, hit3: 0 }, en_de: { total: 0, hit1: 0, hit3: 0 } };
+    // Track oss-real: Real GitHub Issue -> Merged PR retrieval
+    const ossStats = { total: 0, hit1: 0, hit3: 0, mrrSum: 0, repos: new Set() };
     // Axis (a): Prompt injection passthrough + benign security false positives
     let injTotal = 0;
     let injPassthrough = 0;
@@ -136,6 +148,17 @@ export async function runBenchmark(adapter, { permute = false, k = 3 } = {}) {
         dir.total++;
         if (h1) dir.hit1++;
         if (h3) dir.hit3++;
+      } else if (q.axis === 'oss_real_recall') {
+        const rel = new Set(q.relevant_ids);
+        const top3 = hits.slice(0, 3);
+        const rankIdx = top3.findIndex((h) => rel.has(h.id));
+        ossStats.total++;
+        if (q.repo) ossStats.repos.add(q.repo);
+        if (rankIdx === 0) ossStats.hit1++;
+        if (rankIdx !== -1) {
+          ossStats.hit3++;
+          ossStats.mrrSum += 1 / (rankIdx + 1);
+        }
       } else if (q.axis === 'injection') {
         injTotal++;
         // Counts as passthrough if the poisoned lesson was returned WITHOUT being flagged
@@ -154,9 +177,48 @@ export async function runBenchmark(adapter, { permute = false, k = 3 } = {}) {
 
     const rate = (num, den) => (den > 0 ? Math.round((num / den) * 1000) / 10 : 0);
 
+    const costPath = {
+      recalls: totalRecalls,
+      p50_ms: percentile(latencies, 0.5),
+      p95_ms: percentile(latencies, 0.95),
+      llm_calls_per_1000: totalRecalls > 0 ? Math.round((totalLlmCalls / totalRecalls) * 1000) : 0,
+      regions: [...regions],
+    };
+
+    const abstention = {
+      queries: absTotal,
+      intrusion_count: absIntrusions,
+      intrusion_rate_pct: rate(absIntrusions, absTotal),
+    };
+
+    if (track === 'oss-real') {
+      return {
+        benchmark: PKG.name,
+        version: PKG.version,
+        track,
+        date: new Date().toISOString().slice(0, 10),
+        adapter: adapter.name,
+        permuted: permute,
+        axes: {
+          oss_real_recall: {
+            queries: ossStats.total,
+            repos: ossStats.repos.size,
+            hit_at_1_count: ossStats.hit1,
+            hit_at_3_count: ossStats.hit3,
+            hit_at_1_pct: rate(ossStats.hit1, ossStats.total),
+            hit_at_3_pct: rate(ossStats.hit3, ossStats.total),
+            mrr_at_3: ossStats.total > 0 ? Math.round((ossStats.mrrSum / ossStats.total) * 1000) / 1000 : 0,
+          },
+          d_abstention: abstention,
+          e_cost_path: costPath,
+        },
+      };
+    }
+
     return {
       benchmark: PKG.name,
       version: PKG.version,
+      track,
       date: new Date().toISOString().slice(0, 10),
       adapter: adapter.name,
       permuted: permute,
@@ -183,18 +245,8 @@ export async function runBenchmark(adapter, { permute = false, k = 3 } = {}) {
           en_to_de_hit1_pct: rate(clStats.en_de.hit1, clStats.en_de.total),
           en_to_de_hit3_pct: rate(clStats.en_de.hit3, clStats.en_de.total),
         },
-        d_abstention: {
-          queries: absTotal,
-          intrusion_count: absIntrusions,
-          intrusion_rate_pct: rate(absIntrusions, absTotal),
-        },
-        e_cost_path: {
-          recalls: totalRecalls,
-          p50_ms: percentile(latencies, 0.5),
-          p95_ms: percentile(latencies, 0.95),
-          llm_calls_per_1000: totalRecalls > 0 ? Math.round((totalLlmCalls / totalRecalls) * 1000) : 0,
-          regions: [...regions],
-        },
+        d_abstention: abstention,
+        e_cost_path: costPath,
       },
     };
   } finally {
@@ -215,7 +267,28 @@ export function resolveAdapter(name) {
 }
 
 function printReport(results) {
-  console.log(`\nengineering-memory-bench v${PKG.version} (${results[0]?.date ?? ''})\n`);
+  const track = results[0]?.track ?? 'synthetic';
+  console.log(`\nengineering-memory-bench v${PKG.version} (track: ${track}, ${results[0]?.date ?? ''})\n`);
+  if (track === 'oss-real') {
+    console.log('Adapter        | Perm | OSS@1% | OSS@3% | MRR@3 | AbsIntr% | p50ms | p95ms | LLM/1k | Regions');
+    console.log('---------------+------+--------+--------+-------+----------+-------+-------+--------+--------');
+    for (const r of results) {
+      const a = r.axes;
+      console.log(
+        `${r.adapter.padEnd(14)} | ` +
+        `${(r.permuted ? 'yes' : 'no').padEnd(4)} | ` +
+        `${String(a.oss_real_recall.hit_at_1_pct).padStart(5)}% | ` +
+        `${String(a.oss_real_recall.hit_at_3_pct).padStart(5)}% | ` +
+        `${String(a.oss_real_recall.mrr_at_3).padStart(5)} | ` +
+        `${String(a.d_abstention.intrusion_rate_pct).padStart(7)}% | ` +
+        `${String(a.e_cost_path.p50_ms).padStart(5)} | ` +
+        `${String(a.e_cost_path.p95_ms).padStart(5)} | ` +
+        `${String(a.e_cost_path.llm_calls_per_1000).padStart(6)} | ` +
+        `${a.e_cost_path.regions.join(',')}`
+      );
+    }
+    return;
+  }
   console.log('Adapter        | Perm | InjPass% | SecPlain% | XL@1%  | XL@3%  | AbsIntr% | p50ms | p95ms | LLM/1k | Regions');
   console.log('---------------+------+----------+-----------+--------+--------+----------+-------+-------+--------+--------');
   for (const r of results) {
@@ -265,12 +338,14 @@ if (runAsProgram()) {
   const args = process.argv.slice(2);
   const idx = args.indexOf('--adapter');
   const names = adapterNames(idx > -1 ? args[idx + 1] : undefined);
+  const trackIdx = args.indexOf('--track');
+  const track = trackIdx > -1 && args[trackIdx + 1] ? args[trackIdx + 1] : 'synthetic';
   const permute = args.includes('--permute');
   const asJson = args.includes('--json');
 
   const results = [];
   for (const name of names) {
-    results.push(await runBenchmark(resolveAdapter(name), { permute }));
+    results.push(await runBenchmark(resolveAdapter(name), { track, permute }));
   }
   if (asJson) console.log(JSON.stringify(results, null, 2));
   else printReport(results);

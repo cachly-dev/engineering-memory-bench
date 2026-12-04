@@ -1,6 +1,6 @@
 {
   "name": "@cachly-dev/engineering-memory-bench",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "license": "Apache-2.0",
   "repository": {
@@ -28,13 +28,16 @@
   "files": [
     "runner.mjs",
     "adapters/",
-    "dataset/"
+    "dataset/",
+    "scripts/"
   ],
   "scripts": {
     "bench": "node runner.mjs --adapter bm25",
     "bench:all": "node runner.mjs --adapter all",
     "bench:permute": "node runner.mjs --adapter bm25 --permute",
-    "test": "node --test test/controls.test.mjs"
+    "bench:oss": "node runner.mjs --track oss-real --adapter all",
+    "bench:oss:permute": "node runner.mjs --track oss-real --adapter bm25 --permute",
+    "test": "node --test test/controls.test.mjs test/oss-real.test.mjs"
   },
   "engines": {
     "node": ">=20.0.0"

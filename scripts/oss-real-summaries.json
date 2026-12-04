@@ -1,0 +1,1205 @@
+{
+ "note": "Short summaries in our own words (symptom, cause, fix) of merged open-source PRs, written 2026-12-04. No issue or PR text copied; checked: no run of 8 or more words shared with the original. Only the entries the dataset uses.",
+ "eintraege": [
+  {
+   "topic": "vite:pr-22357",
+   "symptom": "An esbuild plugin in optimizeDeps.esbuildOptions.plugins throws when its build.onEnd callback reads result.metafile under Vite's Rolldown compatibility layer.",
+   "cause": "convertEsbuildPluginToRolldownPlugin handed onEnd callbacks a proxy object that raised an error on any property access instead of a normal BuildResult.",
+   "fix": "The converter now passes a minimal valid esbuild BuildResult with empty errors and warnings arrays and the other optional fields undefined, so checks like a missing metafile behave as in esbuild."
+  },
+  {
+   "topic": "vite:pr-23295",
+   "symptom": "Setting build.target to esnext still lowers CSS during minification with Lightning CSS, and a :open rule disappeared from the minified output.",
+   "cause": "convertTargets returned an empty object when all targets were esnext, and Lightning CSS interprets targets: {} as no browser supporting anything, unlike undefined which means no constraints.",
+   "fix": "convertTargets now returns undefined rather than an empty object when every entry is esnext or cssTarget is false, and a unit test covers it."
+  },
+  {
+   "topic": "vite:pr-21963",
+   "symptom": "SSR builds with ssr.target set to webworker emit createRequire(import.meta.url) via Rolldown, which crashes on Cloudflare Workers where import.meta.url is undefined.",
+   "cause": "resolveBuildEnvironmentOptions defaulted rolldownOptions.platform to node for every server build, ignoring the webworker target.",
+   "fix": "The already computed isSsrTargetWebworkerEnvironment flag is now used so webworker SSR builds default the platform to browser instead of node."
+  },
+  {
+   "topic": "TypeScript:pr-56418",
+   "symptom": "TypeScript rejects in/out variance modifiers on a type alias whose body points at a generic interface, although the same modifiers work when the alias points at an object type.",
+   "cause": "The checker's list of permitted object kinds for variance modifiers lacked reference types, which is how generic interfaces are represented.",
+   "fix": "Added ObjectFlags.Reference to the permitted flags in checker.ts and added tests confirming nested references to object or primitive shapes still error only in the right cases."
+  },
+  {
+   "topic": "TypeScript:pr-57403",
+   "symptom": "Nested generic function calls in TypeScript inference leak an unbound type parameter from the outer signature into the inferred result type.",
+   "cause": "Outer type parameters are projected onto inner expression types, but argument expressions were instantiated with the signature mapper, which over-eagerly instantiated inner calls, rather than the inference context.",
+   "fix": "The checker now instantiates argument expression types with the inference context's mapper to complete the projected types, with new tests showing the inner-call case."
+  },
+  {
+   "topic": "TypeScript:pr-57871",
+   "symptom": "TypeScript 5.4 reports error 2590, a union type too complex to represent, when narrowing with large interfaces that worked on 5.3.",
+   "cause": "Intersecting many union constituents built a huge cartesian product of members even though most combinations collapse to never.",
+   "fix": "Intersections with four or more constituents that include unions are now split into two groups, so A & B & C & D is computed as (A & B) & (C & D), creating a few extra temporary types."
+  },
+  {
+   "topic": "TypeScript:pr-57938",
+   "symptom": "tsc --watch stops detecting file changes on macOS 14.4 when watching via directory-level fsevents, printing 'found 0 errors' without recompiling.",
+   "cause": "The fs.watch event handler filtered events by timestamp even for directories, but a directory can emit change events for many reasons, so valid events were dropped.",
+   "fix": "In sys.ts the timestamp-based filtering is no longer applied to directory watchers, and the virtual file system test helper was corrected to send realistic timestamps and events."
+  },
+  {
+   "topic": "TypeScript:pr-53611",
+   "symptom": "Setting isolatedModules: true explicitly alongside verbatimModuleSyntax: true triggers a compiler error, which breaks tools like Next.js that force isolatedModules on.",
+   "cause": "The compiler in program.ts rejected an explicit isolatedModules value whenever verbatimModuleSyntax was enabled, even though the latter already implies it.",
+   "fix": "The check in program.ts that errored on the combination was removed, and the related baseline error files were updated."
+  },
+  {
+   "topic": "TypeScript:pr-55851",
+   "symptom": "The TypeScript compiler crashes with RangeError: Map maximum size exceeded while checking projects using large type libraries such as antd or fontawesome types.",
+   "cause": "Computing a relation between huge unions added so many entries to the relation cache that the underlying JavaScript Map hit Node's limit of about 16 million entries.",
+   "fix": "The checker now reports an excessive-complexity error when computing one relation adds more cache entries than one eighth of the cache's current capacity, instead of crashing."
+  },
+  {
+   "topic": "TypeScript:pr-57250",
+   "symptom": "Organize Imports merges two imports from the same module into one statement even though they have different import attributes (with/assert clauses).",
+   "cause": "The coalescing logic in organizeImports compared only module specifiers and ignored import attributes.",
+   "fix": "Imports are now merged only if their import attributes also match; statements with the same specifier but different attributes are kept apart without being reordered."
+  },
+  {
+   "topic": "TypeScript:pr-58597",
+   "symptom": "Auto-import ignores a tsconfig path alias and inserts a relative path when the symbol is re-exported through a barrel index.ts file.",
+   "cause": "importModuleSpecifierPreference was applied only when generating a specifier for one file pair, while the fixes from multiple candidate files were sorted without considering that preference.",
+   "fix": "The sorting of auto-import fixes now takes importModuleSpecifierPreference into account, so a fix satisfying the preference outranks one that does not."
+  },
+  {
+   "topic": "prisma:pr-29177",
+   "symptom": "Reading or writing Bytes fields through @prisma/adapter-pg fails under Vitest or Jest with the jsdom environment.",
+   "cause": "jsdom runs in a separate JavaScript realm, so a Uint8Array created there fails instanceof Uint8Array checks performed in Node's realm.",
+   "fix": "A cross-realm isUint8Array() helper in utils.ts, based on Object.prototype.toString, replaced the instanceof Uint8Array checks in client-engine-runtime files such as data-mapper.ts."
+  },
+  {
+   "topic": "prisma:pr-29426",
+   "symptom": "When a driver adapter throws an error Prisma does not recognise, the resulting message reads [object Object], leaving no hint which error kind occurred.",
+   "cause": "The assertNever call in getErrorCode and renderErrorMessage interpolated err.cause, a plain object, into a template literal, which coerces it to [object Object].",
+   "fix": "The interpolation was replaced with the existing safeJsonStringify utility, which also handles BigInt and Uint8Array values, so the unknown cause is printed in readable form."
+  },
+  {
+   "topic": "fastapi:pr-10240",
+   "symptom": "Type checkers complain about the endpoint argument of FastAPI.add_api_route because its annotation differs from the one used by related routing calls.",
+   "cause": "The endpoint parameter in FastAPI.add_api_route had a narrower type than the downstream APIRouter.add_api_route, get_typed_return_annotation and Starlette's Route, which accept Callable[..., Any].",
+   "fix": "The endpoint parameter annotation in applications.py was changed to Callable[..., Any] to match those downstream calls."
+  },
+  {
+   "topic": "pydantic:pr-13087",
+   "symptom": "Calling model_copy(deep=True, update={...}) in Pydantic wastes time and can crash on fields that cannot be deep-copied, even though update replaces those fields anyway.",
+   "cause": "The implementation deep-copied the whole model first and applied the update dict afterwards, so fields about to be overwritten were copied and then thrown away.",
+   "fix": "Fields present in update are no longer deep-copied; the remaining fields are copied with one shared memo dict to keep shared references, and extra and private state are handled as before."
+  },
+  {
+   "topic": "pydantic:pr-12680",
+   "symptom": "Using a RootModel[Literal[...]] as a discriminator field in a Pydantic discriminated union raises PydanticUserError saying the field must be of type Literal.",
+   "cause": "Discriminator value inference did not look inside a root model, so a model schema flagged as root_model was not recognized as a Literal.",
+   "fix": "_infer_discriminator_values_for_inner_schema now handles a 'model' schema with the root_model flag by unwrapping it to the inner Literal schema, with tests for single and multiple values."
+  },
+  {
+   "topic": "pydantic:pr-12879",
+   "symptom": "mypy reports errors when a class built with pydantic's create_model() is used in a type annotation, isinstance check or function parameter, forcing type: ignore comments.",
+   "cause": "The pydantic mypy plugin had no handling for dynamically created classes, so variables assigned from create_model() were not treated as class types.",
+   "fix": "A get_dynamic_class_hook was added to the mypy plugin so create_model() results become proper class types, including inheriting from the class given in the __base__ keyword."
+  },
+  {
+   "topic": "pydantic:pr-12494",
+   "symptom": "Pydantic JSON schema generation emits duplicate definitions such as Schema-Input and Schema-Output for deeply nested models whose input and output schemas are identical.",
+   "cause": "In _DefinitionsRemapping.from_prioritized_choices the json_remapping dict mapped only the original key to the final key, not the intermediate simplified names, so identical schemas were not merged.",
+   "fix": "The remapping now also records the intermediate simplified names, letting identical input and output schemas collapse into one definition."
+  },
+  {
+   "topic": "pydantic:pr-12741",
+   "symptom": "A Pydantic dataclass decorated with kw_only=True shows a wrong constructor signature when a field uses Field(kw_only=False), although positional passing still works.",
+   "cause": "The dataclass conversion did not let a per-field Field(kw_only=False) override the class-level kw_only setting when building the signature.",
+   "fix": "The dataclass handling was updated so Field(kw_only=...) on a single field overrides the decorator's kw_only parameter, with unit tests confirming the resulting signature."
+  },
+  {
+   "topic": "pydantic:pr-12760",
+   "symptom": "Pydantic generates a JSON schema whose default list changes order between runs when a field default is a set or frozenset, breaking reproducible builds.",
+   "cause": "Python hash randomization makes set iteration order vary between processes, and the values were encoded into the schema in that order.",
+   "fix": "GenerateJsonSchema.default_schema now sorts set and frozenset values before encoding them, so the default list is stable across runs."
+  },
+  {
+   "topic": "pydantic:pr-12846",
+   "symptom": "Pyright reports no matching overload when passing Pydantic's own Annotated aliases like NewPath or FilePath to validate_as in the experimental pipeline, although it works at runtime.",
+   "cause": "The validate_as overloads only accepted type[T] or an ellipsis, while these aliases are _AnnotatedAlias objects that do not match type[T].",
+   "fix": "An overload taking Any was added as a last fallback, after type[_NewOutT] and EllipsisType, returning _Pipeline[_InT, Any] for Annotated aliases and similar type expressions."
+  },
+  {
+   "topic": "pydantic:pr-13452",
+   "symptom": "In Pydantic's experimental pipeline, an annotated_types.Interval with a bound of 0 is silently ignored, so Interval(ge=0, le=10) accepts -5.",
+   "cause": "_apply_constraint in pipeline.py tested each Interval bound for truthiness, and 0 is falsy, so zero bounds were skipped.",
+   "fix": "The four checks for ge, gt, le and lt now use 'is not None', and test_interval_constraints gained cases with a zero bound for each."
+  },
+  {
+   "topic": "flask:pr-4461",
+   "symptom": "click.get_current_context() returns None inside a Flask app factory when running the flask command with the reloader.",
+   "cause": "With lazy loading, the default under the reloader, the app factory runs in a separate thread, and Click's context is thread-local.",
+   "fix": "In cli.py the lazily loaded app is now created so the Click context stays available consistently inside the flask command."
+  },
+  {
+   "topic": "flask:pr-5799",
+   "symptom": "Using stream_with_context in an async Flask view fails, while the same route written as a sync function works.",
+   "cause": "The request context created and pushed its own app context, then popped it automatically, and the internal ContextVar became tied to the temporary event loop used by async views.",
+   "fix": "In helpers.py the generator now stores the app context along with the request context, and both are pushed (app context first) only when iteration begins rather than during setup."
+  },
+  {
+   "topic": "flask:pr-4642",
+   "symptom": "A FlaskGroup nested inside a larger click group ignores the create_app factory passed to it and loses other Flask CLI behavior.",
+   "cause": "FlaskGroup put its custom setup in main(), which Click does not call when a nested group's subcommands are invoked.",
+   "fix": "The custom behavior was moved from FlaskGroup.main into __init__ and make_context, so both flask.cli.cli and custom FlaskGroup instances work when nested under another CLI."
+  },
+  {
+   "topic": "flask:pr-3182",
+   "symptom": "Flask fails to serve static files when static_url_path ends with a slash, for example /foo/ or /.",
+   "cause": "The static route appends a rule that already starts with a slash, so a prefix ending in a slash produced a doubled slash.",
+   "fix": "The static URL path handling in app.py and blueprints.py was changed so a trailing slash on static_url_path no longer breaks the route, with a new test in test_basic.py."
+  },
+  {
+   "topic": "flask:pr-3434",
+   "symptom": "With the reloader active, flask run hides startup syntax errors until the first request because the app is imported lazily.",
+   "cause": "Lazy loading was the default whenever the reloader was enabled, including on the very first load.",
+   "fix": "When neither --eager-loading nor --lazy-loader is given, flask run now loads eagerly on first start so errors show immediately, then loads lazily on reloads so the server stays up."
+  },
+  {
+   "topic": "flask:pr-4074",
+   "symptom": "Flask cannot nest the same blueprint in different places, and url_for fails when one blueprint is registered under several prefixes, because registration uses only the blueprint's own name.",
+   "cause": "Blueprints were registered under the name they were created with, not the full dotted name that includes their parent.",
+   "fix": "Blueprints are now registered under their full nested name, and register_blueprint accepts a name option that changes the registered name."
+  },
+  {
+   "topic": "caddy:pr-7884",
+   "symptom": "The hash action of Caddy's query log filter gives the same hash for every query parameter value, regardless of what was in the request.",
+   "cause": "The filter hashed the action's Value field, which a hash action never fills, so each value became the hash of an empty string.",
+   "fix": "The filter now hashes each real query parameter value, matching the cookie filter, and the multi-value test uses distinct inputs to verify different hashes."
+  },
+  {
+   "topic": "caddy:pr-7502",
+   "symptom": "Caddy redirects plain HTTP requests to an HTTPS address carrying an unexpected custom port instead of the default one, when a wildcard with explicit port and an exact host coexist.",
+   "cause": "Automatic HTTPS groups domains by address in a map, and iterating that map in random order made the order of generated redirect routes unpredictable, so a wildcard route could win.",
+   "fix": "Added a sort step in autohttps.go over the generated redirect routes so their order is deterministic, with an integration test covering the mixed wildcard and exact host setup."
+  },
+  {
+   "topic": "caddy:pr-7772",
+   "symptom": "Caddy's encode handler always picks gzip for Accept-Encoding: deflate, gzip, br, zstd, even though zstd or br would be preferable.",
+   "cause": "When encodings share the same q-factor, ordering fell back to the left-to-right order in the header, and browsers list gzip first.",
+   "fix": "encode.AcceptedEncodings now applies a built-in default priority of zstd, then br, then gzip, then deflate to break ties, unless the administrator set a preference order."
+  },
+  {
+   "topic": "caddy:pr-7920",
+   "symptom": "In Caddy, requiring client certificates for a wildcard hostname also demands them on a more specific subdomain site that never enabled mutual TLS.",
+   "cause": "TLS connection policies are matched in order by server name, so the wildcard policy with client auth catches the specific hostname, which had no policy of its own to match earlier.",
+   "fix": "The Caddyfile adapter now emits an empty connection policy for such hostnames, placed just above the first client-auth policy whose wildcard covers them, so first-match exempts them."
+  },
+  {
+   "topic": "prometheus:pr-17355",
+   "symptom": "After upgrading to a Prometheus release on AWS SDK v2, EC2 and Lightsail service discovery returns no targets when using the default credential chain, such as IAM roles.",
+   "cause": "The code always created a StaticCredentialsProvider, even with empty access_key and secret_key, and AWS SDK v2 then errors with static credentials are empty instead of falling back.",
+   "fix": "The static credentials provider is now created only when access_key and secret_key are actually configured, so the SDK's default credential chain applies otherwise."
+  },
+  {
+   "topic": "prometheus:pr-17952",
+   "symptom": "The tsdb stale series compaction check can trigger compaction on an empty head because it divides by the head's series count, which can be zero.",
+   "cause": "With zero series and some stale series the ratio becomes +Inf and passes the threshold; with zero of both it becomes NaN, which only happens to compare false.",
+   "fix": "In tsdb/db.go the condition now checks numSeries > 0 first and computes the ratio inside that block; TestStaleSeriesCompactionWithZeroSeries covers an empty head."
+  },
+  {
+   "topic": "prometheus:pr-18810",
+   "symptom": "The PromQL error 'found duplicate series for the match group' shows its two series in a different order on repeated runs of the same query on the same data.",
+   "cause": "The two label strings were formatted in the order the duplicate pair arrived from rightSigs, which depends on Go map iteration randomization upstream in rangeEval.",
+   "fix": "VectorBinop in promql/engine.go now sorts the two label strings before building the error message; the rest of the text and semantics stay unchanged."
+  },
+  {
+   "topic": "etcd:pr-17078",
+   "symptom": "Several etcd servers repeatedly crash with a panic saying the commit index is beyond the last log index, after earlier network trouble and reconnects.",
+   "cause": "A member accepted raft messages that were addressed to a different member ID, likely delivered wrongly by faulty network hardware, and then tried to apply their commit index.",
+   "fix": "The etcd server now discards incoming raft messages whose destination field does not equal the local member ID, in server.go, with a unit test."
+  },
+  {
+   "topic": "etcd:pr-19836",
+   "symptom": "In etcd's post-submit coverage job, flaky test failures prevent any coverage upload, so later pull requests fail Codecov checks on stale reports.",
+   "cause": "The coverage reporting job stopped on a workflow failure and never uploaded a partial report, a behavior introduced when the job moved from GitHub workflows to Prow.",
+   "fix": "The Makefile was changed so a partial coverage report is still uploaded when the workflow fails, for example because of flaky tests."
+  },
+  {
+   "topic": "etcd:pr-21757",
+   "symptom": "etcd's trace log entries have a different message string each time, such as trace[12345678] range, which prevents grouping and alerting in log platforms.",
+   "cause": "logInfo() in pkg/traceutil/trace.go put a random number from rand.Int31() into the message, and the same random ID also appeared inside each step string.",
+   "fix": "The message is now the constant string 'trace' and the random trace identifier is emitted as a separate structured field; trace_test.go was updated."
+  },
+  {
+   "topic": "etcd:pr-17913",
+   "symptom": "Contributors who fork etcd get failure notifications from the robustness tests workflow, which times out on their forks.",
+   "cause": "The workflow requests a large runner and ARM64 actuated infrastructure that user forks cannot access.",
+   "fix": "The robustness-template.yaml workflow was changed so the tests no longer run on user forks, while still running for etcd-io/etcd pull requests and commits."
+  },
+  {
+   "topic": "tokio:pr-5812",
+   "symptom": "tokio-util's WaitForCancellationFutureOwned is flagged as risky because its self-referential struct could trip stack-protector or aliasing assumptions.",
+   "cause": "The future stores a reference to a Notify-derived Notified value that can outlive its owner, which counts as a possibly dangling reference and is formally undefined behavior.",
+   "fix": "The Notified holder is now wrapped in a MaybeUninit-based maybe_dangling helper (new util module in tokio-util), and the cancellation token future uses it."
+  },
+  {
+   "topic": "tokio:pr-7856",
+   "symptom": "A conflicting return statement inside a #[tokio::main] function makes rustc blame the wrong return expression in its type mismatch error.",
+   "cause": "The macro expansion left the async block's output type to be inferred from the body, so the compiler reported the mismatch against an inferred type instead of the declared one.",
+   "fix": "The macro in tokio-macros now passes the block through an identity function, check_output, which pins its output type to the declared return type; it adds no runtime cost."
+  },
+  {
+   "topic": "tokio:pr-6134",
+   "symptom": "Tokio I/O resources can hang forever in rare cases when the driver reports readiness while an I/O operation is still in progress.",
+   "cause": "Readiness clearing relied on one global driver tick, so a concurrent readiness update could be wiped out between the I/O attempt and the clear call.",
+   "fix": "Each resource now keeps its own tick value in ScheduledIo instead of comparing against a single shared tick counter in the driver."
+  },
+  {
+   "topic": "tokio:pr-7122",
+   "symptom": "On Windows, a tokio signal handler for ctrl_close, ctrl_logoff or ctrl_shutdown gets no time for async cleanup because the process dies right away.",
+   "cause": "Windows terminates the process as soon as the console control handler routine returns for those events, so the handler cannot hand work to an async runtime and exit.",
+   "fix": "The handler thread in signal/windows/sys.rs now never returns for those three events, so the process stays alive until normal Rust exit."
+  },
+  {
+   "topic": "tokio:pr-6647",
+   "symptom": "tokio_util StreamReader and SinkWriter cannot be used together because the Sink impl of StreamReader demands a matching error type that never fits.",
+   "cause": "The Sink impl bounded StreamReader<S, E> as if the second generic parameter were an error type, but that parameter is actually the buffer type.",
+   "fix": "The bound on the buffer type parameter is removed from the passthrough Sink implementation in stream_reader.rs."
+  },
+  {
+   "topic": "tauri:pr-15780",
+   "symptom": "Android builds with tauri fail with a vague 'Failed to assemble APK' message when a very recent JDK such as 25 or 26 is installed.",
+   "cause": "The bundled Gradle 8.14 cannot run on the newest Java versions, and nothing in the CLI told users about this mismatch.",
+   "fix": "The Android env setup now detects the active Java version via java -version (JAVA_HOME first) and logs a warning when it exceeds a MAX_SUPPORTED_JAVA constant, without blocking the build."
+  },
+  {
+   "topic": "tauri:pr-1306",
+   "symptom": "On Windows, a window created hidden and then maximized flashes briefly on screen when shown.",
+   "cause": "Maximizing a hidden window applied the maximize immediately, which produced a visible flicker once the window appeared.",
+   "fix": "In window_state.rs the maximize is deferred while the window is hidden on Windows; as a side effect, size and position queried while hidden return the pre-maximize values."
+  },
+  {
+   "topic": "tauri:pr-15344",
+   "symptom": "tauri android builds use the newest NDK found under ANDROID_HOME/ndk even when NDK_HOME points at a specific version.",
+   "cause": "The CLI ignored the NDK_HOME environment variable and always selected the latest installed NDK, or installed a default one if none existed.",
+   "fix": "The Android mobile setup code now honors NDK_HOME when it is set and uses that NDK, logging the chosen path."
+  },
+  {
+   "topic": "tauri:pr-9952",
+   "symptom": "A Tauri build fails with a vague parse error about no matching variant when a capability JSON file contains an invalid plugin name, giving no hint about the real problem.",
+   "cause": "The capability file type is an untagged serde enum, which discards the specific inner error and only reports that no variant matched.",
+   "fix": "Implemented Deserialize for the capability types with the serde_untagged crate, so the parse error now names the actual violated rule and its line and column."
+  },
+  {
+   "topic": "cargo:pr-16566",
+   "symptom": "Running cargo init inside the home directory silently creates a Cargo.toml there, which later confuses package discovery from every subdirectory.",
+   "cause": "cargo init had no guard against targeting the home directory, so the whole home folder could become a package root.",
+   "fix": "cargo_new.rs now makes cargo init fail in the home directory and suggests running cargo init with an explicit path."
+  },
+  {
+   "topic": "cargo:pr-16623",
+   "symptom": "When cargo install fails and build.build-dir differs from the target directory, the hint about where intermediate artifacts live names the wrong folder.",
+   "cause": "The message always pointed to the target directory, but intermediate artifacts are stored in the build directory.",
+   "fix": "The failure message in cargo_install.rs now refers to the configured build-dir path and its matching environment variable."
+  },
+  {
+   "topic": "cargo:pr-15525",
+   "symptom": "With -Zpackage-workspace, cargo publish --workspace aborts entirely if any member has publish = false.",
+   "cause": "Workspace publishing treated unpublishable members as errors instead of members to leave out.",
+   "fix": "When publishing a whole or virtual workspace, cargo now skips packages marked publish = false and publishes the rest, while a direct publish of such a package still errors."
+  },
+  {
+   "topic": "cargo:pr-14860",
+   "symptom": "cargo with net.git-fetch-with-cli = true fails to clone a git dependency into its cache with 'cannot use bare repository' on recent git.",
+   "cause": "Cargo removed GIT_DIR before invoking git, and newer git defaults safe.bareRepository to explicit and refuses implicit bare repos.",
+   "fix": "In sources/git/utils.rs cargo now sets GIT_DIR to the actual repository path for the CLI fetch instead of unsetting it."
+  },
+  {
+   "topic": "cargo:pr-16272",
+   "symptom": "cargo package and cargo publish create target/package without a CACHEDIR.TAG file, so backup tools include it.",
+   "cause": "Filesystem::open created parent directories with a plain create_dir_all call that bypasses the normal target directory creation, which writes the tag.",
+   "fix": "A create_dir_with_backup_exclusion method was added and used when Filesystem::open creates parent directories in flock.rs."
+  },
+  {
+   "topic": "cargo:pr-16652",
+   "symptom": "cargo fix after cargo clippy -- -Wclippy::lint does not fix allow-by-default lints enabled on the command line.",
+   "cause": "The extra lint arguments given to Clippy were not forwarded to the rustc run used by cargo fix, so those lints were never emitted and thus never fixed.",
+   "fix": "cargo now reads the CLIPPY_ARGS environment variable set by clippy, converts its separator string back into arguments, and passes them along in the fix invocation."
+  },
+  {
+   "topic": "duckdb:pr-20910",
+   "symptom": "The error position in the JSON from errors_as_json via json_execute_serialized_sql() always points to the same wrong character instead of the failing spot.",
+   "cause": "Binding a table macro caught the exception and unconditionally re-attached the macro reference's query location, overwriting a position already stored in the error.",
+   "fix": "In BoundStatementBinder::Bind for TableFunctionRef, AddQueryLocation is now called only if the error has no position yet."
+  },
+  {
+   "topic": "duckdb:pr-22177",
+   "symptom": "read_parquet with union_by_name=true fails in DuckDB 1.5.1 when some files store an optional nested column as a plain NULL-like scalar type instead of a STRUCT.",
+   "cause": "ConstructMapExpression sent non-nested local columns through remap_struct, which accepts only nested sources.",
+   "fix": "Non-nested local columns are now handled by the ordinary cast path, so NULL-like columns stay readable while real scalar-versus-struct conflicts still give a cast error."
+  },
+  {
+   "topic": "duckdb:pr-22646",
+   "symptom": "After CALL truncate_duckdb_logs() on a CSV log file in DuckDB, the file shows a blank line before the header or has no header at all after a restart.",
+   "cause": "Truncating the on-disk file left the CSV writer state and the header dialect option untouched, so the header was written wrongly or skipped in append mode.",
+   "fix": "Truncation now resets the CSVWriter state and the CSV header option after cutting the file to zero length, before calling Initialize(true)."
+  },
+  {
+   "topic": "pandas:pr-64605",
+   "symptom": "Indexing with a Categorical built from Interval values in pandas is very slow.",
+   "cause": "Hashing the categories turned the IntervalIndex into an object array, which then fell back to string conversion in hash_object_array.",
+   "fix": "CategoricalDtype._hash_categories now passes the extension array itself to hash_array, and IntervalArray gains a _hash_pandas_object that hashes left, right and closed directly."
+  },
+  {
+   "topic": "compose:pr-12014",
+   "symptom": "With docker compose up --watch and a sync+restart rule, log output stops after the container restarts.",
+   "cause": "On restart the attached single container briefly has no running containers so compose ended its run, and the Restarting state flag from inspect was reported as false.",
+   "fix": "The watch code now checks whether the restarted container is actually running instead of relying on that flag, and the previously disabled watch e2e tests were re-enabled."
+  },
+  {
+   "topic": "compose:pr-9640",
+   "symptom": "docker compose up fails with 'network not found' for a named network that used to be created automatically.",
+   "cause": "The network list API with a name filter matches partial names and may return several results, so the lookup in compose misjudged whether the network existed.",
+   "fix": "create.go and down.go now compare the exact network name before deciding to create or remove it."
+  },
+  {
+   "topic": "compose:pr-13023",
+   "symptom": "docker compose build with profiles does not mount build secret files into /run/secrets.",
+   "cause": "Build resolves the enabled services after the project is loaded, but unused resources such as secrets were already stripped out earlier.",
+   "fix": "cmd/compose/build.go no longer drops unused resources when loading the project for a build, and an e2e fixture with a profile and secret covers it."
+  },
+  {
+   "topic": "compose:pr-13529",
+   "symptom": "After compose recreates a network whose config changed, the terminal UI keeps showing containers as stopped although the engine restarted them.",
+   "cause": "Compose emitted no event for containers that came back running through a restart policy after being reconnected.",
+   "fix": "Compose now inspects containers after reconnecting them and emits their real state (running, created or stopped)."
+  },
+  {
+   "topic": "compose:pr-13669",
+   "symptom": "docker compose build with a remote ssh:// build context cannot find the Dockerfile.",
+   "cause": "filepath.Join collapsed the double slash of ssh:// into a single slash, breaking the URL.",
+   "fix": "build_bake.go now returns the Dockerfile name unchanged when the context contains a URL scheme (://), as already done for git and https contexts."
+  },
+  {
+   "topic": "compose:pr-10273",
+   "symptom": "A compose service using network_mode: service:<other> loses connectivity after the referenced service is restarted.",
+   "cause": "The dependent container shares the network namespace of the restarted one and keeps pointing to the old namespace.",
+   "fix": "docker compose restart now restarts dependent services too, with a new --no-deps flag in restart.go to get the old behavior."
+  },
+  {
+   "topic": "helm:pr-7751",
+   "symptom": "A chart packaged with helm 3 on Windows unpacks into a flat structure with backslashes in file names on Linux and breaks artifactory.",
+   "cause": "Windows archives stored paths with a backslash separator.",
+   "fix": "pkg/chartutil/save.go now applies filepath.ToSlash to the entry names so archives always use forward slashes."
+  },
+  {
+   "topic": "helm:pr-8188",
+   "symptom": "helm panics with a nil pointer dereference when saving a chart and the stat call fails with an error other than not-exist.",
+   "cause": "The code checked only for the not-exist error and then called IsDir on a nil FileInfo.",
+   "fix": "save.go now handles every other stat error and returns it instead of continuing."
+  },
+  {
+   "topic": "helm:pr-12019",
+   "symptom": "Helm with the PostgreSQL storage driver only works for the owner role and fails for users with just read-write rights.",
+   "cause": "It always ran the create-table-if-not-exists migrations, which less privileged roles cannot execute.",
+   "fix": "The SQL driver now checks whether migrations were already applied and runs them only when they are missing."
+  },
+  {
+   "topic": "helm:pr-31185",
+   "symptom": "helm template --debug --show-only reports 'could not find template' when the selected template has a rendering error.",
+   "cause": "With --debug the original rendering error was suppressed and the later lookup then produced a misleading error.",
+   "fix": "The original rendering error is now captured and takes priority in the reported message."
+  },
+  {
+   "topic": "helm:pr-3514",
+   "symptom": "helm upgrade fails with 'grpc: received message larger than max' for charts that embed many large files.",
+   "cause": "The client's gRPC message size limit stayed at the default 4MB while the server side allowed more.",
+   "fix": "pkg/helm/client.go now sets the gRPC max message size to match the server's limit."
+  },
+  {
+   "topic": "vite:pr-23147",
+   "symptom": "In Vite with css.transformer set to lightningcss, a configured css.lightningcss.visitor runs twice on production CSS.",
+   "cause": "minifyCSS passes the full css.lightningcss config, including visitor and customAtRules, to lightningcss transform() after the bundling pass already applied them.",
+   "fix": "The minify step no longer re-applies the visitor and custom at-rules from the user's lightningcss options."
+  },
+  {
+   "topic": "vite:pr-22687",
+   "symptom": "Vite wrapId output keeps raw null bytes, and unwrapId restores just one placeholder, for ids containing several null characters, such as a CommonJS wrapper of a virtual module.",
+   "cause": "The helpers used String.prototype.replace with a plain string pattern, which only substitutes the first match instead of every null byte or placeholder.",
+   "fix": "wrapId, unwrapId and the filename encoder for Lightning CSS in css.ts now substitute every occurrence, so all null bytes are encoded and all placeholders decoded."
+  },
+  {
+   "topic": "vite:pr-22497",
+   "symptom": "A virtual module calling import.meta.glob with a relative pattern like './*.js' quietly yields an empty object in Vite, with no log, warning or error.",
+   "cause": "For virtual modules the glob base falls back to the project root, and the check requiring absolute-style globs sat inside per-file path resolution, which never runs when nothing matches.",
+   "fix": "The validation in importMetaGlob.ts was reworked so relative globs in virtual modules are rejected up front, raising the existing error even with zero matched files."
+  },
+  {
+   "topic": "vite:pr-22555",
+   "symptom": "Passing envFile: false to Vite's programmatic API gives no hint that the option is deprecated, even though the TypeScript type marks it as such.",
+   "cause": "The config code silently translated envFile: false into envDir: false without emitting any runtime deprecation message.",
+   "fix": "config.ts now logs a runtime deprecation notice for envFile: false while still mapping it to envDir: false; the migration guide mentions it, and tests cover both paths."
+  },
+  {
+   "topic": "vite:pr-21312",
+   "symptom": "Vite build of vite.config.ts fails after Prettier splits an import.meta.resolve() call across several lines.",
+   "cause": "Config bundling detected the call with a plain substring check for the exact text 'import.meta.resolve', which breaks when whitespace or newlines separate the tokens.",
+   "fix": "The check in config.ts now uses a hoisted regex, /import\\.meta\\s*\\.\\s*resolve/, that allows whitespace between the tokens, with a multi-line test fixture added."
+  },
+  {
+   "topic": "vite:pr-22185",
+   "symptom": "vite build crashes under Bun since Vite 8.0.6 because dns.promises.getDefaultResultOrder is not a function.",
+   "cause": "A recent early-return in getLocalhostAddressIfDiffersFromDNS called getDefaultResultOrder through the dns.promises alias, and Bun does not implement that function on the promises namespace.",
+   "fix": "utils.ts now imports getDefaultResultOrder directly from node:dns and calls it without going through the promises alias."
+  },
+  {
+   "topic": "vite:pr-22945",
+   "symptom": "Under Vitest, stack-trace source mapping throws 'ReferenceError: Buffer is not defined' and hides the real error when a test realm has no globalThis.Buffer.",
+   "cause": "Vite's module runner used the Buffer global unguarded in decodeBase64 and in retrieveSourceMap, and its Error.prepareStackTrace hook ran this code for every stack.",
+   "fix": "decodeBase64 in module-runner/utils.ts and retrieveSourceMap in the interceptor were changed to cope with a missing Buffer, using the TextDecoder fallback, with a regression test added."
+  },
+  {
+   "topic": "vite:pr-23009",
+   "symptom": "After an HMR invalidation, concurrent SSR module-runner imports see undefined named-import bindings from a shared dependency that is still being evaluated.",
+   "cause": "isCircularRequest checked the call stack before checking whether the dependency was still in flight, so an already-evaluated module was treated as a cycle and its partial exports were returned.",
+   "fix": "isCircularRequest in runner.ts now skips dependencies that are idle or already evaluated before looking at the call stack, and a race fixture was added."
+  },
+  {
+   "topic": "vite:pr-22611",
+   "symptom": "A glob entry such as 'my-pkg/*' in optimizeDeps.include makes Vite fail the build when the package marks a subpath as private with a null export.",
+   "cause": "The non-glob branch of the exports expansion put every export key into the candidate list, even keys whose target is null.",
+   "fix": "The expansion logic now leaves out export keys whose value is null, so private subpaths are not pre-bundled; a fixture package with such an export was added."
+  },
+  {
+   "topic": "vite:pr-22275",
+   "symptom": "After server.close() in Vite, the sass-embedded Dart subprocess keeps running and holds the Node process open in scripts and test teardown.",
+   "cause": "cssPlugin.buildEnd and scssProcessor.close were synchronous and discarded the promise returned by worker.stop(), so shutdown of the compiler was never awaited.",
+   "fix": "cssPlugin.buildEnd and the scss processor close method became async and await the worker stop, so the sass subprocess is disposed before closing finishes."
+  },
+  {
+   "topic": "vite:pr-22019",
+   "symptom": "ssrTransform in Vite breaks code that imports a binding named 'meta' and also uses import.meta, producing corrupted output or an error.",
+   "cause": "isRefIdentifier had no check for a MetaProperty parent, so the meta part of import.meta counted as a reference that could be rewritten to the imported binding.",
+   "fix": "isRefIdentifier in ssrTransform.ts now returns false when the parent node is a MetaProperty, leaving import.meta untouched."
+  },
+  {
+   "topic": "vite:pr-21652",
+   "symptom": "The Vite dev-server proxy answers with HTTP 500 when the upstream server is unreachable, which makes it hard for frontend code to detect and retry.",
+   "cause": "The proxy error handler in proxy.ts hard-coded status 500 for every proxy failure.",
+   "fix": "The proxy error handler now replies with 502 Bad Gateway, and a proxy-bypass playground test checks the status against an unresolvable host."
+  },
+  {
+   "topic": "TypeScript:pr-58308",
+   "symptom": "With composite project references in a monorepo under tsc -b, importing a sibling package by its own name wrongly reports an error depending on build order.",
+   "cause": "Module resolutions are shared across projects with matching settings, so the referenced project's source input file got reused as the resolution, and JS input files follow import-eliding rules.",
+   "fix": "In program.ts a resolved file that is the input file of a referenced project is now handled like a declaration file when deciding whether to elide imports or include the file."
+  },
+  {
+   "topic": "TypeScript:pr-59569",
+   "symptom": "TypeScript 5.6 beta reports 'This binary expression is never nullish' for code arranged in a certain way, such as chained ?? with null on the left.",
+   "cause": "The nullish-coalescing check misjudged operand positions: it flagged a nullish literal on the left as never nullish and skipped non-final right-side operands in a chain.",
+   "fix": "checker.ts now stops flagging a nullish literal as the leftmost operand, reports it as 'always nullish' with a fixed message, and applies the same check to non-last right operands in all-?? chains."
+  },
+  {
+   "topic": "TypeScript:pr-54596",
+   "symptom": "A string literal property fails to be inferred as its literal type inside a union containing an index-signature object, unless 'as const' is added; this regressed between 5.0 and 5.1.",
+   "cause": "When discriminating a contextual type, missing properties counted as a discriminator, but property lookup on candidate types ignored matching index signatures, so the index-signature member was wrongly discarded.",
+   "fix": "The property lookup used by discriminateTypeByDiscriminableItems in checker.ts now also matches applicable index signatures, so that union member stays a candidate."
+  },
+  {
+   "topic": "TypeScript:pr-54507",
+   "symptom": "Upgrading to TypeScript 5.1.1-rc makes tsc fail with 'RangeError: Maximum call stack size exceeded' in one app of a monorepo using Next.js, MUI and i18next.",
+   "cause": "A branch recomputing the CouldContainTypeVariables flag could overwrite objectFlags already set on a result such as neverType or wildcardType with a more conservative value, later causing runaway recursion.",
+   "fix": "The branch in checker.ts was changed so the freshly computed value no longer replaces a previously computed CouldContainTypeVariables result when the result type shows up in its own type arguments."
+  },
+  {
+   "topic": "TypeScript:pr-58742",
+   "symptom": "Accepting a string-literal completion in TypeScript 5.5 beta deletes all text to the end of the line when the string has no closing quote.",
+   "cause": "A change made in 5.5 computed the completion replacement range so that it extended past the cursor for unterminated strings.",
+   "fix": "The replacement range logic in the completions code was adjusted to match 5.4: unterminated strings keep everything right of the cursor, while closed strings still replace the text between the quotes."
+  },
+  {
+   "topic": "prisma:pr-29747",
+   "symptom": "With Prisma's Neon HTTP adapter, Bytes values are written or matched as base64 text and DateTime values come out shifted by the local timezone.",
+   "cause": "PrismaNeonHttpAdapter.performIO sent arguments directly to the Neon HTTP driver, skipping mapArg, which the WebSocket queryable applies, so base64 strings and Date objects stayed unconverted.",
+   "fix": "The HTTP adapter's performIO in neon.ts now maps every argument through mapArg before sending, decoding Bytes and formatting dates in UTC, with tests added."
+  },
+  {
+   "topic": "prisma:pr-29727",
+   "symptom": "A pooled connection from Prisma's pg or Neon adapter later fails with 'there is already a transaction in progress' after an interactive transaction hit its maxWait.",
+   "cause": "When startTransaction resolved after maxWait expired, TransactionManager discarded it with a bare rollback(), which for non-phantom-query adapters sends no SQL, so the already-begun transaction went back into the pool.",
+   "fix": "TransactionManager now closes a late-arriving transaction the same way #closeTransaction does, issuing an explicit ROLLBACK for adapters that do not use phantom queries before releasing the connection."
+  },
+  {
+   "topic": "prisma:pr-29718",
+   "symptom": "Passing an invalid Date to Prisma's $queryRaw or $executeRaw does not fail; the database receives the string 'null' typed as a datetime.",
+   "cause": "Raw-parameter serialization uses Date.toJSON, which yields null for an invalid date, and that null was later deserialized as the text 'null'.",
+   "fix": "serializeRawParameters now checks isValidDate and throws PrismaClientValidationError with 'Provided Date object is invalid', matching the structured query builder; a clientVersion argument was added to the function."
+  },
+  {
+   "topic": "prisma:pr-29712",
+   "symptom": "The Prisma prisma-client generator emits an ESM-only client for a CommonJS project using module nodenext, which crashes at runtime with 'exports is not defined in ES module scope'.",
+   "cause": "inferModuleFormat treated any tsconfig module value other than 'commonjs' as ESM, ignoring that nodenext and node16 pick CJS or ESM for each file using the type field of the closest package.json.",
+   "fix": "inferModuleFormat in module-format.ts now finds the closest package.json to the output directory for nodenext and node16 and infers esm only when its type is 'module'."
+  },
+  {
+   "topic": "prisma:pr-29752",
+   "symptom": "Prisma Client latency for a trivial findFirst grows as the model declares more relation fields, from 0.24 ms at 30 relations to 1.46 ms at 300.",
+   "cause": "applyFluent built a field-name map on each fluent action access, using spread inside reduce, which is quadratic in field count, though only chained relation calls need the map.",
+   "fix": "applyFluent.ts was changed so the field map is no longer built eagerly on each call of fluent-API actions, avoiding the quadratic work for non-chained queries."
+  },
+  {
+   "topic": "prisma:pr-29238",
+   "symptom": "$queryRaw on MySQL returns Uint8Array instead of string for text columns with a binary collation like utf8mb4_bin, while findMany returns strings.",
+   "cause": "adapter-mariadb mapped any column carrying BINARY_FLAG to the Bytes type, and PlanetScale/Vitess reports binary-collation text columns as BINARY, VARBINARY or BLOB.",
+   "fix": "adapter-mariadb now decides on the collation index (63) instead of BINARY_FLAG, and adapter-planetscale checks field.charset !== 63 in fieldToColumnType to separate text columns from true binary ones."
+  },
+  {
+   "topic": "prisma:pr-29392",
+   "symptom": "After upgrading @prisma/adapter-mariadb from 7.3 to 7.5, prepared statements pile up on the server until max_prepared_stmt_count is hit.",
+   "cause": "Version 7.5 switched from text to binary protocol, so each query makes a server-side prepared statement, and the mariadb driver caches them per connection and leaked them.",
+   "fix": "mariadb.ts adds a useTextProtocol option to opt back into text-protocol queries, and the pool now defaults prepareCacheLength to 0 when the user does not set it."
+  },
+  {
+   "topic": "prisma:pr-29630",
+   "symptom": "Prisma with @prisma/adapter-mssql fails with an implicit conversion error from nvarchar to varbinary when an optional Bytes field on a VarBinary(Max) column is set to null.",
+   "cause": "The adapter sent the null parameter with no declared type, so SQL Server assumed nvarchar for it.",
+   "fix": "In performIO of the mssql adapter, null bytes arguments are now passed with the explicit sql.VarBinary type, and a test was added."
+  },
+  {
+   "topic": "prisma:pr-29701",
+   "symptom": "Bytes fields returned by Prisma Client expose a .buffer of 8192 bytes holding data of other values, instead of a buffer sized to the field.",
+   "cause": "Decoding base64 with Buffer.from for small payloads allocates from Node's shared Buffer pool, so the Uint8Array is only a view into that pool.",
+   "fix": "Both decode sites, json-protocol.ts for structured results and deserializeRawResults.ts for $queryRaw, now copy into a standalone buffer, and each package got a test checking the array owns its buffer."
+  },
+  {
+   "topic": "prisma:pr-29158",
+   "symptom": "PrismaMssql in Prisma 7 fails to authenticate or parse a connection string whose password is wrapped in curly braces and contains semicolons or equals signs.",
+   "cause": "connection-string.ts split parameters on every semicolon without honoring the MSSQL/JDBC rule that brace-wrapped values are literal.",
+   "fix": "The parser in connection-string.ts gained helper functions that split respecting curly-brace escaping and read brace-wrapped values literally, so a password like {pass;word} survives; tests were added."
+  },
+  {
+   "topic": "pydantic:pr-13665",
+   "symptom": "With ser_json_temporal set to 'seconds' or 'milliseconds', Pydantic's serialization-mode JSON Schema still types datetime, date, time and timedelta fields as strings, so model_dump_json() output fails validation.",
+   "cause": "GenerateJsonSchema never read ser_json_temporal; date, time and datetime schema methods used no config, and timedelta_schema only looked at the older ser_json_timedelta.",
+   "fix": "The four temporal schema methods in json_schema.py now resolve the setting through a shared helper that mirrors pydantic-core, letting ser_json_temporal take precedence when present and otherwise falling back to ser_json_timedelta."
+  },
+  {
+   "topic": "pydantic:pr-13632",
+   "symptom": "A Pydantic discriminated union with bool discriminators produces a JSON Schema discriminator mapping keyed by 'True' and 'False' instead of JSON-style lowercase values.",
+   "cause": "GenerateJsonSchema.tagged_union_schema built the mapping keys with str(k), giving Python spellings that do not match the serialized payload values required by OpenAPI.",
+   "fix": "tagged_union_schema now converts bool keys to their JSON spelling, 'true' and 'false', like the existing Enum key handling; test_bool_discriminated_union covers it."
+  },
+  {
+   "topic": "pydantic:pr-12897",
+   "symptom": "Pydantic's model_validate_strings() does not call a model's custom __init__(), unlike model_validate(), which breaks pydantic-settings classes relying on it.",
+   "cause": "StringMapping in pydantic-core returned None from Input::as_kwargs(), so the model validator skipped the custom __init__ path for string-mapping input.",
+   "fix": "StringMapping::as_kwargs() in input_string.rs now returns the keyword arguments for mapping input and still returns None for plain strings; a regression test checks the custom __init__ runs."
+  },
+  {
+   "topic": "pydantic:pr-12679",
+   "symptom": "Calling model_copy() on a Pydantic RootModel gives a copy whose root is the very same object as the original's, so mutations show up in both.",
+   "cause": "RootModel's copy logic did not duplicate the root value when making a non-deep copy.",
+   "fix": "RootModel.model_copy(deep=False) in root_model.py now duplicates the root value shallowly rather than sharing it; tests cover shallow and deep copying."
+  },
+  {
+   "topic": "pydantic:pr-11591",
+   "symptom": "model_json_schema() in Pydantic 2.11 beta takes about 77 ms instead of 0.56 ms in 2.10, and core schemas grew much larger, for models that reference a discriminated union.",
+   "cause": "Cleaning of schemas did not strip the discriminator metadata, so when such a schema was referenced elsewhere the deferred discriminator application ran a second time.",
+   "fix": "_generate_schema.py now removes the discriminator metadata when cleaning schemas, preventing double application; a discriminated-union test was added."
+  },
+  {
+   "topic": "flask:pr-4998",
+   "symptom": "Flask app properties such as jinja_env and logger take a lock on every access, so threaded workers sharing the lock briefly block each other even after the value is cached.",
+   "cause": "locked_cached_property acquires a lock inside the descriptor's __get__ on each access, although none of the properties it decorated actually needed locking.",
+   "fix": "The affected app properties were switched to a plain cached_property, and locked_cached_property was kept only with a deprecation warning, telling users to lock inside the decorated method instead."
+  },
+  {
+   "topic": "flask:pr-3895",
+   "symptom": "Flask silently overrides Jinja's tojson filter with its own, so a filter configured through Jinja has no effect and the cause is hard to find.",
+   "cause": "Flask registered its own tojson filter in the environment, replacing the Jinja one instead of customizing it.",
+   "fix": "Flask now sets the jinja_env.policies entry json.dumps_function so Jinja's own |tojson filter uses Flask's dumps, and htmlsafe_dumps delegates to jinja2.utils.htmlsafe_json_dumps, instead of replacing the filter."
+  },
+  {
+   "topic": "flask:pr-5630",
+   "symptom": "In the Flask CLI, variables from a dotenv file given with -e do not override values from the default .env and .flaskenv files.",
+   "cause": "The explicitly passed file was loaded after the default files, and the loader handled either the passed path or the defaults but never both, so lower-priority files won.",
+   "fix": "load_dotenv in cli.py now also loads the defaults unless load_defaults=False, giving precedence os.environ, then -e path, then .env, then .flaskenv, tracked via ScriptInfo.load_dotenv_defaults."
+  },
+  {
+   "topic": "flask:pr-3284",
+   "symptom": "After app.logger was renamed from 'flask.app' to the app's name, logging setups written for 'flask' or 'flask.app' stop working with no notice.",
+   "cause": "The logger name change means handlers and levels configured on the old names are no longer applied to the application's logger.",
+   "fix": "flask/logging.py now emits a UserWarning when configuration exists for 'flask.app' or 'flask' but the logger named after app.name is not configured, telling the user to move the configuration."
+  },
+  {
+   "topic": "flask:pr-4603",
+   "symptom": "mypy reports a type error for an after_request function annotated with Flask's own Response, which type-checked fine in Flask 2.0.",
+   "cause": "AfterRequestCallable was typed to take Werkzeug's base Response, but Flask passes its Response subclass to callbacks.",
+   "fix": "typing.py introduces a ResponseType type variable bound to Werkzeug's Response and uses it in AfterRequestCallable, with the decorators in app, blueprints, scaffold, ctx and views updated to match."
+  },
+  {
+   "topic": "fastapi:pr-538",
+   "symptom": "Including an APIRouter that uses a custom route_class into another router loses that class, so the parent router's class is applied to the included routes.",
+   "cause": "include_router rebuilt every included route with the parent router's route_class instead of retaining each route's own class.",
+   "fix": "include_router in routing.py now keeps the existing class of routes that are APIRoute subclasses when copying them into the parent router; a custom route class test covers it."
+  },
+  {
+   "topic": "fastapi:pr-437",
+   "symptom": "FastAPI's generated OpenAPI 422 response ignores a custom response_class media type and overwrites a customized validation-error format with the default one.",
+   "cause": "The OpenAPI generator always inserted a hard-coded default 422 definition and did not take the media type from the route's response class for additional responses.",
+   "fix": "openapi/utils.py now uses a user-supplied 422 response definition when one exists and falls back to the default only otherwise, and it takes the media type of response_class for additional responses."
+  },
+  {
+   "topic": "caddy:pr-7916",
+   "symptom": "Two Caddy reverse_proxy handlers pointing at the same upstream address but using different active health checks end up sharing one health state, so one handler's failures affect the other.",
+   "cause": "Upstream health lived in a global host pool whose key was only the dial address, hence both handlers received the same Host entry.",
+   "fix": "The pool is now keyed by dial address combined with a stable fingerprint of the active health-check settings; the fingerprint is removed from admin upstream output and the Prometheus label stays the plain address."
+  },
+  {
+   "topic": "caddy:pr-7810",
+   "symptom": "The replace_status subdirective of Caddy's intercept handler has no effect, and the client still receives the original status code.",
+   "cause": "The shouldBuffer closure noted the replacement but returned false, so the response streamed with its original status right away, and WriteHeader's value receiver worked on an outdated copy of the struct.",
+   "fix": "shouldBuffer in intercept.go now returns true on a replace_status match so the response is buffered, and the replacement status is applied after the next handler returns; an integration test was added."
+  },
+  {
+   "topic": "caddy:pr-7924",
+   "symptom": "Panics inside Caddy HTTP handlers do not show up in logs at the default INFO level, leaving only a closed client connection.",
+   "cause": "App.Start() wired http.Server.ErrorLog through a zap standard logger fixed at debug level, so Go's recovered-panic message and stack trace were logged as DEBUG.",
+   "fix": "The stdlib error log in caddyhttp/app.go no longer sends everything at debug level; panic messages from net/http are routed to a higher level, with unit and integration tests added."
+  },
+  {
+   "topic": "caddy:pr-7905",
+   "symptom": "With the encode directive enabled, Caddy delays or stalls server-sent events coming through reverse_proxy, and the event stream is not established because headers are not flushed.",
+   "cause": "The encode response writer withholds headers until the first body write to sniff content type and apply the minimum length rule, but event streams flush headers before any body exists.",
+   "fix": "WriteHeader in encode.go now sets up encoding immediately when the response content type is text/event-stream, so headers and events pass through without waiting."
+  },
+  {
+   "topic": "caddy:pr-6655",
+   "symptom": "The Caddy binary pulls in the MPL-2.0 licensed github.com/go-sql-driver/mysql through the smallstep nosql dependency of the embedded ACME server, complicating packaging.",
+   "cause": "Caddy's builds compiled nosql with its MySQL and Postgres backends included, although Caddy does not use them.",
+   "fix": "The release and cross-build configuration (.goreleaser.yml and the cross-build workflow) now disables compiling the MySQL and Postgres support of nosql, in addition to Badger, so the driver is left out of the binary."
+  },
+  {
+   "topic": "caddy:pr-6419",
+   "symptom": "Since Caddy 2.8 the active health check logs the up status of the upstream after every probe, not only on a change from down to up.",
+   "cause": "The logging logic in healthchecks.go was moved so that an up-status line was written for every successful probe, not only on a transition.",
+   "fix": "healthchecks.go now logs the host-up message only when the host's state actually changes."
+  },
+  {
+   "topic": "caddy:pr-7238",
+   "symptom": "Caddy still tries to create a local CA and write under /data/caddy/pki at startup, failing on permissions, though auto_https is off and skip_install_trust is set.",
+   "cause": "automaticHTTPSPhase1() kept building TLS automation after handling disabled servers, and the skip_install_trust handling created a default CA regardless of the auto_https setting.",
+   "fix": "automaticHTTPSPhase1() now returns early when all servers have auto_https disabled and no domains need certificates, and buildPKIApp() in pkiapp.go respects auto_https when handling skip_install_trust."
+  },
+  {
+   "topic": "prometheus:pr-19418",
+   "symptom": "Prometheus IONOS service discovery panics and takes down the whole process when a server in the API response has null optional fields.",
+   "cause": "refresh() in discovery/ionos/server.go dereferenced several optional pointer fields such as Id, Name and VmState in a struct literal without nil checks, and discovery code has no recover.",
+   "fix": "The literal was replaced by separate nil-guarded assignments, like the existing handling of BootCdrom, and a test with a server whose fields are all null was added."
+  },
+  {
+   "topic": "prometheus:pr-19194",
+   "symptom": "Prometheus crashes with a nil pointer panic during AWS MSK service discovery for Serverless clusters or provisioned clusters that have Open Monitoring turned off.",
+   "cause": "discovery/aws/msk.go dereferenced Provisioned and OpenMonitoring without checks, though the AWS SDK leaves them nil for those cluster types.",
+   "fix": "The dereferences are now guarded, and the affected labels such as the configuration ARN, Kafka version and exporter flags are left out when the corresponding settings are absent; a regression test was added."
+  },
+  {
+   "topic": "prometheus:pr-18973",
+   "symptom": "Prometheus remote_write with Azure AD workload identity stops authenticating on AKS once the azure-workload-identity webhook 1.6.0 moves the projected token file.",
+   "cause": "Validate() always set token_file_path to a hardcoded default location when unset, ignoring the AZURE_FEDERATED_TOKEN_FILE environment variable that the webhook updates.",
+   "fix": "Validate() now prefers the path from AZURE_FEDERATED_TOKEN_FILE when token_file_path is not configured and uses the historical default only if that variable is unset."
+  },
+  {
+   "topic": "prometheus:pr-19153",
+   "symptom": "promtool check rules --enable-feature=promql-binop-fill-modifiers prints an unknown-feature warning and still rejects rules using fill(), fill_left() or fill_right().",
+   "cause": "The switch over feature names in promtool's main.go had no case for promql-binop-fill-modifiers, so the flag never enabled the experimental parser option.",
+   "fix": "cmd/promtool/main.go now recognizes the promql-binop-fill-modifiers feature flag and enables the fill modifiers when validating; a test with a features.yml fixture was added."
+  },
+  {
+   "topic": "prometheus:pr-19433",
+   "symptom": "promtool tsdb create-blocks-from rules panics when the rule file contains a second YAML document.",
+   "cause": "NewManager installed its no-op logger only once the default FileLoader had been built and had captured a nil logger, and the multi-document warning in rulefmt.Parse later dereferenced it.",
+   "fix": "The logger defaulting in NewManager was moved earlier, ahead of everything that captures the logger, so the file loader receives a valid logger even when ManagerOptions.Logger is unset."
+  },
+  {
+   "topic": "prometheus:pr-18020",
+   "symptom": "PromQL queries mixing range functions, subqueries and the @ modifier at a timestamp lacking data panic in Prometheus 3.8 and 3.9 with an index-out-of-range error.",
+   "cause": "After function signatures switched to concrete types, several functions indexed matrixVal[0] or vectorVals[0][0] without first checking whether those slices were empty.",
+   "fix": "The affected range functions now check for empty input before indexing, so these queries return no data instead of panicking."
+  },
+  {
+   "topic": "prometheus:pr-18653",
+   "symptom": "Prometheus relabel config serialized back to YAML omits an explicitly configured empty replacement or separator, so the status config API output does not round-trip.",
+   "cause": "The Separator and Replacement fields carried omitempty, yet unmarshaling seeds non-empty defaults, so an empty value can only come from explicit user input and was wrongly dropped.",
+   "fix": "Removed omitempty from the YAML handling of those two fields in relabel.go, keeping the public string field types unchanged to avoid a breaking API change."
+  },
+  {
+   "topic": "prometheus:pr-18725",
+   "symptom": "Building the @prometheus-io/lezer-promql UI module with Rollup fails on Windows from web/ui.",
+   "cause": "Rollup resolves the generated parser entry to a Windows absolute path, but the external predicate counted only relative and POSIX absolute paths as internal.",
+   "fix": "The external predicate in lezer-promql's rollup.config.js now uses path.isAbsolute to keep absolute local paths internal, while bare package imports stay external."
+  },
+  {
+   "topic": "etcd:pr-19599",
+   "symptom": "make verify fails on an ARM64 Mac in the etcd repository because of the shellcheck and marker tools and the bill-of-materials check.",
+   "cause": "scripts/test.sh downloaded Linux x86_64 builds of shellcheck and crawford/marker regardless of host, and the bill-of-materials check expected a procfs release that does not exist on macOS.",
+   "fix": "scripts/test.sh now downloads those tools matching the host OS and CPU architecture, and the procfs entry check in bill-of-materials.json is skipped on macOS."
+  },
+  {
+   "topic": "etcd:pr-19319",
+   "symptom": "In the etcd robustness tests, the Kubernetes traffic client can no longer send List requests with a page size after a recent client change.",
+   "cause": "The limit of an Op built by the client/v3 package is not exported, so the test client could not read it and the request's range end got reset.",
+   "fix": "A Limit() accessor was added in client/v3/op.go and the robustness client in tests/robustness/client/client.go uses it to preserve the limit."
+  },
+  {
+   "topic": "etcd:pr-21723",
+   "symptom": "A new etcd member started during a rolling deployment never emits the etcd_cluster_version metric, although its logs show it knows the cluster version.",
+   "cause": "The metric was only set in Start() when ClusterVersion() was already non-nil, and the recovery path through applySnapshot() determined the version without ever setting the metric.",
+   "fix": "The snapshot recovery path now sets the etcd_cluster_version metric once the version is determined, so rolled members report it."
+  },
+  {
+   "topic": "etcd:pr-15604",
+   "symptom": "Nightly etcd robustness tests hang forever waiting for watch events after a failpoint crashes members and leaves a cluster with only one of three nodes alive.",
+   "cause": "The robustness suite did not check cluster health around failpoint injection, so watch collection kept waiting on a cluster that could no longer make progress.",
+   "fix": "tests/robustness/failpoints.go now verifies cluster health before and after injecting a failpoint, so unhealthy states surface instead of leaving the watch waiting indefinitely."
+  },
+  {
+   "topic": "tokio:pr-8218",
+   "symptom": "tokio_stream::iter stays unaware of Tokio's cooperative scheduling budget and simply returns Pending after a fixed number of items, leaving a TODO about restoring coop.",
+   "cause": "The iterator stream used its own hard-coded counter to yield every 32 items instead of consuming the runtime's task budget.",
+   "fix": "poll_next in tokio-stream/src/iter.rs now calls tokio::task::coop::poll_proceed when the rt feature is on, and keeps the 32-item yield only as a fallback without rt; tests cover yielding, size_hint and end of stream."
+  },
+  {
+   "topic": "tokio:pr-8159",
+   "symptom": "tokio_util::io::write_all_vectored duplicates or loses bytes after a partial poll_write_vectored write.",
+   "cause": "The advance_slices helper kept the already-written prefix of the first remaining buffer (&first[..left]) instead of the unwritten remainder.",
+   "fix": "advance_slices now keeps &first[left..] after dropping fully written buffers, with new regression tests for a write ending mid-buffer and one ending exactly on a buffer boundary."
+  },
+  {
+   "topic": "tokio:pr-8323",
+   "symptom": "Zero-length reads or writes on tokio DuplexStream and SimplexStream return Pending when the buffer is empty or full, although no bytes need to move.",
+   "cause": "The in-memory stream code waited for data or buffer space even for operations that transfer nothing, so completion depended on stream state.",
+   "fix": "The shared SimplexStream implementation now returns Ready immediately for zero-capacity reads and empty writes, keeping the closed-stream BrokenPipe check ahead of it, and tests cover read, write and vectored write."
+  },
+  {
+   "topic": "tokio:pr-7991",
+   "symptom": "tokio mpsc recv_many panics on an assertion when called with a non-empty buffer on an empty channel after the receiver was closed.",
+   "cause": "The assertion on the rx_closed path checked that the caller's buffer was empty, rather than that no new items had been added by this call.",
+   "fix": "The assertion in tokio/src/sync/mpsc/chan.rs now verifies that nothing was appended during the call, and sync_mpsc tests exercise this previously uncovered branch."
+  },
+  {
+   "topic": "tokio:pr-5803",
+   "symptom": "Reading from a tokio File clone made with try_clone right after write_all completed sometimes returns empty data, mostly under heavy CPU load.",
+   "cause": "File::try_clone did not notice a background write still running on the blocking pool, so the clone raced with that pending operation.",
+   "fix": "File::try_clone now waits for any in-flight asynchronous operation on the original file before cloning, so later operations on the clone see the finished write."
+  },
+  {
+   "topic": "tokio:pr-5553",
+   "symptom": "tokio::time::Interval::poll_tick schedules a wake-up for the task even when it returns Poll::Ready, contrary to what the docs imply.",
+   "cause": "Resetting the interval after a ready tick re-registered the last waker on the internal Sleep, which is only correct when the result is Pending.",
+   "fix": "A new reset_without_reregister method on TimerEntry is used by Interval::poll_tick when the delay completes, so the timer resets without registering the waker again."
+  },
+  {
+   "topic": "tokio:pr-6986",
+   "symptom": "Tokio task memory is never freed when two tasks await each other's JoinHandle, because they form a reference cycle through stored wakers.",
+   "cause": "The waker registered by a JoinHandle stayed inside the task allocation until the whole allocation was dropped, even after the task finished.",
+   "fix": "The runtime task code (harness, state) now drops the JoinHandle waker eagerly when the handle is dropped or the task completes, with loom and handle tests added."
+  },
+  {
+   "topic": "tokio:pr-5914",
+   "symptom": "Calling write_vectored on a tokio io::split WriteHalf ignores the inner type's own vectored write support and uses the slow default path.",
+   "cause": "The AsyncWrite impl for WriteHalf did not forward poll_write_vectored and is_write_vectored to the wrapped value.",
+   "fix": "WriteHalf now delegates both poll_write_vectored and is_write_vectored to the inner writer, and a test checks that the inner implementation is reached."
+  },
+  {
+   "topic": "tauri:pr-14146",
+   "symptom": "tauri android dev fails on Windows with nvm4w, reporting that node.exe.cmd cannot be started and that a tauri module cannot be found.",
+   "cause": "The generated Android BuildTask.kt picked the executable name for Windows too naively and did not handle nvm4w's launcher layout.",
+   "fix": "The BuildTask.kt template now tries several Windows executable forms in order (.cmd, .bat, cargo.exe, then plain cargo), and the CLI mobile init was adjusted alongside it."
+  },
+  {
+   "topic": "tauri:pr-15481",
+   "symptom": "Converting a tauri ACL Value holding an integer to serde_json and back silently turns the Number::Int into a Number::Float.",
+   "cause": "The From<serde_json::Value> conversion tried as_f64() before as_i64(), and as_f64 succeeds for nearly any integer, so the integer branch never ran.",
+   "fix": "The conversion in crates/tauri-utils/src/acl/value.rs now tests as_i64 first, then as_u64 (kept as Float for values above i64::MAX), and only then as_f64."
+  },
+  {
+   "topic": "tauri:pr-130",
+   "symptom": "On macOS, switching a tray icon between a coloured image and a template image sometimes leaves the template setting ignored, so the tint is wrong.",
+   "cause": "Updating the template flag did not make the status item button redraw its image, so the earlier non-template state remained on screen.",
+   "fix": "The macOS tray code now re-assigns the same NSImage to the status item after updating isTemplate, which forces a repaint."
+  },
+  {
+   "topic": "tauri:pr-15422",
+   "symptom": "A Tauri NSIS installer built with signCommand still ships unsigned stock plugin DLLs such as System.dll and nsDialogs.dll, which some antivirus tools block.",
+   "cause": "The bundler signed copies of the NSIS plugins in an output folder, but makensis was never told to look there and embedded the unsigned originals.",
+   "fix": "installer.nsi and the NSIS bundler module now add the folder with the signed stock plugins via !addplugindir, so makensis embeds the signed DLLs."
+  },
+  {
+   "topic": "tauri:pr-363",
+   "symptom": "On Windows, calling remove_menu then set_menu on a window can crash with a use-after-free (0xc000041d).",
+   "cause": "Removing the menu did not clean up the window subclass, and init_for_hwnd_with_theme called SetMenu before SetWindowSubclass, so the subclass procedure saw a stale Menu pointer.",
+   "fix": "The Windows platform code now clears the window subclass when the menu is removed and refreshes it before SetMenu runs, so no dangling pointer is dereferenced."
+  },
+  {
+   "topic": "tauri:pr-510",
+   "symptom": "Using enigo inside a Tauri app on macOS crashes when TISCopyCurrentKeyboardInputSource or TISGetInputSourceProperty is called.",
+   "cause": "The macOS Text Input Source functions must run on the main thread, but enigo called them from whichever thread the app used.",
+   "fix": "enigo now runs the TIS calls through dispatch2::run_on_main when it detects at creation time that a run loop is available, and otherwise calls them directly to avoid a hang."
+  },
+  {
+   "topic": "tauri:pr-15630",
+   "symptom": "Calling Tauri AppHandle methods like available_monitors or cursor_position from a background thread randomly crashes with segfaults or malloc corruption errors on Windows and Linux.",
+   "cause": "WryHandle read the tao EventLoopWindowTarget directly on the calling thread for primary_monitor, monitor_from_point and available_monitors, but that object is not thread safe.",
+   "fix": "Those three methods are now routed through the event loop to the main thread, the same way cursor_position already was."
+  },
+  {
+   "topic": "cargo:pr-16811",
+   "symptom": "sccache used as RUSTC_WRAPPER fails with a 'Compiler not supported' message when a RUSTC_WORKSPACE_WRAPPER is set, during Cargo's rustc -vV probe.",
+   "cause": "Cargo did not export the CARGO environment variable for that version probe, though sccache relies on it to recognise the workspace wrapper setup.",
+   "fix": "Cargo now sets the CARGO environment variable when it runs the rustc -vV probe, matching what Compilation::fill_env() does for ordinary compiler invocations."
+  },
+  {
+   "topic": "cargo:pr-16423",
+   "symptom": "cargo locate-project --workspace is slow in big workspaces because it loads every member just to print the workspace root path.",
+   "cause": "The command always performed a full workspace load, parsing all member manifests and resolving path dependencies.",
+   "fix": "A fast path in workspace.rs reads only the manifests needed to find the root when the package is listed as a member (including globs) and not excluded, with a full load otherwise."
+  },
+  {
+   "topic": "cargo:pr-16435",
+   "symptom": "cargo vendor --respect-source-config fails when the source is a local registry, a regression since Cargo 1.89.",
+   "cause": "Direct extraction of .crate files assumed they sit in the registry cache under CARGO_HOME, but local registries keep tarballs next to their index.",
+   "fix": "The cache_path lookup was moved into the RegistryData trait so each registry type supplies its own tarball location."
+  },
+  {
+   "topic": "duckdb:pr-17242",
+   "symptom": "DuckDB writes fixed-size ARRAY columns to Parquet so that polars, pyarrow and ClickHouse read them with an extra nesting level, showing list[struct[1]].",
+   "cause": "The Parquet writer did not follow the specification's list layout for arrays and added an additional nested element.",
+   "fix": "The writer was changed to emit the standard list structure, so other readers see a plain list; array size is still not recorded in the file."
+  },
+  {
+   "topic": "duckdb:pr-24171",
+   "symptom": "DuckDB read_json_auto turns ISO 8601 strings that carry Z or a numeric offset into plain TIMESTAMP and discards the offset.",
+   "cause": "JSON type detection had no TIMESTAMP WITH TIME ZONE candidate, so zone-bearing strings fell into the naive timestamp type.",
+   "fix": "TIMESTAMP_TZ was added as a JSON auto-detect candidate that is chosen only if every non-null sample has an offset or Z; naive values stay TIMESTAMP and mixed fields fall back to VARCHAR."
+  },
+  {
+   "topic": "duckdb:pr-23829",
+   "symptom": "An equality filter on a BLOB or VARCHAR column with strings over 12 bytes returns wrong rows from a Parquet file written by parquet-rs.",
+   "cause": "Bloom-filter pruning hashed the BLOB constant by its escaped text form such as \\xFF instead of its raw bytes, wrongly excluding row groups that contained matches.",
+   "fix": "The Parquet reader now hashes the raw BLOB payload and applies bloom-filter pruning only to direct column-equals-constant predicates, not computed expressions such as to_hex(blob)."
+  },
+  {
+   "topic": "duckdb:pr-24776",
+   "symptom": "DuckDB names an unaliased output column with the case typed in the query rather than the catalog's spelling when the reference differs only by letter case.",
+   "cause": "After the Identifier class switched to case-insensitive equality, comparing the registered name with the written name no longer noticed case-only differences, so the alias-restoration logic was skipped.",
+   "fix": "bind_context.cpp now compares the raw identifier name strings exactly for this output-name check, while lookups stay case-insensitive, with a binder test added."
+  },
+  {
+   "topic": "duckdb:pr-24735",
+   "symptom": "The DuckDB CLI duckbox mode prints two different case-sensitive ENUM types, such as ENUM('A','a') and ENUM('a','A'), identically in lowercase.",
+   "cause": "BoxRendererImplementation::RenderType() lowercased the entire type string, destroying the case of ENUM labels.",
+   "fix": "The fallback path no longer applies StringUtil::Lower to the whole type string, so the ENUM labels appear as LogicalType::ToString() produces them."
+  },
+  {
+   "topic": "duckdb:pr-22892",
+   "symptom": "DuckDB returns the raw path instead of the parse_filename result when a view with parse_filename is queried using QUALIFY with row_number.",
+   "cause": "The top-n window elimination rewrite used late materialization via a rowid semi-join, which rebuilt payload columns from the base table and silently dropped computed expressions like parse_filename.",
+   "fix": "topn_window_elimination.cpp now keeps late materialization for payloads that are plain column references (optionally cast), so value-transforming expressions are evaluated rather than lost."
+  },
+  {
+   "topic": "duckdb:pr-21056",
+   "symptom": "DuckDB runs out of memory on SELECT DISTINCT with a small LIMIT over a column with very many distinct values, as if every distinct value were computed first.",
+   "cause": "The plan applied the limit only after the distinct or group-by operator had finished, so all groups had to be held in memory.",
+   "fix": "Added a PhysicalLimitedDistinct operator that stops once enough groups are found; the planner picks it for distinct or group-by queries with a limit and no aggregates or complex grouping sets."
+  },
+  {
+   "topic": "duckdb:pr-23491",
+   "symptom": "In DuckDB, LIST(DISTINCT c ORDER BY c) used as a window function can return elements in descending instead of ascending order.",
+   "cause": "For DISTINCT window aggregates, a matching window ORDER BY was treated as replacing the aggregate's own ordering, which dropped the order ordered aggregates like LIST need.",
+   "fix": "window_aggregate_function.cpp now keeps the aggregate-local ordering for DISTINCT window aggregates, and a regression test checks the result [0, 1]."
+  },
+  {
+   "topic": "duckdb:pr-341",
+   "symptom": "DuckDB httpfs fails with HTTP 0 / internal server error against an API such as OpenAI that supports neither HEAD nor Range requests, though curl works.",
+   "cause": "When HEAD is unavailable the client probes with Range: bytes=0-1, and that probe threw on error, so the fallback to a full GET never happened.",
+   "fix": "src/httpfs.cpp now lets a failed Range: bytes=0-1 probe fall back to a full GET download."
+  },
+  {
+   "topic": "pandas:pr-61451",
+   "symptom": "The pandas DataFrame constructor raises errors for a valid 2D array-like object, such as a vtk array, that merely has a name attribute.",
+   "cause": "Any input with a .name attribute was assumed to be a Series or Index.",
+   "fix": "The constructor now applies the named Series/Index handling only for real ABCSeries or ABCIndex instances with a non-None name, and a test covers array-like subclasses carrying name."
+  },
+  {
+   "topic": "pandas:pr-63318",
+   "symptom": "pandas read_excel returns pd.Timestamp for datetimes with the calamine engine but datetime.datetime with openpyxl in columns of mixed types.",
+   "cause": "The calamine reader converted date and time values to pandas types instead of standard library types.",
+   "fix": "The calamine reader now yields datetime.datetime and datetime.timedelta, matching openpyxl."
+  },
+  {
+   "topic": "pandas:pr-65413",
+   "symptom": "Series.map with a defaultdict on a categorical column turns missing values into NaN instead of the dictionary's default value.",
+   "cause": "Categorical.map looked up NA with mapper.get(np.nan, np.nan), and dict.get bypasses __missing__, so the default factory never ran.",
+   "fix": "In categorical.py the NA lookup now uses mapper[np.nan], which honours __missing__, with a KeyError fallback for dict-like mappers."
+  },
+  {
+   "topic": "pandas:pr-65470",
+   "symptom": "Reading compressed CSV through fsspec fails with 'ValueError: seek of closed file' on a Tar filesystem after upgrading to fsspec 2026.4.",
+   "cause": "pandas.io.common._get_filepath_or_buffer called fsspec.open(...).open() and discarded the OpenFile object, which fsspec requires to stay alive while the handle is used.",
+   "fix": "The function now keeps the OpenFile alive for as long as the returned file handle is in use, so the temporary fsspec upper pin can be removed."
+  },
+  {
+   "topic": "pandas:pr-61871",
+   "symptom": "DataFrame.describe(include=['datetime']) on a frame without datetime columns raises the unhelpful error 'No objects to concatenate'.",
+   "cause": "The per-dtype describe results were concatenated even when the requested dtype matched no columns, leaving nothing to join.",
+   "fix": "describe.py now raises a ValueError stating that no columns match the given include or exclude dtypes."
+  },
+  {
+   "topic": "pandas:pr-63470",
+   "symptom": "Series.dt.seconds and similar duration fields give different results or slow performance for pyarrow duration dtype compared with NumPy timedelta.",
+   "cause": "Arrow durations were converted to a NumPy TimedeltaArray and the components were derived from it, rather than computed natively.",
+   "fix": "Duration components of ArrowDtype (days, seconds, microseconds, nanoseconds, components and others) are now computed directly with PyArrow compute kernels."
+  },
+  {
+   "topic": "compose:pr-39389",
+   "symptom": "Docker daemon healthchecks fail for a Linux container run on Windows with LCOW because the wrong shell executes the test command.",
+   "cause": "The daemon chose the healthcheck shell from the host's platform rather than the container's platform.",
+   "fix": "daemon/health.go now checks the container's platform when running on Windows and selects the matching shell."
+  },
+  {
+   "topic": "compose:pr-12122",
+   "symptom": "Docker Compose deadlocks when a logging-driver container such as fluentbit is recreated while a dependent app container keeps writing logs to it.",
+   "cause": "Compose stopped dependents of a recreated service and fully recreated them, and stopping the logging service blocked the engine while dependents still tried to ship logs.",
+   "fix": "convergence.go now restarts dependent containers when needed instead of fully recreating them, avoiding the lock; an e2e test with a logging-driver fixture was added."
+  },
+  {
+   "topic": "compose:pr-10090",
+   "symptom": "docker compose up on Windows fails with hcsshim CreateComputeSystem 'request is not supported' when a service uses volumes.",
+   "cause": "Compose set both the older Volumes field and Mounts, and for Windows containers the engine lowercases the anonymous Volumes variant, producing duplicate volume definitions.",
+   "fix": "create.go no longer fills the older Volumes field and relies only on Mounts."
+  },
+  {
+   "topic": "compose:pr-12272",
+   "symptom": "Docker Compose scale down removes the wrong replicas: obsolete containers are sorted first but the highest-numbered ones get stopped and removed.",
+   "cause": "The sort order used for choosing containers to remove disagreed with the order in which they were stopped.",
+   "fix": "convergence.go now always removes obsolete containers first and then those with the highest numbers when scaling down, and a scale test covers replacement with --no-recreate."
+  },
+  {
+   "topic": "compose:pr-7744",
+   "symptom": "docker-compose 1.27.0 rejects an external overlay network with 'declared as external but specifies additional attributes (driver)'.",
+   "cause": "The external network check treated the driver property as an extra attribute, though Swarm nodes do not register overlay networks created on other nodes.",
+   "fix": "config.py now allows the driver property for an external network when it is overlay, which also skips verifying that the network exists."
+  },
+  {
+   "topic": "compose:pr-12386",
+   "symptom": "Docker Compose 2.32.0 needlessly recreates containers and loses volume data even though the compose file is unchanged.",
+   "cause": "The config hash comparison used volume reference names, which can differ from the real volume names, producing false positives for needing recreation.",
+   "fix": "convergence.go now checks, for volume mounts only, whether the service actually mounts the intended volume instead of relying on the reference name."
+  },
+  {
+   "topic": "helm:pr-8478",
+   "symptom": "helm dependency update writes a version range instead of a pinned version into the lockfile for file:// dependencies or repositories not added with helm repo add.",
+   "cause": "The lock code used the requested range as the version when it could not resolve a concrete chart version.",
+   "fix": "For file:// dependencies the update now reads the chart's real version, and for repositories that were never added it reports an error instead of locking the range."
+  },
+  {
+   "topic": "helm:pr-30697",
+   "symptom": "helm install --take-ownership leaves existing custom resources and CRDs unchanged and still reports success.",
+   "cause": "CRs and CRDs were merged without a three-way merge, which produced an empty patch.",
+   "fix": "When --take-ownership is used, Helm now applies a three-way merge for these resources, leaving other behavior as before."
+  },
+  {
+   "topic": "helm:pr-44636",
+   "symptom": "Every Helm command that opens a tunnel logs 'Unable to create listener: Error listen tcp6 [::1]' when IPv6 is disabled on the machine.",
+   "cause": "The client-go port forwarder reports a failed IPv6 listener through runtime.HandleError, although the IPv4 tunnel may still work and real failures are reported elsewhere.",
+   "fix": "The PR removes that error log call, so no misleading message appears when only the IPv6 listener fails."
+  },
+  {
+   "topic": "helm:pr-10387",
+   "symptom": "helm --wait times out forever on a StatefulSet that uses a rolling update partition when the chart change does not alter the pod template.",
+   "cause": "With a partition above the replica count, or an unchanged template, updatedReplicas never reaches the computed expected replicas, which can even become negative.",
+   "fix": "The StatefulSet readiness check in pkg/kube/ready.go now handles both cases so the set counts as ready."
+  },
+  {
+   "topic": "helm:pr-31579",
+   "symptom": "helm test <release> --logs fails with 'pods not found' when the test hook uses a hook-succeeded or hook-failed delete policy.",
+   "cause": "Hook pods were deleted according to their policy before Helm had a chance to fetch their logs.",
+   "fix": "Hook deletion now runs only after the logs have been retrieved successfully."
+  },
+  {
+   "topic": "helm:pr-31393",
+   "symptom": "helm upgrade silently ignores failures to delete resources that are no longer part of the chart, for example when the service account lacks delete permission.",
+   "cause": "In pkg/kube/client.go a failed deleteResource call only logged a message and continued, so the upgrade reported success.",
+   "fix": "Deletion failures during upgrade are now returned as an error, so the output reads 'UPGRADE FAILED: failed to delete resource' with the Kubernetes forbidden message."
+  },
+  {
+   "topic": "helm:pr-6722",
+   "symptom": "helm upgrade --install fails with 'Error: unsupported format' when it ends up performing a fresh install, although the chart is installed.",
+   "cause": "The install path taken from the upgrade command never had its output format set.",
+   "fix": "cmd/helm/upgrade.go now sets the output format for the install case of helm upgrade --install."
+  },
+  {
+   "topic": "caddy:pr-7782",
+   "symptom": "Caddy's http.request.proto placeholder shows a trailing .0 version on the two newer protocols, strings that the specifications do not define.",
+   "cause": "The placeholder passes through Go's raw protocol string, which includes a trailing zero minor version on the newer protocols.",
+   "fix": "Caddy gains the placeholder proto_name, backed by a GetProtoName helper to map the raw values to HTTP/2 and HTTP/3, leaving HTTP/1.x untouched; the placeholder docs explain the difference."
+  },
+  {
+   "topic": "caddy:pr-7618",
+   "symptom": "After Caddy rotates a log file, the new file ends up with tighter permissions than the configured mode because the process umask is applied.",
+   "cause": "The rotation library only applied the configured file mode reliably on first creation, not on files created during rotation.",
+   "fix": "The dependency on the timberjack logging library was raised to v1.4.1, which includes its own fix that preserves the configured file mode after rotation."
+  },
+  {
+   "topic": "prometheus:pr-19343",
+   "symptom": "Prometheus OTLP receiver returns a 500 and rolls back the whole write when a metric in the payload has no data points.",
+   "cause": "The whole payload is one TSDB transaction, and an error for a single empty metric made ConsumeMetrics roll the entire thing back.",
+   "fix": "For metrics without data points the handler now yields a warning and not an error, so the other metrics in the payload are still ingested."
+  },
+  {
+   "topic": "prometheus:pr-17954",
+   "symptom": "OTLP-to-remote-write conversion in Prometheus silently ignores attribute creation errors when translating sum data points.",
+   "cause": "In addSumNumberDataPoints, a refactor made the createAttributes error branch return nil instead of the error.",
+   "fix": "The function in number_data_points.go now returns the error, matching what addGaugeNumberDataPoints already did."
+  },
+  {
+   "topic": "prometheus:pr-17599",
+   "symptom": "Prometheus AWS ECS service discovery finds only awsvpc tasks and silently ignores tasks running in bridge or host network mode.",
+   "cause": "The ECS role only handled tasks with a dedicated network interface and had no logic for tasks that share the EC2 instance's address.",
+   "fix": "Discovery now also covers host and bridge modes using the hosting instance's IP, and extra EC2 instance labels are exposed for EC2 launch types in any mode."
+  },
+  {
+   "topic": "etcd:pr-19405",
+   "symptom": "After moving etcd up one patch release from 3.5.15 to 3.5.16, every request shows a latency spike of about 5 seconds each time compaction runs, failing a Kubernetes scale test.",
+   "cause": "A commit changed compaction batching so the fixed 10 ms ticker fired regardless of batch duration, letting slow batches run back to back and block other operations.",
+   "fix": "kvstore_compaction.go went back to the earlier behavior that guarantees a 10 ms pause between compaction batches, leaving room for reads and writes."
+  },
+  {
+   "topic": "etcd:pr-15759",
+   "symptom": "The etcd common test TestAuthMemberRemove is flaky because a Status call to a follower fails with an invalid auth token error and the client does not recover.",
+   "cause": "A follower may not yet have replicated the auth token, and the maintenance Status API returned a raw error the client could not recognise as an auth failure needing a token refresh.",
+   "fix": "The maintenance Status handler now converts the error to a gRPC error before returning, like other APIs, so the client can refresh its token and retry."
+  },
+  {
+   "topic": "cargo:pr-16754",
+   "symptom": "PackageIdSpec::parse in Cargo panics when a URL-style package spec ends in a hash sign with nothing after it.",
+   "cause": "The from_url function did not handle an empty fragment before inspecting its characters.",
+   "fix": "It now returns a PackageIdSpecError with the EmptyFragment kind instead of panicking."
+  },
+  {
+   "topic": "caddy:pr-7690",
+   "symptom": "The golangci-lint GitHub Action for Caddy suddenly fails because the unpinned latest linter version reports many new gosec, govet and modernize findings across the repo.",
+   "cause": "The workflow requested the newest golangci-lint release, which introduced stricter checks that the existing code (cookie settings, loop style, reflect usage) did not satisfy.",
+   "fix": "The PR sets explicit security attributes on browse and sticky-session cookies, iterates in reverse with slices.Backward, switches to reflect.Pointer, and documents one same-origin redirect as a gosec false positive."
+  },
+  {
+   "topic": "etcd:pr-18245",
+   "symptom": "etcd with authentication enabled prints two info-level log lines about deleted simple tokens on every /readyz poll, flooding the server log.",
+   "cause": "Expired simple auth tokens were removed with an info-level log message, and frequent health polling creates a fresh token each time.",
+   "fix": "The log statement in server/auth/simple_token.go for deleting a token after the token TTL was lowered from info to debug level."
+  },
+  {
+   "topic": "etcd:pr-22208",
+   "symptom": "etcdctl endpoint status with the fields output format prints the RaftTerm value two times.",
+   "cause": "The header of the response and the status body both report the same raft term, and the fields printer emitted both.",
+   "fix": "The duplicate RaftTerm print was removed from the fields printer so the term appears once, matching the table and JSON formats."
+  },
+  {
+   "topic": "tauri:pr-12723",
+   "symptom": "In Tauri, keeping a reference from app.state() and then calling unmanage on the same type leaves a dangling reference and causes use-after-free.",
+   "cause": "Manager::unmanage returned and dropped the managed state while earlier borrowed references could still point at it, making StateManager unsound.",
+   "fix": "Manager::unmanage was deprecated in the Tauri crate, with state handling changes in state.rs and lib.rs, instead of keeping a removal API that can invalidate borrowed state."
+  },
+  {
+   "topic": "tauri:pr-13581",
+   "symptom": "A Tauri app on Ubuntu or Fedora under Wayland shows a generic gear placeholder instead of the app icon in the dock and app grid.",
+   "cause": "The generated Linux desktop entry lacked a StartupWMClass matching the app name, so the desktop environment could not associate the window with its icon.",
+   "fix": "The bundler's desktop file now sets StartupWMClass to the application name, which makes the icon appear in the dock and grid view."
+  },
+  {
+   "topic": "tauri:pr-12069",
+   "symptom": "A Tauri JavaScript Channel never calls onmessage for some message sequences, because certain out-of-order messages stay pending forever.",
+   "cause": "Pending messages were stored in an object whose keys were ordered with the default sort, so the next expected id was not reliably found.",
+   "fix": "The Channel code in packages/api/src/core.ts now queues messages in an array to execute in order, and a spam command was added to the example app for testing."
+  },
+  {
+   "topic": "tauri:pr-15474",
+   "symptom": "Calling once() on a Tauri fs Scope deadlocks, because the listener callback tries to use the scope's own listener API during emit.",
+   "cause": "emit invoked listeners while holding the non-reentrant event_listeners mutex, and once, listen and unlisten lock that same mutex again from inside the callback.",
+   "fix": "Scope::emit in scope/fs.rs now queues pending listener actions while emitting, following the pattern used for other event listeners."
+  },
+  {
+   "topic": "cargo:pr-16439",
+   "symptom": "cargo vendor leaves .gitattributes files in package subdirectories, and git then rewrites line endings in vendored code, causing checksum failures.",
+   "cause": "Vendoring filtered .gitattributes, .gitignore and .git only at the top level of each package, so nested copies were kept.",
+   "fix": "cargo vendor now also filters these git control files in nested directories of each package."
+  },
+  {
+   "topic": "cargo:pr-17256",
+   "symptom": "The profile_trim_paths tests for split-debuginfo fail on riscv64gc-unknown-linux-gnu when running cargo's test suite from the Rust repository.",
+   "cause": "The packed and unpacked cases ran on every Linux host, though some targets report only off for split-debuginfo, so cargo omits the argument the tests expect.",
+   "fix": "Those test cases now use the requires_host_split_debuginfo requirement so they run only on hosts that support the modes."
+  },
+  {
+   "topic": "cargo:pr-17322",
+   "symptom": "cargo clean --doc removes only target/doc and leaves documentation built for an explicit or configured target under target/<triple>/doc.",
+   "cause": "The clean operation always picked the top-level doc directory and did not resolve the requested or default compile kinds first.",
+   "fix": "cargo_clean.rs now resolves compile kinds before choosing doc directories, so cleaning matches cargo doc, with tests for --target and build.target in both layouts."
+  },
+  {
+   "topic": "pandas:pr-61114",
+   "symptom": "Reindexing columns after unstack on data with Period dtype returns wrong results in pandas.",
+   "cause": "BaseBlockManager.reindex_indexer used a hardcoded list of dtypes known to hold 2D values that omitted PeriodDtype, so only the first element was returned.",
+   "fix": "PeriodDtype was added to the set of types treated as allowing 2D values in reindex_indexer."
+  },
+  {
+   "topic": "pandas:pr-61920",
+   "symptom": "IntervalIndex.unique() in pandas returns only the first interval when all interval borders are negative.",
+   "cause": "Deduplication relied on viewing the interval data as complex128, which breaks for negative floats and integers.",
+   "fix": "The IntervalArray code in arrays/interval.py no longer uses the complex128 view for deduplication, with a test for negative intervals."
+  },
+  {
+   "topic": "pandas:pr-64678",
+   "symptom": "In pandas, assigning with loc to a new key silently changes the dtype of the Series or DataFrame, for example int to float or extension dtype to object.",
+   "cause": "Expansion paths disagree on dtype handling: some use concat-like casting, so adding a row can change dtype without notice.",
+   "fix": "The PR adds a deprecation warning, raised from infer_and_maybe_downcast via _post_expansion_casting, saying dtype will be kept in future, while int-to-float promotion for NaN stays allowed."
+  },
+  {
+   "topic": "pandas:pr-64816",
+   "symptom": "DataFrame.where or mask in pandas raises TypeError when the condition is a Series and axis=1.",
+   "cause": "The condition Series was always broadcast along axis 0, and a scalar other was wrongly marked for block-level alignment when axis=1.",
+   "fix": "The code in generic.py now respects the axis for broadcasting the condition and skips alignment for scalar other, with a regression test."
+  },
+  {
+   "topic": "pandas:pr-65041",
+   "symptom": "np.isnan on a pandas Series or Index with pyarrow dtype raises TypeError when NaN and NA are distinguished.",
+   "cause": "The default ufunc path converted the data to an object-dtype NumPy array, on which isnan fails.",
+   "fix": "ArrowExtensionArray.__array_ufunc__ now intercepts np.isnan and uses pc.is_nan for numeric pyarrow types, propagating NA; other types use the default path."
+  },
+  {
+   "topic": "pandas:pr-65042",
+   "symptom": "Creating a pandas Categorical with a huge number of categories is slow because an is_unique check runs repeatedly.",
+   "cause": "Construction went through CategoricalDtype.update_dtype, which revalidated categories that were already validated.",
+   "fix": "_simple_new and __init__ now check ordered directly and use _from_fastpath, and update_dtype also uses _from_fastpath to skip repeated uniqueness and NA checks."
+  },
+  {
+   "topic": "pandas:pr-65278",
+   "symptom": "DataFrame.plot on a frame with a DatetimeIndex and thousands of columns becomes very slow in pandas.",
+   "cause": "LinePlot._make_plot reformatted the date axis and reset xlim for each column, recreating locators and scanning all lines, which scales quadratically with column count.",
+   "fix": "The unique time-series axes are collected in the column loop, and format_dateaxis plus the xlim reset run once per axis afterward."
+  },
+  {
+   "topic": "pandas:pr-65902",
+   "symptom": "Series.dt.isocalendar() on pyarrow date data loses the original index in pandas.",
+   "cause": "ArrowTemporalProperties.isocalendar() built its result DataFrame without an index, so it got a default RangeIndex.",
+   "fix": "The method now passes the original index when building the result DataFrame."
+  },
+  {
+   "topic": "pandas:pr-60251",
+   "symptom": "pprint_thing with quote_strings=True in pandas produces wrong output for strings that contain single quotes.",
+   "cause": "The quoting logic did not handle embedded single quotes in strings, including when FrozenList formats itself.",
+   "fix": "FrozenList.__str__ now escapes single quotes and pprint_thing in printing.py was updated to replace single quotes, with tests."
+  }
+ ]
+}
