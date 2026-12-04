@@ -1,0 +1,3641 @@
+{
+  "schema_version": 2,
+  "track": "oss-real",
+  "license": "Apache-2.0 (curated metadata & excerpts from MIT / Apache-2.0 / BSD-3-Clause upstream repositories)",
+  "note": "200 real engineering fixes curated from merged GitHub PRs across 16 permissive-licensed open-source repositories. PR titles and issue text are excluded from what_worked to prevent query leakage.",
+  "source_repos": [
+    {
+      "repo": "vitejs/vite",
+      "license": "MIT",
+      "count": 14
+    },
+    {
+      "repo": "microsoft/TypeScript",
+      "license": "Apache-2.0",
+      "count": 14
+    },
+    {
+      "repo": "prisma/prisma",
+      "license": "Apache-2.0",
+      "count": 12
+    },
+    {
+      "repo": "pydantic/pydantic",
+      "license": "MIT",
+      "count": 14
+    },
+    {
+      "repo": "pallets/flask",
+      "license": "BSD-3-Clause",
+      "count": 12
+    },
+    {
+      "repo": "fastapi/fastapi",
+      "license": "MIT",
+      "count": 6
+    },
+    {
+      "repo": "caddyserver/caddy",
+      "license": "Apache-2.0",
+      "count": 14
+    },
+    {
+      "repo": "prometheus/prometheus",
+      "license": "Apache-2.0",
+      "count": 14
+    },
+    {
+      "repo": "etcd-io/etcd",
+      "license": "Apache-2.0",
+      "count": 12
+    },
+    {
+      "repo": "tokio-rs/tokio",
+      "license": "MIT",
+      "count": 14
+    },
+    {
+      "repo": "tauri-apps/tauri",
+      "license": "Apache-2.0 OR MIT",
+      "count": 14
+    },
+    {
+      "repo": "rust-lang/cargo",
+      "license": "Apache-2.0 OR MIT",
+      "count": 12
+    },
+    {
+      "repo": "duckdb/duckdb",
+      "license": "MIT",
+      "count": 12
+    },
+    {
+      "repo": "pandas-dev/pandas",
+      "license": "BSD-3-Clause",
+      "count": 12
+    },
+    {
+      "repo": "docker/compose",
+      "license": "Apache-2.0",
+      "count": 12
+    },
+    {
+      "repo": "helm/helm",
+      "license": "Apache-2.0",
+      "count": 12
+    }
+  ],
+  "lessons": [
+    {
+      "id": "oss-001",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "typescript",
+      "repo": "vitejs/vite",
+      "license": "MIT",
+      "pr_number": 23147,
+      "pr_url": "https://github.com/vitejs/vite/pull/23147",
+      "topic": "vite:pr-23147",
+      "what_worked": "When `css.transformer` is `lightningcss`, a configured `css.lightningcss.visitor` runs twice over production CSS: once while bundling, then again during minify. `minifyCSS` spreads the whole `css.lightningcss` config into lightningcss's `transform()`, so the visitor and any `customAtRules` run a second time over CSS that was already transformed.",
+      "what_failed": "Merged fix from vitejs/vite (#23147)",
+      "file_paths": [
+        "packages/vite/src/node/plugins/css.ts",
+        "playground/css-lightningcss/__tests__/css-lightningcss.spec.ts",
+        "playground/css-lightningcss/minify.css",
+        "playground/css-lightningcss/vite.config.js"
+      ]
+    },
+    {
+      "id": "oss-002",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "typescript",
+      "repo": "vitejs/vite",
+      "license": "MIT",
+      "pr_number": 21963,
+      "pr_url": "https://github.com/vitejs/vite/pull/21963",
+      "topic": "vite:pr-21963",
+      "what_worked": "`resolveBuildEnvironmentOptions()` defaults all server builds to `rolldownOptions.platform: 'node'`, including when `ssr.target` is `'webworker'`. This causes Rolldown to emit `createRequire(import.meta.url)` for CJS interop, which crashes on Cloudflare Workers where `import.meta.url` is `undefined`.",
+      "what_failed": "Merged fix from vitejs/vite (#21963)",
+      "file_paths": [
+        "packages/vite/src/node/build.ts",
+        "packages/vite/src/node/config.ts",
+        "playground/ssr-webworker/__tests__/ssr-webworker.spec.ts"
+      ]
+    },
+    {
+      "id": "oss-003",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "typescript",
+      "repo": "vitejs/vite",
+      "license": "MIT",
+      "pr_number": 22687,
+      "pr_url": "https://github.com/vitejs/vite/pull/22687",
+      "topic": "vite:pr-22687",
+      "what_worked": "`wrapId` and `unwrapId` (`packages/vite/src/shared/utils.ts`) and the Lightning CSS filename encoder (`packages/vite/src/node/plugins/css.ts`) encode/decode null bytes with `String.prototype.replace` and a string pattern, which only replaces the first occurrence. When an id contains more than one null byte, only the first is handled.",
+      "what_failed": "Merged fix from vitejs/vite (#22687)",
+      "file_paths": [
+        "packages/vite/src/node/plugins/css.ts",
+        "packages/vite/src/shared/__tests__/utils.spec.ts",
+        "packages/vite/src/shared/utils.ts"
+      ]
+    },
+    {
+      "id": "oss-004",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "typescript",
+      "repo": "vitejs/vite",
+      "license": "MIT",
+      "pr_number": 22497,
+      "pr_url": "https://github.com/vitejs/vite/pull/22497",
+      "topic": "vite:pr-22497",
+      "what_worked": "In a virtual module, `import.meta.glob('./...')` silently returned `{}` instead of erroring. The documented `\"In virtual modules, all globs must start with '/'\"` guard was unreachable whenever the relative pattern matched zero files, so the failure mode was completely silent - no log, no warning, no thrown error.",
+      "what_failed": "Merged fix from vitejs/vite (#22497)",
+      "file_paths": [
+        "packages/vite/src/node/__tests__/plugins/importGlob/fixture.spec.ts",
+        "packages/vite/src/node/plugins/importMetaGlob.ts"
+      ]
+    },
+    {
+      "id": "oss-005",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "typescript",
+      "repo": "vitejs/vite",
+      "license": "MIT",
+      "pr_number": 23295,
+      "pr_url": "https://github.com/vitejs/vite/pull/23295",
+      "topic": "vite:pr-23295",
+      "what_worked": "`convertTargets` returns an empty object when every entry is `esnext` (or when `build.cssTarget` is `false`), and `minifyCSS` passes that straight to Lightning CSS. Lightning CSS reads `targets: {}` as \"no browser supports anything\" and runs compatibility lowering, while `undefined` means no constraints.",
+      "what_failed": "Merged fix from vitejs/vite (#23295)",
+      "file_paths": [
+        "packages/vite/src/node/__tests__/plugins/css.spec.ts",
+        "packages/vite/src/node/plugins/css.ts"
+      ]
+    },
+    {
+      "id": "oss-006",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "typescript",
+      "repo": "vitejs/vite",
+      "license": "MIT",
+      "pr_number": 22555,
+      "pr_url": "https://github.com/vitejs/vite/pull/22555",
+      "topic": "vite:pr-22555",
+      "what_worked": "Emit a runtime deprecation warning when `envFile: false` is used. - Keep the existing backward-compatible behavior that maps `envFile: false` to `envDir: false`. - Add config tests covering the warning path and the non-warning `envDir: false` path. - Note the deprecation in the migration guide.",
+      "what_failed": "Merged fix from vitejs/vite (#22555)",
+      "file_paths": [
+        "packages/vite/src/node/__tests__/config.spe",
+        "packages/vite/src/node/config.ts"
+      ]
+    },
+    {
+      "id": "oss-007",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "typescript",
+      "repo": "vitejs/vite",
+      "license": "MIT",
+      "pr_number": 21312,
+      "pr_url": "https://github.com/vitejs/vite/pull/21312",
+      "topic": "vite:pr-21312",
+      "what_worked": "Understand the current issue with `import.meta.resolve` detection - Replace `code.includes('import.meta.resolve')` with regex that handles whitespace - Create test case for multi-line formatted `import.meta.resolve` - Test the fix manually - Run linter and formatter - Run broader test suite to ensure no regressions - Address code review feedback - Hoist regex constant - Reuse...",
+      "what_failed": "Merged fix from vitejs/vite (#21312)",
+      "file_paths": [
+        "packages/vite/src/node/__tests__/config.spec.ts",
+        "packages/vite/src/node/__tests__/fixtures/config/import-meta/vite.config.ts",
+        "packages/vite/src/node/config.ts"
+      ]
+    },
+    {
+      "id": "oss-008",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "typescript",
+      "repo": "vitejs/vite",
+      "license": "MIT",
+      "pr_number": 22185,
+      "pr_url": "https://github.com/vitejs/vite/pull/22185",
+      "topic": "vite:pr-22185",
+      "what_worked": "`getLocalhostAddressIfDiffersFromDNS` (introduced in #22151, commit 56ec256) calls `dns.getDefaultResultOrder()` - but `dns` is aliased from `node:dns`'s `promises` namespace (`import { promises as dns }`), so it resolves to `dns.promises.getDefaultResultOrder()` at runtime.",
+      "what_failed": "Merged fix from vitejs/vite (#22185)",
+      "file_paths": [
+        "packages/vite/src/node/utils.ts"
+      ]
+    },
+    {
+      "id": "oss-009",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "typescript",
+      "repo": "vitejs/vite",
+      "license": "MIT",
+      "pr_number": 22357,
+      "pr_url": "https://github.com/vitejs/vite/pull/22357",
+      "topic": "vite:pr-22357",
+      "what_worked": "`convertEsbuildPluginToRolldownPlugin()` currently passes a throwing proxy to esbuild `onEnd` callbacks. That means normal esbuild-style code such as `if (!result.metafile) return` throws instead of seeing `undefined` when no metafile is available.",
+      "what_failed": "Merged fix from vitejs/vite (#22357)",
+      "file_paths": [
+        "packages/vite/src/node/optimizer/plugin",
+        "packages/vite/src/node/__tests__/optimizer/pluginConverter.spec.ts",
+        "packages/vite/src/node/optimizer/pluginConverter.ts"
+      ]
+    },
+    {
+      "id": "oss-010",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "typescript",
+      "repo": "vitejs/vite",
+      "license": "MIT",
+      "pr_number": 22945,
+      "pr_url": "https://github.com/vitejs/vite/pull/22945",
+      "topic": "vite:pr-22945",
+      "what_worked": "`module-runner` uses the `Buffer` global in two places on the stack-trace source-mapping path: - `decodeBase64` (`packages/vite/src/module-runner/utils.ts`) guards `typeof Buffer === 'function'` at module load, but the selected arrow function dereferenced the bare `Buffer` global on every call - so deleting `globalThis.Buffer` *after* load makes the \"guarded\" branch throw...",
+      "what_failed": "Merged fix from vitejs/vite (#22945)",
+      "file_paths": [
+        "packages/vite/src/module-runner/sourcemap/interceptor.ts",
+        "packages/vite/src/module-runner/utils.ts",
+        "packages/vite/src/node/ssr/runtime/__tests__/server-source-maps.spec.ts"
+      ]
+    },
+    {
+      "id": "oss-011",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "typescript",
+      "repo": "vitejs/vite",
+      "license": "MIT",
+      "pr_number": 23009,
+      "pr_url": "https://github.com/vitejs/vite/pull/23009",
+      "topic": "vite:pr-23009",
+      "what_worked": "During concurrent SSR module evaluation after HMR, `isCircularRequest` checked whether an imported module ID appeared in the current callstack before checking whether that module was still in flight. A dependency can finish evaluation in another concurrent request while its ID remains in the caller callstack.",
+      "what_failed": "Merged fix from vitejs/vite (#23009)",
+      "file_paths": [
+        "packages/vite/src/module-runner/runner.ts",
+        "packages/vite/src/node/ssr/runtime/__tests__/fixtures/hmr-evaluated-import-race/evaluated.js",
+        "packages/vite/src/node/ssr/runtime/__tests__/fixtures/hmr-evaluated-import-race/shared.js",
+        "packages/vite/src/node/ssr/runtime/__tests__/server-hmr.spec.ts"
+      ]
+    },
+    {
+      "id": "oss-012",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "typescript",
+      "repo": "vitejs/vite",
+      "license": "MIT",
+      "pr_number": 22611,
+      "pr_url": "https://github.com/vitejs/vite/pull/22611",
+      "topic": "vite:pr-22611",
+      "what_worked": "When using glob patterns in `optimizeDeps.include` (e.g. `my-pkg/*`), Vite expands the pattern against the package's `exports` field. The non-glob path of that expansion unconditionally added every export key to the candidate list, including keys with a `null` value.",
+      "what_failed": "Merged fix from vitejs/vite (#22611)",
+      "file_paths": [
+        "packages/vite/src/node/__tests__/fixtures/glob-exports/node_modules/my-pkg/dist/index.js",
+        "packages/vite/src/node/__tests__/fixtures/glob-exports/node_modules/my-pkg/dist/public.js",
+        "packages/vite/src/node/__tests__/fixtures/glob-exports/node_modules/my-pkg/dist/utils.js",
+        "packages/vite/src/node/__tests__/fixtures/glob-exports/node_modules/my-pkg/package.json",
+        "packages/vite/src/node/__tests__/optimizer/resolve.spec.ts",
+        "packages/vite/src/node/optimizer/resolve.ts"
+      ]
+    },
+    {
+      "id": "oss-013",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "typescript",
+      "repo": "vitejs/vite",
+      "license": "MIT",
+      "pr_number": 22275,
+      "pr_url": "https://github.com/vitejs/vite/pull/22275",
+      "topic": "vite:pr-22275",
+      "what_worked": "`cssPlugin.buildEnd()` and `scssProcessor.close()` were synchronous but dropped an async `worker?.stop()` promise. On the scss path, that promise awaits `compiler.dispose()`, which sends the IPC shutdown to the sass-embedded Dart subprocess - so `server.close()` could resolve while the Dart worker was still running, leaving its `ChildProcess` handle alive on the event loop.",
+      "what_failed": "Merged fix from vitejs/vite (#22275)",
+      "file_paths": [
+        "packages/vite/src/node/__tests__/plugins/cssPreprocessorTeardown.spec.ts",
+        "packages/vite/src/node/plugins/css.ts"
+      ]
+    },
+    {
+      "id": "oss-014",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "typescript",
+      "repo": "vitejs/vite",
+      "license": "MIT",
+      "pr_number": 22019,
+      "pr_url": "https://github.com/vitejs/vite/pull/22019",
+      "topic": "vite:pr-22019",
+      "what_worked": "When an imported binding was named `meta`, `ssrTransform` would incorrectly replace the `meta` in `import.meta` with the import binding accessor, corrupting the output. `isRefIdentifier` had no guard for `MetaProperty` parent nodes.",
+      "what_failed": "Merged fix from vitejs/vite (#22019)",
+      "file_paths": [
+        "packages/vite/src/node/ssr/__tests__/ssrTransform.spec.ts",
+        "packages/vite/src/node/ssr/ssrTransform.ts"
+      ]
+    },
+    {
+      "id": "oss-015",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "typescript",
+      "repo": "microsoft/TypeScript",
+      "license": "Apache-2.0",
+      "pr_number": 55638,
+      "pr_url": "https://github.com/microsoft/TypeScript/pull/55638",
+      "topic": "TypeScript:pr-55638",
+      "what_worked": "With this PR, when a homomorphic mapped type is applied to a type with a symbol, we use the symbol of that type as the recursion identity. This is a better strategy than using the symbol of the mapped type, which doesn't work well for recursive mapped types because they end up being considered deeply nested after just three levels.",
+      "what_failed": "Merged fix from microsoft/TypeScript (#55638)",
+      "file_paths": [
+        "src/compiler/checker.ts",
+        "src/compiler/types.ts",
+        "tests/baselines/reference/deeplyNestedMappedTypes.errors.txt",
+        "tests/baselines/reference/deeplyNestedMappedTypes.symbols",
+        "tests/baselines/reference/deeplyNestedMappedTypes.types",
+        "tests/cases/compiler/deeplyNestedMappedTypes.ts"
+      ]
+    },
+    {
+      "id": "oss-016",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "typescript",
+      "repo": "microsoft/TypeScript",
+      "license": "Apache-2.0",
+      "pr_number": 57403,
+      "pr_url": "https://github.com/microsoft/TypeScript/pull/57403",
+      "topic": "TypeScript:pr-57403",
+      "what_worked": "This is wildly more complicated than the issue would make you think, because it uncovers a few issues in how we construct \"single signature types\" and how that interacts with free type variable inference.",
+      "what_failed": "Merged fix from microsoft/TypeScript (#57403)",
+      "file_paths": [
+        "src/compiler/checker.ts",
+        "src/compiler/types.ts",
+        "tests/baselines/reference/api/typescript.d.ts",
+        "tests/baselines/reference/genericCallWithinOwnBodyCastTypeParameterIdentity.js",
+        "tests/baselines/reference/genericCallWithinOwnBodyCastTypeParameterIdentity.symbols",
+        "tests/baselines/reference/genericCallWithinOwnBodyCastTypeParameterIdentity.types"
+      ]
+    },
+    {
+      "id": "oss-017",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "typescript",
+      "repo": "microsoft/TypeScript",
+      "license": "Apache-2.0",
+      "pr_number": 58308,
+      "pr_url": "https://github.com/microsoft/TypeScript/pull/58308",
+      "topic": "TypeScript:pr-58308",
+      "what_worked": "During tsc -b the resolutions are shared across projects if the setting match. This means that if you resolved your own package name before building the project, you will get the \"input\" file as the resolution. And when we go to project that references this package and config, the input file will be used as resolution.",
+      "what_failed": "Merged fix from microsoft/TypeScript (#58308)",
+      "file_paths": [
+        "src/compiler/program.ts",
+        "src/testRunner/unittests/tsbuild/moduleResolution.ts",
+        "tests/baselines/reference/tsbuild/moduleResolution/shared-resolution-should-not-report-error.js",
+        "tests/baselines/reference/tsbuild/moduleResolution/when-resolution-is-not-shared.js"
+      ]
+    },
+    {
+      "id": "oss-018",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "typescript",
+      "repo": "microsoft/TypeScript",
+      "license": "Apache-2.0",
+      "pr_number": 58597,
+      "pr_url": "https://github.com/microsoft/TypeScript/pull/58597",
+      "topic": "TypeScript:pr-58597",
+      "what_worked": "There were two bugs in play: importModuleSpecifierPreference was only being considered in how to generate module specifiers between a given pair of files. But when computing auto-imports, there may be multiple files a missing symbol can be imported from, so the module specifier generation code is called multiple times, and multiple fixes are generated.",
+      "what_failed": "Merged fix from microsoft/TypeScript (#58597)",
+      "file_paths": [
+        "src/compiler/moduleSpecifiers.ts",
+        "src/compiler/types.ts",
+        "src/server/moduleSpecifierCache.ts",
+        "src/services/codefixes/importFixes.ts",
+        "tests/baselines/reference/tsserver/fourslashServer/autoImportProvider_importsMap1.js",
+        "tests/baselines/reference/tsserver/moduleSpecifierCache/caches-module-specifiers-within-a-file.js"
+      ]
+    },
+    {
+      "id": "oss-019",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "typescript",
+      "repo": "microsoft/TypeScript",
+      "license": "Apache-2.0",
+      "pr_number": 56418,
+      "pr_url": "https://github.com/microsoft/TypeScript/pull/56418",
+      "topic": "TypeScript:pr-56418",
+      "what_worked": "Adds ObjectFlags.Reference to the allowed object flags, to encompass generic interfaces. Also adds tests to ensure that multi-layered type references to object or primitive (number) shapes still error only when they should.",
+      "what_failed": "Merged fix from microsoft/TypeScript (#56418)",
+      "file_paths": [
+        "src/compiler/checker.ts",
+        "tests/baselines/reference/varianceReferences.errors.txt",
+        "tests/baselines/reference/varianceReferences.js",
+        "tests/baselines/reference/varianceReferences.symbols",
+        "tests/baselines/reference/varianceReferences.types",
+        "tests/cases/compiler/varianceReferences.ts"
+      ]
+    },
+    {
+      "id": "oss-020",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "typescript",
+      "repo": "microsoft/TypeScript",
+      "license": "Apache-2.0",
+      "pr_number": 55851,
+      "pr_url": "https://github.com/microsoft/TypeScript/pull/55851",
+      "topic": "TypeScript:pr-55851",
+      "what_worked": "With this PR we now error when computing a relation is excessively complex. Specifically, when computing a relation results in adding more relation cache entries than 1/8th of the current capacity of that relation, we issue an error. Relation caches use JavaScript maps, which in Node.js are limited to 2^24 (~16M) entries.",
+      "what_failed": "Merged fix from microsoft/TypeScript (#55851)",
+      "file_paths": [
+        "src/compiler/checker.ts",
+        "src/compiler/diagnosticMessages.json",
+        "tests/baselines/reference/relationComplexityError.errors.txt",
+        "tests/baselines/reference/relationComplexityError.symbols",
+        "tests/baselines/reference/relationComplexityError.types",
+        "tests/cases/compiler/relationComplexityError.ts"
+      ]
+    },
+    {
+      "id": "oss-021",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "typescript",
+      "repo": "microsoft/TypeScript",
+      "license": "Apache-2.0",
+      "pr_number": 58418,
+      "pr_url": "https://github.com/microsoft/TypeScript/pull/58418",
+      "topic": "TypeScript:pr-58418",
+      "what_worked": "There are a number of small oddities in the emitter regarding name generation for temp variables and private names. Despite using reservedNames/reservedPrivateNames to reserve names permanently within a scope, we weren't checking all reservations in the respective stacks.",
+      "what_failed": "Merged fix from microsoft/TypeScript (#58418)",
+      "file_paths": []
+    },
+    {
+      "id": "oss-022",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "typescript",
+      "repo": "microsoft/TypeScript",
+      "license": "Apache-2.0",
+      "pr_number": 59569,
+      "pr_url": "https://github.com/microsoft/TypeScript/pull/59569",
+      "topic": "TypeScript:pr-59569",
+      "what_worked": "This PR: Removes the error for nullish literals as the leftmost operand of an expression of all nullish coalescing operators. Performs the same checks for right-side operands that are not the last operand in an expression of all nullish coalescing operators. Examples: declare let opt: number | undefined; const p01 = null ??",
+      "what_failed": "Merged fix from microsoft/TypeScript (#59569)",
+      "file_paths": [
+        "src/compiler/checker.ts",
+        "src/compiler/diagnosticMessages.json",
+        "tests/baselines/reference/predicateSemantics.errors.txt",
+        "tests/baselines/reference/predicateSemantics.js",
+        "tests/baselines/reference/predicateSemantics.symbols",
+        "tests/baselines/reference/predicateSemantics.types"
+      ]
+    },
+    {
+      "id": "oss-023",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "typescript",
+      "repo": "microsoft/TypeScript",
+      "license": "Apache-2.0",
+      "pr_number": 54596,
+      "pr_url": "https://github.com/microsoft/TypeScript/pull/54596",
+      "topic": "TypeScript:pr-54596",
+      "what_worked": "The fix is suggested and described by Neboj a Cvetkovi (@nebkat) in this comment: #54498 (comment). When we try to discriminate a contextual type, we consider the omission of a property to be a factor to discriminate in discriminateTypeByDiscriminableItems's implementation, but then during that process, when looking up a property in one of the candidate types, we would not...",
+      "what_failed": "Merged fix from microsoft/TypeScript (#54596)",
+      "file_paths": [
+        "src/compiler/checker.ts",
+        "tests/baselines/reference/discriminatedUnionWithIndexSignature.js",
+        "tests/baselines/reference/discriminatedUnionWithIndexSignature.symbols",
+        "tests/baselines/reference/discriminatedUnionWithIndexSignature.types",
+        "tests/cases/compiler/discriminatedUnionWithIndexSignature.ts"
+      ]
+    },
+    {
+      "id": "oss-024",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "typescript",
+      "repo": "microsoft/TypeScript",
+      "license": "Apache-2.0",
+      "pr_number": 57871,
+      "pr_url": "https://github.com/microsoft/TypeScript/pull/57871",
+      "topic": "TypeScript:pr-57871",
+      "what_worked": "With this PR we implement a \"divide and conquer\" strategy for handling large intersections of union types. Specifically, when creating an intersection with four or more constituents, some of which are unions, we divide the constituents into two groups such that A & B & C & D is processed as (A & B) & (C & D).",
+      "what_failed": "Merged fix from microsoft/TypeScript (#57871)",
+      "file_paths": [
+        "src/compiler/checker.ts",
+        "tests/baselines/reference/divideAndConquerIntersections.symbols",
+        "tests/baselines/reference/divideAndConquerIntersections.types",
+        "tests/baselines/reference/normalizedIntersectionTooComplex.types",
+        "tests/baselines/reference/styledComponentsInstantiaionLimitNotReached.types",
+        "tests/baselines/reference/templateLiteralTypes1.types"
+      ]
+    },
+    {
+      "id": "oss-025",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "typescript",
+      "repo": "microsoft/TypeScript",
+      "license": "Apache-2.0",
+      "pr_number": 54507,
+      "pr_url": "https://github.com/microsoft/TypeScript/pull/54507",
+      "topic": "TypeScript:pr-54507",
+      "what_worked": "In this branch (added in #53246), we checked that result didn't already have CouldContainTypeVariables calculated. If not, then we instead calculate it directly by only checking typeArguments. However, if result happens to be mentioned in typeArguments, the call to couldContainTypeVariables may change result.objectFlags.",
+      "what_failed": "Merged fix from microsoft/TypeScript (#54507)",
+      "file_paths": [
+        "src/compiler/checker.ts"
+      ]
+    },
+    {
+      "id": "oss-026",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "typescript",
+      "repo": "microsoft/TypeScript",
+      "license": "Apache-2.0",
+      "pr_number": 53611,
+      "pr_url": "https://github.com/microsoft/TypeScript/pull/53611",
+      "topic": "TypeScript:pr-53611",
+      "what_worked": "This was intended to drive clarity, but doesn't seem worth it since it's caused a few problems. src/compiler/program.ts tests/baselines/reference/transpile/Does not support setting isolatedModules (verbatimModuleSyntax=true).errors.txt tests/baselines/reference/transpile/Does not support setting isolatedModules (verbatimModuleSyntax=true).oldTranspile.errors.txt",
+      "what_failed": "Merged fix from microsoft/TypeScript (#53611)",
+      "file_paths": [
+        "tests/baselines/reference/verbatimModuleSyntaxCompat.errors.txt",
+        "tests/baselines/reference/verbatimModuleSyntaxCompat2.errors.txt",
+        "tests/baselines/reference/verbatimModuleSyntaxCompat4.errors.txt"
+      ]
+    },
+    {
+      "id": "oss-027",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "typescript",
+      "repo": "microsoft/TypeScript",
+      "license": "Apache-2.0",
+      "pr_number": 57938,
+      "pr_url": "https://github.com/microsoft/TypeScript/pull/57938",
+      "topic": "TypeScript:pr-57938",
+      "what_worked": "When checking whether to send event invoked with fs.watch we shouldnt do that for directory. Directory can send change event for multiple reasons and its not right to filter that out. a7a308d Adds the failing test. It modifies out vfs sending incorrect timestamps, incorrect events etc. 88c5588 actual fix",
+      "what_failed": "Merged fix from microsoft/TypeScript (#57938)",
+      "file_paths": [
+        "src/compiler/sys.ts",
+        "src/testRunner/unittests/helpers/virtualFileSystemWithWatch.ts",
+        "src/testRunner/unittests/tscWatch/watchEnvironment.ts",
+        "tests/baselines/reference/tscWatch/watchEnvironment/fsWatch/fsWatchWithTimestamp-false-useFsEventsOnParentDirectory.js",
+        "tests/baselines/reference/tscWatch/watchEnvironment/fsWatch/fsWatchWithTimestamp-true-useFsEventsOnParentDirectory.js"
+      ]
+    },
+    {
+      "id": "oss-028",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "typescript",
+      "repo": "microsoft/TypeScript",
+      "license": "Apache-2.0",
+      "pr_number": 58742,
+      "pr_url": "https://github.com/microsoft/TypeScript/pull/58742",
+      "topic": "TypeScript:pr-58742",
+      "what_worked": "The above issue is a regression bug that happened because of #57839, which was included with 5.5 beta. This PR updates the replacementRange to be more inline with 5.4 behavior, namely completions on unterminated strings will not remove anything to the right of the cursor. Closed strings will replace everything within the quotes.",
+      "what_failed": "Merged fix from microsoft/TypeScript (#58742)",
+      "file_paths": [
+        "src/services/completions.ts",
+        "src/services/stringCompletions.ts",
+        "src/services/utilities.ts",
+        "tests/cases/fourslash/stringCompletionsUnterminated.ts",
+        "tests/cases/fourslash/stringCompletionsUnterminated2.ts"
+      ]
+    },
+    {
+      "id": "oss-029",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "typescript",
+      "repo": "prisma/prisma",
+      "license": "Apache-2.0",
+      "pr_number": 29747,
+      "pr_url": "https://github.com/prisma/prisma/pull/29747",
+      "topic": "prisma:pr-29747",
+      "what_worked": "`PrismaNeonHttpAdapter.performIO` passes query arguments to the Neon HTTP client without running them through `mapArg`, while `NeonWsQueryable.performIO` (used by the WebSocket adapter, same file) maps every argument: `mapArg` is what converts the engine's wire representation of arguments into driver-ready values - e.g.",
+      "what_failed": "Merged fix from prisma/prisma (#29747)",
+      "file_paths": [
+        "packages/adapter-neon/src/__tests__/neon.test.ts",
+        "packages/adapter-neon/src/neon.ts"
+      ]
+    },
+    {
+      "id": "oss-030",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "typescript",
+      "repo": "prisma/prisma",
+      "license": "Apache-2.0",
+      "pr_number": 29727,
+      "pr_url": "https://github.com/prisma/prisma/pull/29727",
+      "topic": "prisma:pr-29727",
+      "what_worked": "When an interactive transaction's `maxWait` expires while `adapter.startTransaction()` is still in flight, `TransactionManager` discards the transaction once it eventually resolves.",
+      "what_failed": "Merged fix from prisma/prisma (#29727)",
+      "file_paths": [
+        "packages/client-engine-runtime/src/transaction-manager/transaction-manager.test.ts",
+        "packages/client-engine-runtime/src/transaction-manager/transaction-manager.ts"
+      ]
+    },
+    {
+      "id": "oss-031",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "typescript",
+      "repo": "prisma/prisma",
+      "license": "Apache-2.0",
+      "pr_number": 29718,
+      "pr_url": "https://github.com/prisma/prisma/pull/29718",
+      "topic": "prisma:pr-29718",
+      "what_worked": "Added `isValidDate` validation guard in `serializeRawParameters` so that invalid `Date` objects passed to `$queryRaw`/`$executeRaw` throw a clear `PrismaClientValidationError` instead of silently binding `\"null\"` as a datetime parameter. This matches the behavior already implemented in `serializeJsonQuery.ts` for the non-raw query builder path.",
+      "what_failed": "Merged fix from prisma/prisma (#29718)",
+      "file_paths": [
+        "packages/client/src/__tests__/serializeRawParameters.test.ts",
+        "packages/client/src/runtime/core/raw-query/rawQueryArgsMapper.ts",
+        "packages/client/src/runtime/getPrismaClient.ts",
+        "packages/client/src/runtime/utils/serializeRawParameters.ts"
+      ]
+    },
+    {
+      "id": "oss-032",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "typescript",
+      "repo": "prisma/prisma",
+      "license": "Apache-2.0",
+      "pr_number": 29177,
+      "pr_url": "https://github.com/prisma/prisma/pull/29177",
+      "topic": "prisma:pr-29177",
+      "what_worked": "`value instanceof Uint8Array` fails in jsdom (and other cross-realm environments like iframes or vm contexts) because the `Uint8Array` constructor in the realm where the value was created is a different object than the one in the current realm.",
+      "what_failed": "Merged fix from prisma/prisma (#29177)",
+      "file_paths": [
+        "packages/client-engine-runtime/src/interpreter/data-mapper.ts",
+        "packages/client-engine-runtime/src/utils.test.ts",
+        "packages/client-engine-runtime/src/utils.ts"
+      ]
+    },
+    {
+      "id": "oss-033",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "typescript",
+      "repo": "prisma/prisma",
+      "license": "Apache-2.0",
+      "pr_number": 29712,
+      "pr_url": "https://github.com/prisma/prisma/pull/29712",
+      "topic": "prisma:pr-29712",
+      "what_worked": "The `prisma-client` generator inferred `moduleFormat` by checking whether `tsconfig.json`'s `compilerOptions.module` was literally `\"commonjs\"`, treating anything else (including `\"nodenext\"`/`\"node16\"`) as ESM. - Under `nodenext`/`node16`, TypeScript actually decides CJS vs ESM per file based on the nearest `package.json`'s `\"type\"` field, not the `module` setting alone.",
+      "what_failed": "Merged fix from prisma/prisma (#29712)",
+      "file_paths": [
+        "packages/client-generator-ts/src/generator.ts",
+        "packages/client-generator-ts/src/module-format.ts",
+        "packages/client-generator-ts/tests/module-format.test.ts"
+      ]
+    },
+    {
+      "id": "oss-034",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "typescript",
+      "repo": "prisma/prisma",
+      "license": "Apache-2.0",
+      "pr_number": 29752,
+      "pr_url": "https://github.com/prisma/prisma/pull/29752",
+      "topic": "prisma:pr-29752",
+      "what_worked": "Client-observed latency of fluent-API actions (`findUnique`, `findFirst`, `create`, `update`, `upsert`, `delete`) scales with the number of relation fields the queried model declares, even for trivial queries like `findFirst({ select: { id: true } })` - the generated SQL is identical, and query-plan caching doesn't absorb it because the cost sits in the client-side proxy...",
+      "what_failed": "Merged fix from prisma/prisma (#29752)",
+      "file_paths": [
+        "packages/client/src/runtime/core/model/applyFluent.ts"
+      ]
+    },
+    {
+      "id": "oss-035",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "typescript",
+      "repo": "prisma/prisma",
+      "license": "Apache-2.0",
+      "pr_number": 29238,
+      "pr_url": "https://github.com/prisma/prisma/pull/29238",
+      "topic": "prisma:pr-29238",
+      "what_worked": "Replace the `BINARY_FLAG` check with a collation index check (`collation.index === 63`), matching the approach used by `mariadb-connector-nodejs`. Add a charset-based collation check (`field.charset !== 63`) in `fieldToColumnType` to distinguish text columns from true binary columns.",
+      "what_failed": "Merged fix from prisma/prisma (#29238)",
+      "file_paths": [
+        "packages/adapter-mariadb/src/conversion.ts",
+        "packages/adapter-planetscale/src/conversion.ts",
+        "packages/adapter-planetscale/src/planetscale.ts",
+        "packages/client/tests/functional/raw-queries/mysql-column-type/_matrix.ts",
+        "packages/client/tests/functional/raw-queries/mysql-column-type/prisma/_schema.ts",
+        "packages/client/tests/functional/raw-queries/mysql-column-type/test.ts"
+      ]
+    },
+    {
+      "id": "oss-036",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "typescript",
+      "repo": "prisma/prisma",
+      "license": "Apache-2.0",
+      "pr_number": 29392,
+      "pr_url": "https://github.com/prisma/prisma/pull/29392",
+      "topic": "prisma:pr-29392",
+      "what_worked": "Adds a `useTextProtocol` option that allows the user to use the text protocol if they don't care about some edge case issues it has. Also defaults `prepareCacheLength` to 0 when it's not provided due to users reporting the driver to leak statements. Fixes * **New Features** * Added a useTextProtocol option to toggle text vs binary query protocol.",
+      "what_failed": "Merged fix from prisma/prisma (#29392)",
+      "file_paths": [
+        "packages/adapter-mariadb/src/credentials.test.ts",
+        "packages/adapter-mariadb/src/mariadb.test.ts",
+        "packages/adapter-mariadb/src/mariadb.ts"
+      ]
+    },
+    {
+      "id": "oss-037",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "typescript",
+      "repo": "prisma/prisma",
+      "license": "Apache-2.0",
+      "pr_number": 29630,
+      "pr_url": "https://github.com/prisma/prisma/pull/29630",
+      "topic": "prisma:pr-29630",
+      "what_worked": "When setting a `Bytes?` (`@db.VarBinary(Max)`) field to `null`, the adapter was sending the parameter without a type, causing MSSQL to default to `nvarchar` and throw an implicit conversion error. Fixed by explicitly passing `sql.VarBinary` as the type for null bytes arguments in `performIO`. All 87 tests passing locally.",
+      "what_failed": "Merged fix from prisma/prisma (#29630)",
+      "file_paths": [
+        "packages/adapter-mssql/src/mssql.test.ts",
+        "packages/adapter-mssql/src/mssql.ts"
+      ]
+    },
+    {
+      "id": "oss-038",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "typescript",
+      "repo": "prisma/prisma",
+      "license": "Apache-2.0",
+      "pr_number": 29701,
+      "pr_url": "https://github.com/prisma/prisma/pull/29701",
+      "topic": "prisma:pr-29701",
+      "what_worked": "Bytes values come back as a Uint8Array that is a view into Node's shared 8 KB Buffer pool, so field.buffer is the whole pool - including bytes from other decoded values - and field.buffer.byteLength is 8192 instead of the value's real length. This changes both decode sites (structured results and $queryRaw) to copy into a standalone buffer instead of keeping the pool view.",
+      "what_failed": "Merged fix from prisma/prisma (#29701)",
+      "file_paths": [
+        "packages/client-engine-runtime/src/json-protocol.test.ts",
+        "packages/client-engine-runtime/src/json-protocol.ts",
+        "packages/client/src/__tests__/deserializeRawResults.test.ts",
+        "packages/client/src/runtime/utils/deserializeRawResults.ts"
+      ]
+    },
+    {
+      "id": "oss-039",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "typescript",
+      "repo": "prisma/prisma",
+      "license": "Apache-2.0",
+      "pr_number": 29158,
+      "pr_url": "https://github.com/prisma/prisma/pull/29158",
+      "topic": "prisma:pr-29158",
+      "what_worked": "Before migrating to v7 and using the PrismaMssql adapter, connection strings with escaped passwords (wrapped in curly braces) worked correctly. Since migrating, passwords with special characters like semicolons or equals signs fail to authenticate or cause parsing errors.",
+      "what_failed": "Merged fix from prisma/prisma (#29158)",
+      "file_paths": [
+        "packages/adapter-mssql/src/connection-string.test.ts",
+        "packages/adapter-mssql/src/connection-string.ts",
+        "packages/adapter-mssql/src/mssql.ts"
+      ]
+    },
+    {
+      "id": "oss-040",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "typescript",
+      "repo": "prisma/prisma",
+      "license": "Apache-2.0",
+      "pr_number": 29317,
+      "pr_url": "https://github.com/prisma/prisma/pull/29317",
+      "topic": "prisma:pr-29317",
+      "what_worked": "Extracts the hardcoded `'prisma-client-js'` string literal into a shared `PRISMA_CLIENT_JS_PROVIDER` constant defined in `@prisma/internals`, replacing all occurrences across the codebase.",
+      "what_failed": "Merged fix from prisma/prisma (#29317)",
+      "file_paths": [
+        "packages/client-generator-js/src/utils/types/dmmfT",
+        "packages/cli/src/Generate.ts",
+        "packages/cli/src/utils/checkpoint.ts",
+        "packages/client-generator-js/src/generator.ts",
+        "packages/client-generator-js/src/utils/types/dmmfToTypes.ts",
+        "packages/client/src/utils/getTestClient.ts"
+      ]
+    },
+    {
+      "id": "oss-041",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "python",
+      "repo": "pydantic/pydantic",
+      "license": "MIT",
+      "pr_number": 13452,
+      "pr_url": "https://github.com/pydantic/pydantic/pull/13452",
+      "topic": "pydantic:pr-13452",
+      "what_worked": "In `pydantic/experimental/pipeline.py`, `_apply_constraint()` handles `annotated_types.Interval` by delegating to the individual comparison constraints, but it checks each bound for truthiness instead of `is not None`: Since `0` is falsy, a bound of exactly zero is silently skipped and the constraint is never applied.",
+      "what_failed": "Merged fix from pydantic/pydantic (#13452)",
+      "file_paths": [
+        "pydantic/experimental/pipeline.py",
+        "tests/test_pipeline.py"
+      ]
+    },
+    {
+      "id": "oss-042",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "python",
+      "repo": "pydantic/pydantic",
+      "license": "MIT",
+      "pr_number": 13087,
+      "pr_url": "https://github.com/pydantic/pydantic/pull/13087",
+      "topic": "pydantic:pr-13087",
+      "what_worked": "`model_copy(deep=True, update={...})` no longer deepcopies fields that are going to be replaced by `update`. - Fixes a crash when such fields contain objects that cannot be deepcopied (native C extensions, file handles, GPU tensors, etc.). - Preserves shared references between fields by passing a single shared `memo` dict to every `deepcopy` call.",
+      "what_failed": "Merged fix from pydantic/pydantic (#13087)",
+      "file_paths": [
+        "pydantic/main.py",
+        "tests/test_construction.py"
+      ]
+    },
+    {
+      "id": "oss-043",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "python",
+      "repo": "pydantic/pydantic",
+      "license": "MIT",
+      "pr_number": 13665,
+      "pr_url": "https://github.com/pydantic/pydantic/pull/13665",
+      "topic": "pydantic:pr-13665",
+      "what_worked": "`ser_json_temporal` was added in v2.12 but `GenerateJsonSchema` was never taught about it, so a `mode='serialization'` schema describes `datetime`, `date`, `time` and `timedelta` as strings even when `model_dump_json()` writes numbers. The published schema then rejects the payload pydantic itself just produced.",
+      "what_failed": "Merged fix from pydantic/pydantic (#13665)",
+      "file_paths": [
+        "pydantic/json_schema.py",
+        "tests/test_json_schema.py"
+      ]
+    },
+    {
+      "id": "oss-044",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "python",
+      "repo": "pydantic/pydantic",
+      "license": "MIT",
+      "pr_number": 13632,
+      "pr_url": "https://github.com/pydantic/pydantic/pull/13632",
+      "topic": "pydantic:pr-13632",
+      "what_worked": "For discriminated unions with a `bool` discriminator, the JSON schema `discriminator.mapping` keys were generated with `str(k)`, yielding Python-style `\"True\"`/`\"False\"`. The OpenAPI spec requires mapping keys to match the serialized payload value, i.e. JSON `\"true\"`/`\"false\"`.",
+      "what_failed": "Merged fix from pydantic/pydantic (#13632)",
+      "file_paths": [
+        "pydantic/json_schema.py",
+        "tests/test_json_schema.py"
+      ]
+    },
+    {
+      "id": "oss-045",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "python",
+      "repo": "pydantic/pydantic",
+      "license": "MIT",
+      "pr_number": 12760,
+      "pr_url": "https://github.com/pydantic/pydantic/pull/12760",
+      "topic": "pydantic:pr-12760",
+      "what_worked": "When a model field uses a `set` or `frozenset` as a default value, the generated JSON schema outputs the `default` list in a non-deterministic order due to Python's hash randomization. This causes issues for deterministic build systems (e.g., Bazel, Terraform) that expect identical outputs for identical inputs.",
+      "what_failed": "Merged fix from pydantic/pydantic (#12760)",
+      "file_paths": [
+        "docs/api/standard_library_types.md",
+        "pydantic/json_schema.py"
+      ]
+    },
+    {
+      "id": "oss-046",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "python",
+      "repo": "pydantic/pydantic",
+      "license": "MIT",
+      "pr_number": 12680,
+      "pr_url": "https://github.com/pydantic/pydantic/pull/12680",
+      "topic": "pydantic:pr-12680",
+      "what_worked": "Allow using `RootModel[Literal[...]]` as a discriminator field type in discriminated unions - This is useful when using code generators like `datamodel-code-generator` that wrap Literal types in RootModel classes When using a `RootModel[Literal['X']]` as a field type for a discriminator, Pydantic previously failed with: Added handling in...",
+      "what_failed": "Merged fix from pydantic/pydantic (#12680)",
+      "file_paths": [
+        "docs/concepts/unions.md",
+        "pydantic/_internal/_discriminated_union.py",
+        "tests/test_discriminated_union.py"
+      ]
+    },
+    {
+      "id": "oss-047",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "python",
+      "repo": "pydantic/pydantic",
+      "license": "MIT",
+      "pr_number": 12846,
+      "pr_url": "https://github.com/pydantic/pydantic/pull/12846",
+      "topic": "pydantic:pr-12846",
+      "what_worked": "`validate_as()` currently rejects Pydantic's own `Annotated` type aliases like `NewPath`, `FilePath`, and `DirectoryPath` at the type-checking level. These are `_AnnotatedAlias` instances (e.g. `Annotated[Path, PathType('new')]`) rather than `type[T]`, so pyright flags them as invalid arguments.",
+      "what_failed": "Merged fix from pydantic/pydantic (#12846)",
+      "file_paths": [
+        "pydantic/experimental/pipeline.py",
+        "tests/typechecking/pipeline_api.py"
+      ]
+    },
+    {
+      "id": "oss-048",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "python",
+      "repo": "pydantic/pydantic",
+      "license": "MIT",
+      "pr_number": 12897,
+      "pr_url": "https://github.com/pydantic/pydantic/pull/12897",
+      "topic": "pydantic:pr-12897",
+      "what_worked": "`model_validate_strings()` currently skips the custom `__init__` path for models because `StringMapping` always returns `None` from `Input::as_kwargs()`. This causes behavior differences compared to `model_validate()` / `model_validate_json()` for models that override `__init__`, and is the root issue reported in #12718.",
+      "what_failed": "Merged fix from pydantic/pydantic (#12897)",
+      "file_paths": [
+        "pydantic-core/src/input/input_string.rs",
+        "tests/test_edge_cases.py"
+      ]
+    },
+    {
+      "id": "oss-049",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "python",
+      "repo": "pydantic/pydantic",
+      "license": "MIT",
+      "pr_number": 12879,
+      "pr_url": "https://github.com/pydantic/pydantic/pull/12879",
+      "topic": "pydantic:pr-12879",
+      "what_worked": "Add a `get_dynamic_class_hook` to the pydantic mypy plugin so that variables assigned from `create_model()` are recognized as proper class types. This allows them to be used in type annotations, `isinstance()` checks, and as function parameter types without mypy errors.",
+      "what_failed": "Merged fix from pydantic/pydantic (#12879)",
+      "file_paths": [
+        "pydantic/mypy.py",
+        "tests/mypy/modules/create_model_var.py",
+        "tests/mypy/outputs/mypy-plugin_ini/create_model_var.py",
+        "tests/mypy/test_mypy.py"
+      ]
+    },
+    {
+      "id": "oss-050",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "python",
+      "repo": "pydantic/pydantic",
+      "license": "MIT",
+      "pr_number": 12741,
+      "pr_url": "https://github.com/pydantic/pydantic/pull/12741",
+      "topic": "pydantic:pr-12741",
+      "what_worked": "When we create a pydantic `dataclass`, we are able to use decorators on normal classes to process the conversion. It's possible to pass a `kw_only` param to force all attributes in the class to be treated as keyword-only arguments. However, we want it to be possible to be overridden when any individual parameter has `Field(kw_only=False)`.",
+      "what_failed": "Merged fix from pydantic/pydantic (#12741)",
+      "file_paths": []
+    },
+    {
+      "id": "oss-051",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "python",
+      "repo": "pydantic/pydantic",
+      "license": "MIT",
+      "pr_number": 12494,
+      "pr_url": "https://github.com/pydantic/pydantic/pull/12494",
+      "topic": "pydantic:pr-12494",
+      "what_worked": "This fix addresses an issue where nested models with identical Input/Output schemas were not being properly deduplicated, resulting in duplicate schemas like 'User-Input' and 'User-Output' instead of a single 'User' schema.",
+      "what_failed": "Merged fix from pydantic/pydantic (#12494)",
+      "file_paths": [
+        "pydantic/json_schema.py",
+        "tests/test_json_schema.py"
+      ]
+    },
+    {
+      "id": "oss-052",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "python",
+      "repo": "pydantic/pydantic",
+      "license": "MIT",
+      "pr_number": 12219,
+      "pr_url": "https://github.com/pydantic/pydantic/pull/12219",
+      "topic": "pydantic:pr-12219",
+      "what_worked": "Previously, it would return `None` if the value had a `name` attribute, but wasn't one of the handled special cases (`stdout`, etc.). * The pull request title is a good summary of the changes - it will be used in the changelog * Unit tests for the changes exist * Tests pass on CI * Documentation reflects the changes where applicable * My PR is ready to review, **please add a...",
+      "what_failed": "Merged fix from pydantic/pydantic (#12219)",
+      "file_paths": [
+        "pydantic/types.py",
+        "tests/test_types.py"
+      ]
+    },
+    {
+      "id": "oss-053",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "python",
+      "repo": "pydantic/pydantic",
+      "license": "MIT",
+      "pr_number": 12679,
+      "pr_url": "https://github.com/pydantic/pydantic/pull/12679",
+      "topic": "pydantic:pr-12679",
+      "what_worked": "Fix `RootModel.model_copy(deep=False)` to properly create a shallow copy of the root value - Previously, the root attribute was shared between original and copied models, causing unexpected mutations - Added `test_model_copy_shallow_copies_root` - verifies shallow copy creates new root object - Added `test_model_copy_deep_copies_root` - verifies deep copy behavior (nested...",
+      "what_failed": "Merged fix from pydantic/pydantic (#12679)",
+      "file_paths": [
+        "pydantic/root_model.py",
+        "tests/test_root_model.py"
+      ]
+    },
+    {
+      "id": "oss-054",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "python",
+      "repo": "pydantic/pydantic",
+      "license": "MIT",
+      "pr_number": 11324,
+      "pr_url": "https://github.com/pydantic/pydantic/pull/11324",
+      "topic": "pydantic:pr-11324",
+      "what_worked": "Ensuring the correct `pydantic-core` version is installed. Closes * The pull request title is a good summary of the changes - it will be used in the changelog * Unit tests for the changes exist * Tests pass on CI * Documentation reflects the changes where applicable * My PR is ready to review, **please add a comment including the phrase \"please review\" to assign reviewers**...",
+      "what_failed": "Merged fix from pydantic/pydantic (#11324)",
+      "file_paths": [
+        "tests/test_version.py"
+      ]
+    },
+    {
+      "id": "oss-055",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "python",
+      "repo": "pallets/flask",
+      "license": "BSD-3-Clause",
+      "pr_number": 3434,
+      "pr_url": "https://github.com/pallets/flask/pull/3434",
+      "topic": "flask:pr-3434",
+      "what_worked": "If neither `--eager-loading` or `--lazy-loader` are passed to `flask run`, the default is now to eager load on the first run, then lazy load on reloads. This makes the command fail immediately if there is already an error, and the server remains up if errors are introduced later. CHANGES.rst",
+      "what_failed": "Merged fix from pallets/flask (#3434)",
+      "file_paths": [
+        "docs/quickstart.rst",
+        "docs/server.rst",
+        "src/flask/cli.py"
+      ]
+    },
+    {
+      "id": "oss-056",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "python",
+      "repo": "pallets/flask",
+      "license": "BSD-3-Clause",
+      "pr_number": 5827,
+      "pr_url": "https://github.com/pallets/flask/pull/5827",
+      "topic": "flask:pr-5827",
+      "what_worked": "Clarifies the distinction between 415 and 400 error codes when using `request.json`, aligning the JavaScript patterns documentation with the API reference. - Updated \"Receiving JSON in Views\" section to specify: - 400 Bad Request: for invalid JSON body - 415 Unsupported Media Type: for missing/incorrect Content-Type header - Updated \"Making a Request with fetch\" section for...",
+      "what_failed": "Merged fix from pallets/flask (#5827)",
+      "file_paths": [
+        "docs/patterns/javascript.rst"
+      ]
+    },
+    {
+      "id": "oss-057",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "python",
+      "repo": "pallets/flask",
+      "license": "BSD-3-Clause",
+      "pr_number": 4642,
+      "pr_url": "https://github.com/pallets/flask/pull/4642",
+      "topic": "flask:pr-4642",
+      "what_worked": "Move custom behavior out of `FlaskGroup.main` into `__init__` or `make_context` instead. `main` isn't called when invoking subcommands, which would cause a `FlaskGroup` nested in a custom CLI to not get the passed in `create_app` function and other behavior. Now both the `flask.cli.cli`, as well as custom `FlaskGroup` instances, can be nested under a custom CLI. CHANGES.rst",
+      "what_failed": "Merged fix from pallets/flask (#4642)",
+      "file_paths": [
+        "src/flask/app.py",
+        "src/flask/cli.py",
+        "src/flask/debughelpers.py",
+        "tests/test_cli.py"
+      ]
+    },
+    {
+      "id": "oss-058",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "python",
+      "repo": "pallets/flask",
+      "license": "BSD-3-Clause",
+      "pr_number": 4998,
+      "pr_url": "https://github.com/pallets/flask/pull/4998",
+      "topic": "flask:pr-4998",
+      "what_worked": "After reviewing the implementations, it doesn't seem like any of the properties need locking, and can all switch to `cached_property`. `app.jinja_env` _could_ create another env, but all that would mean is that a few initial templates wouldn't enter the cache of whichever env \"wins\" until their next render, which seems acceptable.",
+      "what_failed": "Merged fix from pallets/flask (#4998)",
+      "file_paths": [
+        "src/flask/app.py",
+        "src/flask/helpers.py",
+        "src/flask/scaffold.py"
+      ]
+    },
+    {
+      "id": "oss-059",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "python",
+      "repo": "pallets/flask",
+      "license": "BSD-3-Clause",
+      "pr_number": 3895,
+      "pr_url": "https://github.com/pallets/flask/pull/3895",
+      "topic": "flask:pr-3895",
+      "what_worked": "Set `app.jinja_env.policies[\"json.dumps_function\"]` to have Jinja's `|tojson` filter use Flask's `dumps` function, instead of overriding the filter. Also have `htmlsafe_dumps` use `jinja2.utils.htmlsafe_json_dumps`. I debated deprecating Flask's implementation, especially since it's not documented as part of the public API.",
+      "what_failed": "Merged fix from pallets/flask (#3895)",
+      "file_paths": [
+        "docs/api.rst",
+        "docs/patterns/jquery.rst",
+        "docs/templating.rst",
+        "src/flask/app.py",
+        "src/flask/json/__init__.py",
+        "tests/test_json.py"
+      ]
+    },
+    {
+      "id": "oss-060",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "python",
+      "repo": "pallets/flask",
+      "license": "BSD-3-Clause",
+      "pr_number": 4047,
+      "pr_url": "https://github.com/pallets/flask/pull/4047",
+      "topic": "flask:pr-4047",
+      "what_worked": "Our *strong* advice to all maintainers of applications experiencing issues with upgrades is to pin dependencies using a tool such as pip-compile. Issues can happen with any transitive dependencies in your stack, not only Flask's, so applications need to pin to control when they get updates. In this *specific* case, because we intend the 2.0, etc.",
+      "what_failed": "Merged fix from pallets/flask (#4047)",
+      "file_paths": [
+        "src/flask/__init__.py"
+      ]
+    },
+    {
+      "id": "oss-061",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "python",
+      "repo": "pallets/flask",
+      "license": "BSD-3-Clause",
+      "pr_number": 4461,
+      "pr_url": "https://github.com/pallets/flask/pull/4461",
+      "topic": "flask:pr-4461",
+      "what_worked": "When using lazy loading, which is the default when using the reloader, the app factory is called in a separate thread. Since the Click context is thread local, `click.get_current_context()` returns `None`. While the context shouldn't be relied on since it will never be available in production, this at least keeps it available consistently within the `flask` command. CHANGES.rst",
+      "what_failed": "Merged fix from pallets/flask (#4461)",
+      "file_paths": [
+        "src/flask/cli.py"
+      ]
+    },
+    {
+      "id": "oss-062",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "python",
+      "repo": "pallets/flask",
+      "license": "BSD-3-Clause",
+      "pr_number": 5630,
+      "pr_url": "https://github.com/pallets/flask/pull/5630",
+      "topic": "flask:pr-5630",
+      "what_worked": "Precedence is now `os.environ` > `-e path` > `.env` > `.flaskenv`; previously `-e path` was lowest precedence. `load_dotenv` now loads the default files in addition to the given path unless `load_defaults=False` is passed; previously only the given path or the defaults were loaded, not both.",
+      "what_failed": "Merged fix from pallets/flask (#5630)",
+      "file_paths": [
+        "src/flask/cli.py",
+        "tests/test_cli.py"
+      ]
+    },
+    {
+      "id": "oss-063",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "python",
+      "repo": "pallets/flask",
+      "license": "BSD-3-Clause",
+      "pr_number": 3284,
+      "pr_url": "https://github.com/pallets/flask/pull/3284",
+      "topic": "flask:pr-3284",
+      "what_worked": "Adds a warning for #3282 when config for the `\"flask.app\"` or `\"flask\"` loggers is found and the logger for `app.name` *isn't* configured. > UserWarning: 'app.logger' is named 'example' for this application, but configuration was found for 'flask.app', which no longer has an effect. The logging configuration should be moved to 'example'. CHANGES.rst",
+      "what_failed": "Merged fix from pallets/flask (#3284)",
+      "file_paths": [
+        "src/flask/logging.py",
+        "tests/test_logging.py"
+      ]
+    },
+    {
+      "id": "oss-064",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "python",
+      "repo": "pallets/flask",
+      "license": "BSD-3-Clause",
+      "pr_number": 3999,
+      "pr_url": "https://github.com/pallets/flask/pull/3999",
+      "topic": "flask:pr-3999",
+      "what_worked": "Rewrite the description for the behaviour when `FLASK_APP` is not set. This PR also will add a tip for application discovery behaviour in the quickstart docs. Besides, the value of `FLASK_APP` is `hello.py` in the quickstart docs while `hello` is used in the remaining docs, should we update the former to `hello` to make it more consistent? -",
+      "what_failed": "Merged fix from pallets/flask (#3999)",
+      "file_paths": [
+        "docs/cli.rst",
+        "docs/quickstart.rst"
+      ]
+    },
+    {
+      "id": "oss-065",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "python",
+      "repo": "pallets/flask",
+      "license": "BSD-3-Clause",
+      "pr_number": 4074,
+      "pr_url": "https://github.com/pallets/flask/pull/4074",
+      "topic": "flask:pr-4074",
+      "what_worked": "Blueprints are registered with the full nested name, not only the name they were created with. This allows the same blueprint to be nested in different locations. - `name` can be passed as an option to `register_blueprint`. It changes the name the blueprint is registered with (or nested with).",
+      "what_failed": "Merged fix from pallets/flask (#4074)",
+      "file_paths": [
+        "src/flask/app.py",
+        "src/flask/blueprints.py",
+        "src/flask/helpers.py",
+        "src/flask/wrappers.py",
+        "tests/test_blueprints.py"
+      ]
+    },
+    {
+      "id": "oss-066",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "python",
+      "repo": "pallets/flask",
+      "license": "BSD-3-Clause",
+      "pr_number": 4603,
+      "pr_url": "https://github.com/pallets/flask/pull/4603",
+      "topic": "flask:pr-4603",
+      "what_worked": "Adds `ResponseType` typevar bound to Werkzeug's `Response` for `AfterRequestCallable`. Flask passes in its own `Response` subclass of Werkzeug's when running the after request callback. As a result, simply having the `AfterRequestCallable` expect werkzeug's Response is will fail typing.",
+      "what_failed": "Merged fix from pallets/flask (#4603)",
+      "file_paths": []
+    },
+    {
+      "id": "oss-067",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "python",
+      "repo": "fastapi/fastapi",
+      "license": "MIT",
+      "pr_number": 538,
+      "pr_url": "https://github.com/fastapi/fastapi/pull/538",
+      "topic": "fastapi:pr-538",
+      "what_worked": "Ensures that the route_class of the subrouter is preserved when including a subrouter in a parent router. Right now, when including a router with a custom route_class, the route_class is not automatically preserved. This essentially prevents the use of custom route_class without special tricks.",
+      "what_failed": "Merged fix from fastapi/fastapi (#538)",
+      "file_paths": [
+        "fastapi/routing.py",
+        "tests/test_custom_route_class.py"
+      ]
+    },
+    {
+      "id": "oss-068",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "python",
+      "repo": "fastapi/fastapi",
+      "license": "MIT",
+      "pr_number": 13537,
+      "pr_url": "https://github.com/fastapi/fastapi/pull/13537",
+      "topic": "fastapi:pr-13537",
+      "what_worked": "There was a bug in the validation of form data for optional params with None default value. This is a regression that was introduced by #12134. Explaination: The _get_multidict_value uses None to represent both the absence a value in the dict, and a default value of None for that field.",
+      "what_failed": "Merged fix from fastapi/fastapi (#13537)",
+      "file_paths": [
+        "fastapi/dependencies/utils.py",
+        "tests/test_form_default.py"
+      ]
+    },
+    {
+      "id": "oss-069",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "python",
+      "repo": "fastapi/fastapi",
+      "license": "MIT",
+      "pr_number": 437,
+      "pr_url": "https://github.com/fastapi/fastapi/pull/437",
+      "topic": "fastapi:pr-437",
+      "what_worked": "Use the custom definitions for HTTP_422 is available, otherwise fall back to the default one. And use the response_class.media_type for additional_responses.",
+      "what_failed": "Merged fix from fastapi/fastapi (#437)",
+      "file_paths": [
+        "fastapi/openapi/utils.py",
+        "tests/test_additional_responses_custom_validationerror.py",
+        "tests/test_additional_responses_default_validationerror.py",
+        "tests/test_additional_responses_response_class.py"
+      ]
+    },
+    {
+      "id": "oss-070",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "python",
+      "repo": "fastapi/fastapi",
+      "license": "MIT",
+      "pr_number": 9753,
+      "pr_url": "https://github.com/fastapi/fastapi/pull/9753",
+      "topic": "fastapi:pr-9753",
+      "what_worked": "Discussion: #9744 Using functools.partial() with dependables feels like a very obvious idiom. partial() already works for dependables that are plain function, but it doesn't work consistently, partial of async and callable classes didn't work consistently. This PR makes partial() work consistently in all combinations.",
+      "what_failed": "Merged fix from fastapi/fastapi (#9753)",
+      "file_paths": [
+        "fastapi/dependencies/models.py",
+        "tests/test_dependency_partial.py"
+      ]
+    },
+    {
+      "id": "oss-071",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "python",
+      "repo": "fastapi/fastapi",
+      "license": "MIT",
+      "pr_number": 2944,
+      "pr_url": "https://github.com/fastapi/fastapi/pull/2944",
+      "topic": "fastapi:pr-2944",
+      "what_worked": "This adds support for the lifespan argument to the application and router, which was added in starlette. I tidied up some of the event tests as well to promote reuse.",
+      "what_failed": "Merged fix from fastapi/fastapi (#2944)",
+      "file_paths": [
+        "docs/en/docs/advanced/events.md",
+        "docs_src/events/tutorial003.py",
+        "fastapi/applications.py",
+        "fastapi/routing.py",
+        "tests/test_router_events.py",
+        "tests/test_tutorial/test_events/test_tutorial003.py"
+      ]
+    },
+    {
+      "id": "oss-072",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "python",
+      "repo": "fastapi/fastapi",
+      "license": "MIT",
+      "pr_number": 10240,
+      "pr_url": "https://github.com/fastapi/fastapi/pull/10240",
+      "topic": "fastapi:pr-10240",
+      "what_worked": "Make typing of endpoint parameter consistent with downstream calls and other utilities. Justification for picking Callable[..., Any] over original: FastAPI.add_api_route makes a direct call to APIRouter.add_api_route anyways fastapi.dependencies.utils.get_typed_return_annotation has signature def get_typed_return_annotation(call: Callable[..., Any]) -> Any: A lot of other...",
+      "what_failed": "Merged fix from fastapi/fastapi (#10240)",
+      "file_paths": [
+        "fastapi/applications.py"
+      ]
+    },
+    {
+      "id": "oss-073",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "go",
+      "repo": "caddyserver/caddy",
+      "license": "Apache-2.0",
+      "pr_number": 7888,
+      "pr_url": "https://github.com/caddyserver/caddy/pull/7888",
+      "topic": "caddy:pr-7888",
+      "what_worked": "This adds a new `set_cookie` log field filter for logged `Set-Cookie` response header values. It supports the same actions as the existing `cookie` filter: - `hash` - `replace` - `delete` The main intended use is for access log fields such as `resp_headers>Set-Cookie` when `log_credentials` is enabled.",
+      "what_failed": "Merged fix from caddyserver/caddy (#7888)",
+      "file_paths": [
+        "modules/logging/filters.go",
+        "modules/logging/filters_test.go"
+      ]
+    },
+    {
+      "id": "oss-074",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "go",
+      "repo": "caddyserver/caddy",
+      "license": "Apache-2.0",
+      "pr_number": 7688,
+      "pr_url": "https://github.com/caddyserver/caddy/pull/7688",
+      "topic": "caddy:pr-7688",
+      "what_worked": "Reverts #7685. That change fixed the immediate use case from #7684 but it also changed the effective semantics of `http.auth.user.*` by making those placeholders available when an authentication provider returns user information with `authed=false`. As discussed after merge, `http.auth.user.*` has effectively represented a successfully authenticated principal.",
+      "what_failed": "Merged fix from caddyserver/caddy (#7688)",
+      "file_paths": [
+        "modules/caddyhttp/caddyauth/caddyauth.go",
+        "modules/caddyhttp/caddyauth/caddyauth_test.go"
+      ]
+    },
+    {
+      "id": "oss-075",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "go",
+      "repo": "caddyserver/caddy",
+      "license": "Apache-2.0",
+      "pr_number": 7916,
+      "pr_url": "https://github.com/caddyserver/caddy/pull/7916",
+      "topic": "caddy:pr-7916",
+      "what_worked": "Multiple `reverse_proxy` handlers configured with different active health checks (`health_uri`, `health_headers`, ...) against the same upstream dial address currently share a single `Host` in the global pool, so one handler's failing probes mark the address unhealthy for every other handler.",
+      "what_failed": "Merged fix from caddyserver/caddy (#7916)",
+      "file_paths": [
+        "modules/caddyhttp/reverseproxy/active_health_test.go",
+        "modules/caddyhttp/reverseproxy/healthchecks.go",
+        "modules/caddyhttp/reverseproxy/hosts.go"
+      ]
+    },
+    {
+      "id": "oss-076",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "go",
+      "repo": "caddyserver/caddy",
+      "license": "Apache-2.0",
+      "pr_number": 7810,
+      "pr_url": "https://github.com/caddyserver/caddy/pull/7810",
+      "topic": "caddy:pr-7810",
+      "what_worked": "`replace_status` in `intercept` has no effect. The status code replacement never reaches the client - it has been silently a no-op since the directive was introduced. The `shouldBuffer` closure correctly identifies the matching response and records the replacement status, but then returns `false`.",
+      "what_failed": "Merged fix from caddyserver/caddy (#7810)",
+      "file_paths": [
+        "caddytest/integration/intercept_test.go",
+        "modules/caddyhttp/intercept/intercept.go"
+      ]
+    },
+    {
+      "id": "oss-077",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "go",
+      "repo": "caddyserver/caddy",
+      "license": "Apache-2.0",
+      "pr_number": 7772,
+      "pr_url": "https://github.com/caddyserver/caddy/pull/7772",
+      "topic": "caddy:pr-7772",
+      "what_worked": "Currently, if a client sends an `Accept-Encoding` header with multiple encodings having the same q-factor (e.g., `Accept-Encoding: gzip, deflate, br, zstd` which is standard for modern browsers), Caddy's internal sorting relies on the original left-to-right text order.",
+      "what_failed": "Merged fix from caddyserver/caddy (#7772)",
+      "file_paths": [
+        "modules/caddyhttp/encode/encode.go",
+        "modules/caddyhttp/encode/encode_test.go"
+      ]
+    },
+    {
+      "id": "oss-078",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "go",
+      "repo": "caddyserver/caddy",
+      "license": "Apache-2.0",
+      "pr_number": 7884,
+      "pr_url": "https://github.com/caddyserver/caddy/pull/7884",
+      "topic": "caddy:pr-7884",
+      "what_worked": "The query log filter currently passes the hash action's `Value` field to `hash`. Because a hash action does not populate that field, every query parameter value is replaced with the hash of an empty string (`e3b0c442`).",
+      "what_failed": "Merged fix from caddyserver/caddy (#7884)",
+      "file_paths": [
+        "modules/logging/filters.go",
+        "modules/logging/filters_test.go"
+      ]
+    },
+    {
+      "id": "oss-079",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "go",
+      "repo": "caddyserver/caddy",
+      "license": "Apache-2.0",
+      "pr_number": 7924,
+      "pr_url": "https://github.com/caddyserver/caddy/pull/7924",
+      "topic": "caddy:pr-7924",
+      "what_worked": "AI/LLM assistance was used and is disclosed here: I directed an AI coding assistant (Claude) to help investigate the root cause, draft the fix, and write the tests. I personally reviewed, ran, and verified every line locally (RED GREEN and the diff-coverage gate below), understand the change, and take responsibility for it.",
+      "what_failed": "Merged fix from caddyserver/caddy (#7924)",
+      "file_paths": [
+        "caddytest/integration/panic_test.go",
+        "modules/caddyhttp/app.go",
+        "modules/caddyhttp/app_test.go"
+      ]
+    },
+    {
+      "id": "oss-080",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "go",
+      "repo": "caddyserver/caddy",
+      "license": "Apache-2.0",
+      "pr_number": 7905,
+      "pr_url": "https://github.com/caddyserver/caddy/pull/7905",
+      "topic": "caddy:pr-7905",
+      "what_worked": "When `encode` (gzip/zstd) wraps a `reverse_proxy` (or any handler) serving `text/event-stream`, Server-Sent Events were buffered and did not reach the client as they were produced - clients saw a stalled or broken event stream.",
+      "what_failed": "Merged fix from caddyserver/caddy (#7905)",
+      "file_paths": [
+        "modules/caddyhttp/encode/encode.go",
+        "modules/caddyhttp/encode/encode_test.go",
+        "modules/caddyhttp/encode/sse_test.go"
+      ]
+    },
+    {
+      "id": "oss-081",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "go",
+      "repo": "caddyserver/caddy",
+      "license": "Apache-2.0",
+      "pr_number": 7479,
+      "pr_url": "https://github.com/caddyserver/caddy/pull/7479",
+      "topic": "caddy:pr-7479",
+      "what_worked": "Adds per-CA configuration for certificate maintenance interval and renewal window ratio, as agreed in #7475. - **CA struct** (`modules/caddypki/ca.go`): New fields `maintenance_interval` (duration) and `renewal_window_ratio` (float in (0, 1]). Defaults: 10m and 0.2. Invalid ratio is clamped to default in Provision.",
+      "what_failed": "Merged fix from caddyserver/caddy (#7479)",
+      "file_paths": [
+        "caddyconfig/httpcaddyfile/pkiapp.go",
+        "caddyconfig/httpcaddyfile/pkiapp_test.go",
+        "modules/caddypki/ca.go",
+        "modules/caddypki/maintain.go",
+        "modules/caddypki/maintain_test.go",
+        "modules/caddypki/pki.go"
+      ]
+    },
+    {
+      "id": "oss-082",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "go",
+      "repo": "caddyserver/caddy",
+      "license": "Apache-2.0",
+      "pr_number": 7627,
+      "pr_url": "https://github.com/caddyserver/caddy/pull/7627",
+      "topic": "caddy:pr-7627",
+      "what_worked": "Implements `#7624` by making the copy buffer size for upgraded bidirectional streams configurable. This adds a new `stream_buffer_size` option to `reverse_proxy`. It applies to upgraded streaming connections such as websockets where Caddy currently uses `io.Copy` in both directions.",
+      "what_failed": "Merged fix from caddyserver/caddy (#7627)",
+      "file_paths": [
+        "caddytest/integration/caddyfile_adapt/reverse_proxy_stream_buffer_size.caddyfiletest",
+        "modules/caddyhttp/reverseproxy/caddyfile.go",
+        "modules/caddyhttp/reverseproxy/reverseproxy.go",
+        "modules/caddyhttp/reverseproxy/streaming.go",
+        "modules/caddyhttp/reverseproxy/streaming_test.go"
+      ]
+    },
+    {
+      "id": "oss-083",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "go",
+      "repo": "caddyserver/caddy",
+      "license": "Apache-2.0",
+      "pr_number": 7920,
+      "pr_url": "https://github.com/caddyserver/caddy/pull/7920",
+      "topic": "caddy:pr-7920",
+      "what_worked": "TLS connection policies are first-match by SNI, so a policy for a wildcard hostname (`*.example.com` with `client_auth`) also applied client authentication to more specific hostnames served by their own site blocks (`public.example.com`) - sites that never asked for mTLS.",
+      "what_failed": "Merged fix from caddyserver/caddy (#7920)",
+      "file_paths": [
+        "caddyconfig/httpcaddyfile/httptype.go",
+        "caddytest/integration/caddyfile_adapt/tls_client_auth_wildcard_not_inherited_by_specific_host.caddyfiletest",
+        "caddytest/integration/caddyfile_adapt/tls_client_auth_wildcard_shield_preserves_other_settings.caddyfiletest",
+        "caddytest/integration/caddyfile_adapt/tls_client_auth_wildcards_shield_each_covering_policy.caddyfiletest",
+        "modules/caddyhttp/server.go"
+      ]
+    },
+    {
+      "id": "oss-084",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "go",
+      "repo": "caddyserver/caddy",
+      "license": "Apache-2.0",
+      "pr_number": 6655,
+      "pr_url": "https://github.com/caddyserver/caddy/pull/6655",
+      "topic": "caddy:pr-6655",
+      "what_worked": "I had issues with nosql that only supports old versions of Badger while upgrading Mercure dependencies: While working on this, I figured out that we could disable compilation of Badger support for nosql (already done by Caddy), but also of MySQL and Postgres. This reduce the build time and the binary size.",
+      "what_failed": "Merged fix from caddyserver/caddy (#6655)",
+      "file_paths": []
+    },
+    {
+      "id": "oss-085",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "go",
+      "repo": "caddyserver/caddy",
+      "license": "Apache-2.0",
+      "pr_number": 7265,
+      "pr_url": "https://github.com/caddyserver/caddy/pull/7265",
+      "topic": "caddy:pr-7265",
+      "what_worked": "Added a new server configuration option `trusted_proxies_unix` to support trusting connections to a `bind unix://path.sock`. This also works with strict mode enabled `trusted_proxies_strict`. This allows for seamless setup of `(tcp:443) -> caddy -> (unix socket) -> caddy -> php_fastcgi` to have the correct remote address available.",
+      "what_failed": "Merged fix from caddyserver/caddy (#7265)",
+      "file_paths": []
+    },
+    {
+      "id": "oss-086",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "go",
+      "repo": "caddyserver/caddy",
+      "license": "Apache-2.0",
+      "pr_number": 7912,
+      "pr_url": "https://github.com/caddyserver/caddy/pull/7912",
+      "topic": "caddy:pr-7912",
+      "what_worked": "Populate the SERVER_ADDR FastCGI environment variable using the local socket address of the incoming connection from the request context. Only sets SERVER_ADDR when local address resolves to a valid IP address.",
+      "what_failed": "Merged fix from caddyserver/caddy (#7912)",
+      "file_paths": [
+        "modules/caddyhttp/reverseproxy/fastcgi/fastcgi.go",
+        "modules/caddyhttp/reverseproxy/fastcgi/fastcgi_test.go"
+      ]
+    },
+    {
+      "id": "oss-087",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "go",
+      "repo": "prometheus/prometheus",
+      "license": "Apache-2.0",
+      "pr_number": 17952,
+      "pr_url": "https://github.com/prometheus/prometheus/pull/17952",
+      "topic": "prometheus:pr-17952",
+      "what_worked": "Guard the stale series ratio calculation by checking `numSeries > 0` before computing the ratio. This prevents division by zero when the head has no series. When `numSeries == 0`: - If `numStaleSeries > 0`: ratio would be `+Inf`, incorrectly triggering compaction - If `numStaleSeries == 0`: ratio would be `NaN`, comparison returns false (safe but semantically incorrect) The...",
+      "what_failed": "Merged fix from prometheus/prometheus (#17952)",
+      "file_paths": [
+        "tsdb/db.go",
+        "tsdb/db_test.go"
+      ]
+    },
+    {
+      "id": "oss-088",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "go",
+      "repo": "prometheus/prometheus",
+      "license": "Apache-2.0",
+      "pr_number": 19418,
+      "pr_url": "https://github.com/prometheus/prometheus/pull/19418",
+      "topic": "prometheus:pr-19418",
+      "what_worked": "`refresh()` in `discovery/ionos/server.go` built part of the label set from a struct literal that dereferenced several optional pointer fields with no nil check: All of these are declared `omitempty` in the IONOS SDK, so the API can legitimately omit any of them. If it does, this panics, and since `discovery/` has no `recover()`, it takes down the whole process.",
+      "what_failed": "Merged fix from prometheus/prometheus (#19418)",
+      "file_paths": [
+        "discovery/ionos/server.go",
+        "discovery/ionos/server_test.go",
+        "discovery/ionos/testdata/servers.json"
+      ]
+    },
+    {
+      "id": "oss-089",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "go",
+      "repo": "prometheus/prometheus",
+      "license": "Apache-2.0",
+      "pr_number": 18843,
+      "pr_url": "https://github.com/prometheus/prometheus/pull/18843",
+      "topic": "prometheus:pr-18843",
+      "what_worked": "The auto-GOMEMLIMIT feature (`--auto-gomemlimit`) detects the cgroup or system memory limit **only once at startup**, via a single call to `memlimit.SetGoMemLimitWithOpts`. If the limit changes while Prometheus is running - for example, a Vertical Pod Autoscaler (VPA) adjusting a container's memory - `GOMEMLIMIT` keeps the value computed at startup until the process restarts.",
+      "what_failed": "Merged fix from prometheus/prometheus (#18843)",
+      "file_paths": [
+        "cmd/prometheus/main.go",
+        "docs/command-line/prometheus.md"
+      ]
+    },
+    {
+      "id": "oss-090",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "go",
+      "repo": "prometheus/prometheus",
+      "license": "Apache-2.0",
+      "pr_number": 16066,
+      "pr_url": "https://github.com/prometheus/prometheus/pull/16066",
+      "topic": "prometheus:pr-16066",
+      "what_worked": "The new metric_name_escaping_scheme config option works in parallel with metric_name_validation_scheme and controls which escaping scheme is requested when scraping. When not specified, the scheme will request underscores if the validation scheme is set to legacy, and will request allow-utf-8 when the validation scheme is set to utf8.",
+      "what_failed": "Merged fix from prometheus/prometheus (#16066)",
+      "file_paths": [
+        "config/config.go",
+        "config/config_test.go",
+        "config/testdata/scrape_config_global_validation_mode.yml",
+        "config/testdata/scrape_config_local_global_validation_mode.yml",
+        "config/testdata/scrape_config_local_validation_mode.yml",
+        "config/testdata/scrape_config_utf8_conflicting.bad.yml"
+      ]
+    },
+    {
+      "id": "oss-091",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "go",
+      "repo": "prometheus/prometheus",
+      "license": "Apache-2.0",
+      "pr_number": 19194,
+      "pr_url": "https://github.com/prometheus/prometheus/pull/19194",
+      "topic": "prometheus:pr-19194",
+      "what_worked": "Serverless MSK clusters return a nil `Provisioned` field, and provisioned clusters without Open Monitoring return a nil `OpenMonitoring` field. The MSK discovery dereferenced both unconditionally while building target labels, crashing the whole Prometheus process during service discovery.",
+      "what_failed": "Merged fix from prometheus/prometheus (#19194)",
+      "file_paths": [
+        "discovery/aws/msk.go",
+        "discovery/aws/msk_test.go",
+        "docs/configuration/configuration.md"
+      ]
+    },
+    {
+      "id": "oss-092",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "go",
+      "repo": "prometheus/prometheus",
+      "license": "Apache-2.0",
+      "pr_number": 19440,
+      "pr_url": "https://github.com/prometheus/prometheus/pull/19440",
+      "topic": "prometheus:pr-19440",
+      "what_worked": "`go test -shuffle` can kill the `scrape` test run: the process aborts, no test is reported as failing, and CI never sees it because `-shuffle` is in no workflow. One in-bubble name lookup is enough to arm it - `TestScrapeOffsetDistribution` resolves the host's FQDN from inside a `synctest` bubble, and any later lookup from outside aborts the process.",
+      "what_failed": "Merged fix from prometheus/prometheus (#19440)",
+      "file_paths": [
+        "scrape/helpers_test.go",
+        "scrape/manager.go",
+        "scrape/manager_test.go",
+        "scrape/scrape_test.go"
+      ]
+    },
+    {
+      "id": "oss-093",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "go",
+      "repo": "prometheus/prometheus",
+      "license": "Apache-2.0",
+      "pr_number": 18810,
+      "pr_url": "https://github.com/prometheus/prometheus/pull/18810",
+      "topic": "prometheus:pr-18810",
+      "what_worked": "This makes the PromQL many-to-many duplicate-series error deterministic: `found duplicate series for the match group ... [X, Y] ...` `VectorBinop` now sorts the two duplicate series label strings before formatting the error. The error text and semantics are otherwise unchanged.",
+      "what_failed": "Merged fix from prometheus/prometheus (#18810)",
+      "file_paths": [
+        "promql/engine.go",
+        "promql/promqltest/testdata/operators.test"
+      ]
+    },
+    {
+      "id": "oss-094",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "go",
+      "repo": "prometheus/prometheus",
+      "license": "Apache-2.0",
+      "pr_number": 18927,
+      "pr_url": "https://github.com/prometheus/prometheus/pull/18927",
+      "topic": "prometheus:pr-18927",
+      "what_worked": "The `getRuleGroupNextToken` function in `web/api/v1/api.go` generates rule group pagination tokens with the deprecated SHA-1 algorithm. The token is opaque and only compared server-side, so switching to SHA-256 does not change the API contract: a token from a previous version simply will not match, which is already handled the same way as when rule groups change.",
+      "what_failed": "Merged fix from prometheus/prometheus (#18927)",
+      "file_paths": [
+        "web/api/v1/api.go",
+        "web/api/v1/api_test.go"
+      ]
+    },
+    {
+      "id": "oss-095",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "go",
+      "repo": "prometheus/prometheus",
+      "license": "Apache-2.0",
+      "pr_number": 18973,
+      "pr_url": "https://github.com/prometheus/prometheus/pull/18973",
+      "topic": "prometheus:pr-18973",
+      "what_worked": "`remote_write` with `azuread.workload_identity` ignored the `AZURE_FEDERATED_TOKEN_FILE` environment variable. When `token_file_path` was not configured, `Validate()` unconditionally set it to the hardcoded `DefaultWorkloadIdentityTokenPath` (`/var/run/secrets/azure/tokens/azure-identity-token`).",
+      "what_failed": "Merged fix from prometheus/prometheus (#18973)",
+      "file_paths": [
+        "docs/configuration/configuration.md",
+        "storage/remote/azuread/azuread.go",
+        "storage/remote/azuread/azuread_test.go"
+      ]
+    },
+    {
+      "id": "oss-096",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "go",
+      "repo": "prometheus/prometheus",
+      "license": "Apache-2.0",
+      "pr_number": 19153,
+      "pr_url": "https://github.com/prometheus/prometheus/pull/19153",
+      "topic": "prometheus:pr-19153",
+      "what_worked": "`promtool check rules --enable-feature=promql-binop-fill-modifiers` was silently ignoring the flag and failing to parse any `fill()` / `fill_left()` / `fill_right()` expression with _\"binop fill modifiers are experimental and not enabled\"_.",
+      "what_failed": "Merged fix from prometheus/prometheus (#19153)",
+      "file_paths": [
+        "cmd/promtool/main.go",
+        "cmd/promtool/main_test.go",
+        "cmd/promtool/testdata/features.yml"
+      ]
+    },
+    {
+      "id": "oss-097",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "go",
+      "repo": "prometheus/prometheus",
+      "license": "Apache-2.0",
+      "pr_number": 18919,
+      "pr_url": "https://github.com/prometheus/prometheus/pull/18919",
+      "topic": "prometheus:pr-18919",
+      "what_worked": "This adds native service discovery for Oracle Cloud Infrastructure (OCI) compute instances, following the same patterns as existing cloud SD integrations. The prior attempt (#10226, 2022) was closed over binary size concerns.",
+      "what_failed": "Merged fix from prometheus/prometheus (#18919)",
+      "file_paths": [
+        "plugins/plugin_oci.go"
+      ]
+    },
+    {
+      "id": "oss-098",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "go",
+      "repo": "prometheus/prometheus",
+      "license": "Apache-2.0",
+      "pr_number": 19433,
+      "pr_url": "https://github.com/prometheus/prometheus/pull/19433",
+      "topic": "prometheus:pr-19433",
+      "what_worked": "`ManagerOptions.Logger` is optional and `NewManager` substitutes a no-op logger when it is nil, but it only did so after building the default `FileLoader`, which captures the logger by value. A manager constructed without a logger therefore ends up with a perfectly valid `opts.Logger` and a nil one inside its group loader, which is why this stayed hidden for a while.",
+      "what_failed": "Merged fix from prometheus/prometheus (#19433)",
+      "file_paths": [
+        "rules/fixtures/rules_multi_doc.yaml",
+        "rules/manager.go",
+        "rules/manager_test.go"
+      ]
+    },
+    {
+      "id": "oss-099",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "go",
+      "repo": "prometheus/prometheus",
+      "license": "Apache-2.0",
+      "pr_number": 18020,
+      "pr_url": "https://github.com/prometheus/prometheus/pull/18020",
+      "topic": "prometheus:pr-18020",
+      "what_worked": "When using the @ modifier with a timestamp that has no data, several PromQL range functions were panicking with \"index out of range [0] with length 0\". This was introduced by #16797 which changed function signatures to use concrete types instead of interfaces.",
+      "what_failed": "Merged fix from prometheus/prometheus (#18020)",
+      "file_paths": []
+    },
+    {
+      "id": "oss-100",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "go",
+      "repo": "prometheus/prometheus",
+      "license": "Apache-2.0",
+      "pr_number": 17171,
+      "pr_url": "https://github.com/prometheus/prometheus/pull/17171",
+      "topic": "prometheus:pr-17171",
+      "what_worked": "AWS recommends that roles use an external ID to avoid accidentally granting access to the wrong account. Note it does not cover alertmanager or remote-write, for which I raised PS: Someone else needs to test this; I have no expectation of using it. Just that by the time I'd finished understanding the issue detail I was ready to type in the code.",
+      "what_failed": "Merged fix from prometheus/prometheus (#17171)",
+      "file_paths": [
+        "discovery/aws/ec2.go",
+        "discovery/aws/lightsail.go",
+        "docs/configuration/configuration.md"
+      ]
+    },
+    {
+      "id": "oss-101",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "go",
+      "repo": "etcd-io/etcd",
+      "license": "Apache-2.0",
+      "pr_number": 21470,
+      "pr_url": "https://github.com/etcd-io/etcd/pull/21470",
+      "topic": "etcd:pr-21470",
+      "what_worked": "Add explicit `permissions: contents: read` at the workflow level in `.github/workflows/antithesis-verify.yml` to restrict the default `GITHUB_TOKEN` to read-only access, following the principle of least privilege.",
+      "what_failed": "Merged fix from etcd-io/etcd (#21470)",
+      "file_paths": [
+        ".github/workflows/antithesis-verify.yml"
+      ]
+    },
+    {
+      "id": "oss-102",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "go",
+      "repo": "etcd-io/etcd",
+      "license": "Apache-2.0",
+      "pr_number": 21757,
+      "pr_url": "https://github.com/etcd-io/etcd/pull/21757",
+      "topic": "etcd:pr-21757",
+      "what_worked": "`logInfo()` in `pkg/traceutil/trace.go` constructed the zap log message with `fmt.Sprintf(\"trace[%d] %s\", rand.Int31(), t.operation)`. Because the trace number is random, every log emission produced a distinct message string (e.g. `\"trace[12345678] range\"`, `\"trace[87654321] range\"`).",
+      "what_failed": "Merged fix from etcd-io/etcd (#21757)",
+      "file_paths": [
+        "pkg/traceutil/trace.go",
+        "pkg/traceutil/trace_test.go"
+      ]
+    },
+    {
+      "id": "oss-103",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "go",
+      "repo": "etcd-io/etcd",
+      "license": "Apache-2.0",
+      "pr_number": 21581,
+      "pr_url": "https://github.com/etcd-io/etcd/pull/21581",
+      "topic": "etcd:pr-21581",
+      "what_worked": "Unify the raft request entrypoint by removing dead indirection between `raftRequest` and `raftRequestOnce`. - Make `raftRequest` the single canonical method in `server/etcdserver/v3_server.go`. - Replace direct `raftRequestOnce` callsites with `raftRequest`. - Remove the redundant `raftRequestOnce` wrapper path.",
+      "what_failed": "Merged fix from etcd-io/etcd (#21581)",
+      "file_paths": [
+        "server/etcdserver/server.go",
+        "server/etcdserver/v3_server.go"
+      ]
+    },
+    {
+      "id": "oss-104",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "go",
+      "repo": "etcd-io/etcd",
+      "license": "Apache-2.0",
+      "pr_number": 19599,
+      "pr_url": "https://github.com/etcd-io/etcd/pull/19599",
+      "topic": "etcd:pr-19599",
+      "what_worked": "Hi folks I am a newbie and I was excited about contributing to etcd. Currently local development workflow suggests running 'make verify' to verify all checks pass before committing. However, currently this check fails in the main branch. Two errors have been faced and fixed.",
+      "what_failed": "Merged fix from etcd-io/etcd (#19599)",
+      "file_paths": [
+        "scripts/test.sh"
+      ]
+    },
+    {
+      "id": "oss-105",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "go",
+      "repo": "etcd-io/etcd",
+      "license": "Apache-2.0",
+      "pr_number": 19836,
+      "pr_url": "https://github.com/etcd-io/etcd/pull/19836",
+      "topic": "etcd:pr-19836",
+      "what_worked": "In the case of workflow failures (e.g., flaky tests), we should still upload a partial coverage report to avoid lagging reports on the stable branches. This is a second take on Please read Makefile",
+      "what_failed": "Merged fix from etcd-io/etcd (#19836)",
+      "file_paths": []
+    },
+    {
+      "id": "oss-106",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "go",
+      "repo": "etcd-io/etcd",
+      "license": "Apache-2.0",
+      "pr_number": 15486,
+      "pr_url": "https://github.com/etcd-io/etcd/pull/15486",
+      "topic": "etcd:pr-15486",
+      "what_worked": "TLS 1.3 support was (re-)added to the main branch in Organizations running etcd 3.4 are starting to require TLS 1.3 for security compliance.",
+      "what_failed": "Merged fix from etcd-io/etcd (#15486)",
+      "file_paths": [
+        "embed/config.go",
+        "embed/config_test.go",
+        "embed/etcd.go",
+        "etcdmain/config.go",
+        "etcdmain/help.go",
+        "integration/v3_tls_test.go"
+      ]
+    },
+    {
+      "id": "oss-107",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "go",
+      "repo": "etcd-io/etcd",
+      "license": "Apache-2.0",
+      "pr_number": 17078,
+      "pr_url": "https://github.com/etcd-io/etcd/pull/17078",
+      "topic": "etcd:pr-17078",
+      "what_worked": "Ignore Raft messages when the `To` field mismatches the local member ID. In cases where incorrect Raft messages are dispatched, potentially due to a malfunctioning switch, this proactive check prevents panics, such as \"tocommit is out of range\". Please read",
+      "what_failed": "Merged fix from etcd-io/etcd (#17078)",
+      "file_paths": [
+        "server/etcdserver/server.go",
+        "server/etcdserver/server_test.go"
+      ]
+    },
+    {
+      "id": "oss-108",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "go",
+      "repo": "etcd-io/etcd",
+      "license": "Apache-2.0",
+      "pr_number": 17913,
+      "pr_url": "https://github.com/etcd-io/etcd/pull/17913",
+      "topic": "etcd:pr-17913",
+      "what_worked": "Robustness tests require a larger instance size, which user forks cannot access. It also tries to trigger an ARM64 build that runs on actuated infrastructure. By not running them on user forks, contributors won't be notified that their builds are failing due to timeouts trying to run the job, while the tests will still run on etcd-io/etcd pull requests and commits.",
+      "what_failed": "Merged fix from etcd-io/etcd (#17913)",
+      "file_paths": [
+        ".github/workflows/robustness-template.yaml"
+      ]
+    },
+    {
+      "id": "oss-109",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "go",
+      "repo": "etcd-io/etcd",
+      "license": "Apache-2.0",
+      "pr_number": 19319,
+      "pr_url": "https://github.com/etcd-io/etcd/pull/19319",
+      "topic": "etcd:pr-19319",
+      "what_worked": "Since #19137, kubernetes traffic profile is unable to send List request with page size, because limit in option is not accessable. To fix it, this fix is to introduce Limit() interface. Please read",
+      "what_failed": "Merged fix from etcd-io/etcd (#19319)",
+      "file_paths": [
+        "client/v3/op.go",
+        "tests/robustness/client/client.go"
+      ]
+    },
+    {
+      "id": "oss-110",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "go",
+      "repo": "etcd-io/etcd",
+      "license": "Apache-2.0",
+      "pr_number": 21723,
+      "pr_url": "https://github.com/etcd-io/etcd/pull/21723",
+      "topic": "etcd:pr-21723",
+      "what_worked": "During a rolling deployment of etcd 3.6.0 (deploying the same version again, not an upgrade) we see And so on. However, once the rolling-deploy is complete, we find that the cluster_version metric is not being emitted: It appears we are missing the call to actually set the metric once we determine it in the recover() path, via applySnapshot().",
+      "what_failed": "Merged fix from etcd-io/etcd (#21723)",
+      "file_paths": [
+        "server/etcdserver/api/membership/cluster.go"
+      ]
+    },
+    {
+      "id": "oss-111",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "go",
+      "repo": "etcd-io/etcd",
+      "license": "Apache-2.0",
+      "pr_number": 16087,
+      "pr_url": "https://github.com/etcd-io/etcd/pull/16087",
+      "topic": "etcd:pr-16087",
+      "what_worked": "This is a quick pull request to close out The intent is to document what we need to do if we need to provision new or additional `arm64` compute for the project. We have plans to adopt automation for provisioning new `c3.large.arm` machines, however there is a lot of external interest in etcd moving `arm64` to tier 1 status and my view is that the automation is not required...",
+      "what_failed": "Merged fix from etcd-io/etcd (#16087)",
+      "file_paths": [
+        "Documentation/infra-guide/arm64-infra.md"
+      ]
+    },
+    {
+      "id": "oss-112",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "go",
+      "repo": "etcd-io/etcd",
+      "license": "Apache-2.0",
+      "pr_number": 16913,
+      "pr_url": "https://github.com/etcd-io/etcd/pull/16913",
+      "topic": "etcd:pr-16913",
+      "what_worked": "Use a template to consolidate arm64 and amd64 test workflows. Enable running armd64 tests on every push and pull request. I think this change will also need to be applied to the release-35 branch, as it will no longer run nightly on that branch. If someone can confirm, I can open a PR targeting that branch. Please read",
+      "what_failed": "Merged fix from etcd-io/etcd (#16913)",
+      "file_paths": [
+        ".github/workflows/tests-arm64-nightly.yaml",
+        ".github/workflows/tests-arm64-template.yaml",
+        ".github/workflows/tests-template.yaml",
+        ".github/workflows/tests.yaml"
+      ]
+    },
+    {
+      "id": "oss-113",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "rust",
+      "repo": "tokio-rs/tokio",
+      "license": "MIT",
+      "pr_number": 6618,
+      "pr_url": "https://github.com/tokio-rs/tokio/pull/6618",
+      "topic": "tokio:pr-6618",
+      "what_worked": "Citing from #6566: > Give how (seemingly) often a tokio_util: :CancellationToken gets used as follows: tokio::select! { _ = token.cancelled() => { /* something */ } other => other_future => { /* something else */ } } I propose adding a method to CancellationToken that takes a Future, runs it to completion, and returns its output - unless the token is cancelled before the...",
+      "what_failed": "Merged fix from tokio-rs/tokio (#6618)",
+      "file_paths": [
+        "tokio-util/src/sync/cancellation_token.rs",
+        "tokio-util/tests/sync_cancellation_token.rs"
+      ]
+    },
+    {
+      "id": "oss-114",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "rust",
+      "repo": "tokio-rs/tokio",
+      "license": "MIT",
+      "pr_number": 8218,
+      "pr_url": "https://github.com/tokio-rs/tokio/pull/8218",
+      "topic": "tokio:pr-8218",
+      "what_worked": "The tokio_stream::iter implementation currently uses a manual yield_amt counter that returns Poll::Pending after every 32 items. There is an explicit // TODO: add coop back comment indicating this was a temporary workaround. Integrating with Tokio's cooperative budget allows the stream to play nicer with the scheduler and avoids using a hard-coded magic number for yielding.",
+      "what_failed": "Merged fix from tokio-rs/tokio (#8218)",
+      "file_paths": [
+        "tokio-stream/src/iter.rs",
+        "tokio-stream/tests/stream_iter.rs"
+      ]
+    },
+    {
+      "id": "oss-115",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "rust",
+      "repo": "tokio-rs/tokio",
+      "license": "MIT",
+      "pr_number": 8159,
+      "pr_url": "https://github.com/tokio-rs/tokio/pull/8159",
+      "topic": "tokio:pr-8159",
+      "what_worked": "Correct `advance_slices` to retain the unwritten suffix after a partial vectored write. - Add regression coverage for a partial write inside a buffer. - Add regression coverage for a partial write that lands exactly on a buffer boundary. The local `advance_slices` helper removes fully written buffers, then adjusts the new first `IoSlice`.",
+      "what_failed": "Merged fix from tokio-rs/tokio (#8159)",
+      "file_paths": [
+        "tokio-util/src/io/write_all_vectored.rs",
+        "tokio-util/tests/io_write_all_vectored.rs"
+      ]
+    },
+    {
+      "id": "oss-116",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "rust",
+      "repo": "tokio-rs/tokio",
+      "license": "MIT",
+      "pr_number": 8323,
+      "pr_url": "https://github.com/tokio-rs/tokio/pull/8323",
+      "topic": "tokio:pr-8323",
+      "what_worked": "Zero-length operations on in-memory streams can currently return `Pending` when a read buffer has no data or a write buffer has no capacity. Their completion therefore depends on stream state even though they cannot transfer any bytes. This applies to zero-capacity reads, empty writes, and vectored writes where every buffer is empty.",
+      "what_failed": "Merged fix from tokio-rs/tokio (#8323)",
+      "file_paths": [
+        "tokio/src/io/util/mem.rs",
+        "tokio/tests/io_mem_stream.rs"
+      ]
+    },
+    {
+      "id": "oss-117",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "rust",
+      "repo": "tokio-rs/tokio",
+      "license": "MIT",
+      "pr_number": 7991,
+      "pr_url": "https://github.com/tokio-rs/tokio/pull/7991",
+      "topic": "tokio:pr-7991",
+      "what_worked": "`Chan::recv_many` intends to assert that no slots have been consumed when exiting with `Ready` via the `rx_closed` code path. Instead of asserting no items were added to the buffer, it asserted buffer emptiness, incorrectly making assumptions about the provided buffer.",
+      "what_failed": "Merged fix from tokio-rs/tokio (#7991)",
+      "file_paths": [
+        "tokio/src/sync/mpsc/chan.rs",
+        "tokio/tests/sync_mpsc.rs"
+      ]
+    },
+    {
+      "id": "oss-118",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "rust",
+      "repo": "tokio-rs/tokio",
+      "license": "MIT",
+      "pr_number": 7475,
+      "pr_url": "https://github.com/tokio-rs/tokio/pull/7475",
+      "topic": "tokio:pr-7475",
+      "what_worked": "In my cases, I typically need to simultaneously listen for both `tokio: :timeout` timeouts and `CancellationToken::cancelled` events to guide future exits. I noticed that `tokio_util: :FutureExt enables method chaining, which is very helpful for improving code conciseness.",
+      "what_failed": "Merged fix from tokio-rs/tokio (#7475)",
+      "file_paths": [
+        "tokio-util/Cargo.toml",
+        "tokio-util/src/future.rs",
+        "tokio-util/src/future/with_cancellation_token.rs",
+        "tokio-util/src/lib.rs",
+        "tokio-util/src/sync/cancellation_token.rs",
+        "tokio-util/src/sync/mod.rs"
+      ]
+    },
+    {
+      "id": "oss-119",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "rust",
+      "repo": "tokio-rs/tokio",
+      "license": "MIT",
+      "pr_number": 7920,
+      "pr_url": "https://github.com/tokio-rs/tokio/pull/7920",
+      "topic": "tokio:pr-7920",
+      "what_worked": "The ` Disconnection` section of the mpsc module docs stated: > As such, `Receiver::poll` returns `Ok(Ready(None))`. This is incorrect in two ways: 1. **Wrong condition**: When all `Sender` handles are dropped, `recv` does NOT immediately return `None`. Messages already buffered in the channel can still be received.",
+      "what_failed": "Merged fix from tokio-rs/tokio (#7920)",
+      "file_paths": [
+        "tokio/src/sync/mpsc/mod.rs"
+      ]
+    },
+    {
+      "id": "oss-120",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "rust",
+      "repo": "tokio-rs/tokio",
+      "license": "MIT",
+      "pr_number": 5803,
+      "pr_url": "https://github.com/tokio-rs/tokio/pull/5803",
+      "topic": "tokio:pr-5803",
+      "what_worked": "If there is an ongoing operation on a file, wait for that to complete before performing the clone in `File::try_clone`. This avoids a race between the ongoing operation and any subsequent operations performed on the clone. #5759 shows a situation where a file is written to with `write_all`, and once that completes (Poll::Ready), cloned with `try_clone`.",
+      "what_failed": "Merged fix from tokio-rs/tokio (#5803)",
+      "file_paths": [
+        "tokio/src/fs/file.rs"
+      ]
+    },
+    {
+      "id": "oss-121",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "rust",
+      "repo": "tokio-rs/tokio",
+      "license": "MIT",
+      "pr_number": 5553,
+      "pr_url": "https://github.com/tokio-rs/tokio/pull/5553",
+      "topic": "tokio:pr-5553",
+      "what_worked": "When `tokio: :Interval::poll_tick()` returns `Poll::Pending`, it schedules itself for being woken up again through the waker of the passed context, which is correct behavior. However when `Poll::Ready(_)` is returned, the interval timer should be reset but not scheduled to be woken up again as this is up to the caller.",
+      "what_failed": "Merged fix from tokio-rs/tokio (#5553)",
+      "file_paths": [
+        "tokio/src/runtime/time/entry.rs",
+        "tokio/src/runtime/time/tests/mod.rs",
+        "tokio/src/time/interval.rs",
+        "tokio/src/time/sleep.rs",
+        "tokio/tests/time_interval.rs"
+      ]
+    },
+    {
+      "id": "oss-122",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "rust",
+      "repo": "tokio-rs/tokio",
+      "license": "MIT",
+      "pr_number": 6658,
+      "pr_url": "https://github.com/tokio-rs/tokio/pull/6658",
+      "topic": "tokio:pr-6658",
+      "what_worked": "The StreamExt trait provides the helpful method take, map, and the like on Streams. But the structures themselves (Take, Map, etc.) are not visible outside the crate, as they are not pub use in stream_ext.rs.",
+      "what_failed": "Merged fix from tokio-rs/tokio (#6658)",
+      "file_paths": []
+    },
+    {
+      "id": "oss-123",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "rust",
+      "repo": "tokio-rs/tokio",
+      "license": "MIT",
+      "pr_number": 7405,
+      "pr_url": "https://github.com/tokio-rs/tokio/pull/7405",
+      "topic": "tokio:pr-7405",
+      "what_worked": "In systems that use the Tokio runtime, it can be useful to integrate non-Tokio resources with the Tokio task budget. This makes it easier to ensure all tasks yield sufficiently. Currently only `consume_budget` is available, but this is impractical when trying to make certain types like `Future` or `Stream` participate in cooperative scheduling.",
+      "what_failed": "Merged fix from tokio-rs/tokio (#7405)",
+      "file_paths": [
+        "tokio/src/task/coop/mod.rs",
+        "tokio/tests/async_send_sync.rs"
+      ]
+    },
+    {
+      "id": "oss-124",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "rust",
+      "repo": "tokio-rs/tokio",
+      "license": "MIT",
+      "pr_number": 7307,
+      "pr_url": "https://github.com/tokio-rs/tokio/pull/7307",
+      "topic": "tokio:pr-7307",
+      "what_worked": "Adding a `biased;` mode to the `join!` and `try_join!` macros that always polls the wrapped futures in their order of declaration, rather than rotating each poll. This parallels the `select!` API (though is simpler under the hood, since these macros rotate rather than randomize which branch is polled first).",
+      "what_failed": "Merged fix from tokio-rs/tokio (#7307)",
+      "file_paths": [
+        "tokio/src/macros/join.rs",
+        "tokio/src/macros/support.rs",
+        "tokio/src/macros/try_join.rs",
+        "tokio/tests/macros_join.rs",
+        "tokio/tests/macros_try_join.rs"
+      ]
+    },
+    {
+      "id": "oss-125",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "rust",
+      "repo": "tokio-rs/tokio",
+      "license": "MIT",
+      "pr_number": 6647,
+      "pr_url": "https://github.com/tokio-rs/tokio/pull/6647",
+      "topic": "tokio:pr-6647",
+      "what_worked": "This impl had a bound on `StreamReader `; this is incorrect because the second generic parameter to `StreamReader` is not an error type; it's a buffer type. This \"passthrough\" `Sink` impl is currently unusable because it requires the `Sink` error type be the same as the `StreamReader` buffer type. This seems like it must have been a typo, because that constraint is not useful.",
+      "what_failed": "Merged fix from tokio-rs/tokio (#6647)",
+      "file_paths": [
+        "tokio-util/src/io/stream_reader.rs"
+      ]
+    },
+    {
+      "id": "oss-126",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "rust",
+      "repo": "tokio-rs/tokio",
+      "license": "MIT",
+      "pr_number": 6986,
+      "pr_url": "https://github.com/tokio-rs/tokio/pull/6986",
+      "topic": "tokio:pr-6986",
+      "what_worked": "Currently, the waker registered with a JoinHandle is not dropped until the task allocation is dropped. This behaviour may cause the memory allocated by a task to not be freed when in the case of two tasks awaiting each others JoinHandle. See #6505 for more details.",
+      "what_failed": "Merged fix from tokio-rs/tokio (#6986)",
+      "file_paths": [
+        "tokio/src/runtime/task/harness.rs",
+        "tokio/src/runtime/task/mod.rs",
+        "tokio/src/runtime/task/state.rs",
+        "tokio/src/runtime/tests/loom_current_thread.rs",
+        "tokio/tests/rt_handle.rs"
+      ]
+    },
+    {
+      "id": "oss-127",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "rust",
+      "repo": "tauri-apps/tauri",
+      "license": "Apache-2.0 OR MIT",
+      "pr_number": 15619,
+      "pr_url": "https://github.com/tauri-apps/tauri/pull/15619",
+      "topic": "tauri:pr-15619",
+      "what_worked": "Tauri patches the main executable with bundle type information (Patching app.exe with bundle type information: nsis) so the updater plugin can pick the matching installer format when several bundle types target the same platform. This rewrites the binary after it is built, invalidating an existing code signature on it - which makes bundling an already-signed binary inside e.g.",
+      "what_failed": "Merged fix from tauri-apps/tauri (#15619)",
+      "file_paths": [
+        ".changes/disable-binary-patching.md",
+        "crates/tauri-bundler/src/bundle.rs",
+        "crates/tauri-bundler/src/bundle/settings.rs",
+        "crates/tauri-cli/src/build.rs",
+        "crates/tauri-cli/src/bundle.rs",
+        "crates/tauri-cli/src/mobile/android/build.rs"
+      ]
+    },
+    {
+      "id": "oss-128",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "rust",
+      "repo": "tauri-apps/tauri",
+      "license": "Apache-2.0 OR MIT",
+      "pr_number": 14146,
+      "pr_url": "https://github.com/tauri-apps/tauri/pull/14146",
+      "topic": "tauri:pr-14146",
+      "what_worked": "Android build error on Windows when using nvm4w Node.js installations. Problem When using nvm4w on Windows, cargo tauri android dev fails with: \"Cannot find module\" errors \"node.exe.cmd\" not found errors Solution Improved Windows executable detection in BuildTask.kt template Added fallback logic: .cmd .bat cargo.exe cargo Maintains compatibility with existing setups Testing...",
+      "what_failed": "Merged fix from tauri-apps/tauri (#14146)",
+      "file_paths": [
+        ".changes/android-init-windows-unix.md",
+        ".changes/fix-android-build-nvm4w-windows.md",
+        "crates/tauri-cli/src/mobile/init.rs",
+        "crates/tauri-cli/templates/mobile/android/buildSrc/src/main/kotlin/BuildTask.kt"
+      ]
+    },
+    {
+      "id": "oss-129",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "rust",
+      "repo": "tauri-apps/tauri",
+      "license": "Apache-2.0 OR MIT",
+      "pr_number": 9952,
+      "pr_url": "https://github.com/tauri-apps/tauri/pull/9952",
+      "topic": "tauri:pr-9952",
+      "what_worked": "This is the quick-and-dirty PR mentioned in #9951. The goal is to improve serde deserialization errors by implementing Deserialize using the crate serde_untagged. This allows serde to avoid the ambiguity introduced by using untagged enums. Without it, errors simply state: data did not match any variant of untagged enum .... With this code, errors are more specific.",
+      "what_failed": "Merged fix from tauri-apps/tauri (#9952)",
+      "file_paths": [
+        "core/tauri-utils/Cargo.toml",
+        "core/tauri-utils/src/acl/capability.rs",
+        "core/tauri-utils/src/config.rs",
+        "tooling/cli/Cargo.lock"
+      ]
+    },
+    {
+      "id": "oss-130",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "rust",
+      "repo": "tauri-apps/tauri",
+      "license": "Apache-2.0 OR MIT",
+      "pr_number": 15481,
+      "pr_url": "https://github.com/tauri-apps/tauri/pull/15481",
+      "topic": "tauri:pr-15481",
+      "what_worked": "What changed From for Value in crates/tauri-utils/src/acl/value.rs was checking as_f64() before as_i64(). Because serde_json::Number::as_f64() succeeds for any integer that fits in an f64, every integer JSON number was silently deserialized as Number::Float - the as_i64() branch was never reached for typical values.",
+      "what_failed": "Merged fix from tauri-apps/tauri (#15481)",
+      "file_paths": [
+        ".changes/acl-number-int-preserved-on-serdejson-roundtrip.md",
+        "crates/tauri-utils/src/acl/value.rs"
+      ]
+    },
+    {
+      "id": "oss-131",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "rust",
+      "repo": "tauri-apps/tauri",
+      "license": "Apache-2.0 OR MIT",
+      "pr_number": 15520,
+      "pr_url": "https://github.com/tauri-apps/tauri/pull/15520",
+      "topic": "tauri:pr-15520",
+      "what_worked": "Adds logicalPosition, logicalSize and logicalWorkArea to the Monitor object returned by currentMonitor(), primaryMonitor(), monitorFromPoint() and availableMonitors(). The values are derived in mapMonitor() from the existing physical bounds via toLogical(scaleFactor), so they match the logical units expected by WebviewWindow creation options.",
+      "what_failed": "Merged fix from tauri-apps/tauri (#15520)",
+      "file_paths": [
+        ".changes/monitor-logical-bounds.md",
+        "packages/api/src/window.ts"
+      ]
+    },
+    {
+      "id": "oss-132",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "rust",
+      "repo": "tauri-apps/tauri",
+      "license": "Apache-2.0 OR MIT",
+      "pr_number": 15780,
+      "pr_url": "https://github.com/tauri-apps/tauri/pull/15780",
+      "topic": "tauri:pr-15780",
+      "what_worked": "Installing a very recent JDK (Java 25/26) while Tauri ships Gradle 8.14 makes Android builds fail with a cryptic Failed to assemble APK with Io... error that gives no hint about the real cause. This adds an upfront check to the Android env setup (runs for android init/dev/build): detect the active Java feature version via java -version (preferring JAVA_HOME) and log::warn!",
+      "what_failed": "Merged fix from tauri-apps/tauri (#15780)",
+      "file_paths": [
+        ".changes/android-java-gradle-compat-hint.md",
+        "crates/tauri-cli/src/mobile/android/check_java_gradle_versions.rs",
+        "crates/tauri-cli/src/mobile/android/mod.rs"
+      ]
+    },
+    {
+      "id": "oss-133",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "rust",
+      "repo": "tauri-apps/tauri",
+      "license": "Apache-2.0 OR MIT",
+      "pr_number": 1306,
+      "pr_url": "https://github.com/tauri-apps/tauri/pull/1306",
+      "topic": "tauri:pr-1306",
+      "what_worked": "On Windows, delay maximizing the window if it's hidden to avoid it flashing briefly. This also changed the size and position returned to pre-maximized states if you query them with the window being hidden and called maximize This is mainly for the tauri's window-state plugin since you need to set visible: false to avoid flashing.",
+      "what_failed": "Merged fix from tauri-apps/tauri (#1306)",
+      "file_paths": [
+        ".changes/windows-delay-maximize-if-hidden.md",
+        "src/platform_impl/windows/window_state.rs"
+      ]
+    },
+    {
+      "id": "oss-134",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "rust",
+      "repo": "tauri-apps/tauri",
+      "license": "Apache-2.0 OR MIT",
+      "pr_number": 130,
+      "pr_url": "https://github.com/tauri-apps/tauri/pull/130",
+      "topic": "tauri:pr-130",
+      "what_worked": "Hi, I have noticed that on macOS when alternating between colored tray icon and template image, sometimes the tray icon doesn't reflect the \"template\" setting. I have described that in more detail in tauri-apps/tauri#9332 This PR fixes this by tossing the same NSImage at tray after updating the isTemplate setting which forces the icon to repaint.",
+      "what_failed": "Merged fix from tauri-apps/tauri (#130)",
+      "file_paths": [
+        ".changes/macos-template.md",
+        "src/platform_impl/macos/mod.rs"
+      ]
+    },
+    {
+      "id": "oss-135",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "rust",
+      "repo": "tauri-apps/tauri",
+      "license": "Apache-2.0 OR MIT",
+      "pr_number": 12461,
+      "pr_url": "https://github.com/tauri-apps/tauri/pull/12461",
+      "topic": "tauri:pr-12461",
+      "what_worked": "Sorry for opening this PR without permission. #12430 is blocking me from implementing the Python bindings for Webview::navigate. I plan to release pytauri v0.2 soon, so I hope pytauri can catch up with this PR. Is there any specific reason why tauri::Webview needs to do this? If not, can we change it to only require an immutable borrow &self?",
+      "what_failed": "Merged fix from tauri-apps/tauri (#12461)",
+      "file_paths": [
+        ".changes/webview-navigate-borrow-self.md",
+        "crates/tauri/src/webview/mod.rs",
+        "crates/tauri/src/webview/webview_window.rs"
+      ]
+    },
+    {
+      "id": "oss-136",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "rust",
+      "repo": "tauri-apps/tauri",
+      "license": "Apache-2.0 OR MIT",
+      "pr_number": 15422,
+      "pr_url": "https://github.com/tauri-apps/tauri/pull/15422",
+      "topic": "tauri:pr-15422",
+      "what_worked": "When an NSIS bundle is produced with signCommand configured, the stock plugin DLLs (NSISdl.dll, StartMenu.dll, System.dll, nsDialogs.dll) unpacked into $PLUGINSDIR at install time end up unsigned. PR #14627 made the sign step itself run, but the signed local copies were never embedded into the resulting setup.exe.",
+      "what_failed": "Merged fix from tauri-apps/tauri (#15422)",
+      "file_paths": [
+        ".changes/nsis-stock-plugins-embed-signed.md",
+        "crates/tauri-bundler/src/bundle/windows/nsis/installer.nsi",
+        "crates/tauri-bundler/src/bundle/windows/nsis/mod.rs"
+      ]
+    },
+    {
+      "id": "oss-137",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "rust",
+      "repo": "tauri-apps/tauri",
+      "license": "Apache-2.0 OR MIT",
+      "pr_number": 4302,
+      "pr_url": "https://github.com/tauri-apps/tauri/pull/4302",
+      "topic": "tauri:pr-4302",
+      "what_worked": "NOTE: This is a draft, so it doesn't yet have a change file and updated docs. Highlighted a point below which could be important for 1.0 API compatibility. Unresolved: Approval of this whole approach :) Whether this is ok w.r.t Apple guidelines. (See older MacOS versions below) Whether to remove or deprecate the requestPermission and isPermissionGranted APIs.",
+      "what_failed": "Merged fix from tauri-apps/tauri (#4302)",
+      "file_paths": [
+        ".changes/permission-granted-return-val.md",
+        ".changes/remove-notification-permission-prompt.md",
+        ".changes/remove-settings-module.md",
+        "core/tauri/Cargo.toml",
+        "core/tauri/src/api/error.rs",
+        "core/tauri/src/endpoints/notification.rs"
+      ]
+    },
+    {
+      "id": "oss-138",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "rust",
+      "repo": "tauri-apps/tauri",
+      "license": "Apache-2.0 OR MIT",
+      "pr_number": 15344,
+      "pr_url": "https://github.com/tauri-apps/tauri/pull/15344",
+      "topic": "tauri:pr-15344",
+      "what_worked": "Previously, if the NDK_HOME environment variable is set or not, the NDK used by the cli is the lastest version installed at ANDROID_HOME/ndk directory. And if the cli cannot find any ndk inside the ANDROID_HOME/ndk, it try to install the version 29.0.13846066.",
+      "what_failed": "Merged fix from tauri-apps/tauri (#15344)",
+      "file_paths": [
+        ".changes/fix-ndk-home-not-honor.md",
+        "crates/tauri-cli/src/mobile/android/mod.rs"
+      ]
+    },
+    {
+      "id": "oss-139",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "rust",
+      "repo": "tauri-apps/tauri",
+      "license": "Apache-2.0 OR MIT",
+      "pr_number": 363,
+      "pr_url": "https://github.com/tauri-apps/tauri/pull/363",
+      "topic": "tauri:pr-363",
+      "what_worked": "Spent so much time tracking this one down, the problem in tauri-apps/tauri#15523 was not that the menu getting accessed off main thread but simply the drop orders A simpler reproduction tauri code is just { let _ = window.remove_menu().unwrap(); } { let _ = window .set_menu(tauri: :Menu::default(&app_handle).unwrap()) .unwrap(); } The problem here is that we didn't clean up...",
+      "what_failed": "Merged fix from tauri-apps/tauri (#363)",
+      "file_paths": [
+        ".changes/fix-windows-dangling-pointer.md",
+        "src/platform_impl/windows/mod.rs"
+      ]
+    },
+    {
+      "id": "oss-140",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "rust",
+      "repo": "tauri-apps/tauri",
+      "license": "Apache-2.0 OR MIT",
+      "pr_number": 510,
+      "pr_url": "https://github.com/tauri-apps/tauri/pull/510",
+      "topic": "tauri:pr-510",
+      "what_worked": "All TIS functions must be called from the main thread. When using Tauri and enigo together, this was often not the case, so the application crashed. To fix this issue, we use the dispatch2::run_on_main function to execute the TIS function on main. This only works if the there is for example a CFRunLoop. Otherwise it will hang.",
+      "what_failed": "Merged fix from tauri-apps/tauri (#510)",
+      "file_paths": [
+        "src/macos/macos_impl.rs"
+      ]
+    },
+    {
+      "id": "oss-141",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "rust",
+      "repo": "rust-lang/cargo",
+      "license": "Apache-2.0 OR MIT",
+      "pr_number": 16272,
+      "pr_url": "https://github.com/rust-lang/cargo/pull/16272",
+      "topic": "cargo:pr-16272",
+      "what_worked": "What does this PR try to resolve? The target directory is not excluded from backups when created with `cargo package` or `cargo publish`. This causes the `target/package` directory to be included in Time Machine backups on macOS and other backup systems that respect CACHEDIR.TAG files.",
+      "what_failed": "Merged fix from rust-lang/cargo (#16272)",
+      "file_paths": [
+        "src/cargo/ops/cargo_package/mod.rs",
+        "tests/testsuite/build_dir.rs",
+        "tests/testsuite/build_dir_legacy.rs",
+        "tests/testsuite/package.rs"
+      ]
+    },
+    {
+      "id": "oss-142",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "rust",
+      "repo": "rust-lang/cargo",
+      "license": "Apache-2.0 OR MIT",
+      "pr_number": 16652,
+      "pr_url": "https://github.com/rust-lang/cargo/pull/16652",
+      "topic": "cargo:pr-16652",
+      "what_worked": "Clippy lints can be enabled via the command line via `cargo clippy -- -Wclippy::lint`, and these need to be included in the `cargo fix` command (because if a lint is not emitted, it's not fixed, and some lints are allow-by-default) When `cargo clippy` is executed, Clippy sets the env.",
+      "what_failed": "Merged fix from rust-lang/cargo (#16652)",
+      "file_paths": [
+        "src/cargo/core/compiler/job_queue/mod.rs",
+        "tests/testsuite/check.rs"
+      ]
+    },
+    {
+      "id": "oss-143",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "rust",
+      "repo": "rust-lang/cargo",
+      "license": "Apache-2.0 OR MIT",
+      "pr_number": 14860,
+      "pr_url": "https://github.com/rust-lang/cargo/pull/14860",
+      "topic": "cargo:pr-14860",
+      "what_worked": "When using `net.git-fetch-with-cli = true` , Cargo fails to clone the git repository into the cache because `safe.bareRepository` defaults to `explicit`. This results in an error stating that a bare repository cannot be used. This patch sets the `GIT_DIR` environment variable to the correct repository path instead of removing it.",
+      "what_failed": "Merged fix from rust-lang/cargo (#14860)",
+      "file_paths": [
+        "src/cargo/sources/git/utils.rs"
+      ]
+    },
+    {
+      "id": "oss-144",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "rust",
+      "repo": "rust-lang/cargo",
+      "license": "Apache-2.0 OR MIT",
+      "pr_number": 16623,
+      "pr_url": "https://github.com/rust-lang/cargo/pull/16623",
+      "topic": "cargo:pr-16623",
+      "what_worked": "When `cargo install` fails to compile a binary, it produces the following error output: which currently points to the target directory when discussing intermediate artifacts that can be reused in future reattempts.",
+      "what_failed": "Merged fix from rust-lang/cargo (#16623)",
+      "file_paths": [
+        "src/cargo/ops/cargo_install.rs",
+        "tests/testsuite/directory.rs",
+        "tests/testsuite/install.rs",
+        "tests/testsuite/required_features.rs"
+      ]
+    },
+    {
+      "id": "oss-145",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "rust",
+      "repo": "rust-lang/cargo",
+      "license": "Apache-2.0 OR MIT",
+      "pr_number": 16325,
+      "pr_url": "https://github.com/rust-lang/cargo/pull/16325",
+      "topic": "cargo:pr-16325",
+      "what_worked": "Cargo should not load configuration twice if the config is symlinked > Steps > > on unix: > > 1. `mkdir -p a/b` > > 2. `ln -s a c` > > 3. `mkdir a/.cargo` > > 4. `echo \"[build]\\nrustdocflags = [\\\"--default-theme=dark\\\"]\" > a/.cargo/config.toml` > > 5. `cd a/b` > > 6. `CARGO_HOME=../../c/.cargo cargo doc` > > 7.",
+      "what_failed": "Merged fix from rust-lang/cargo (#16325)",
+      "file_paths": [
+        "src/cargo/util/context/mod.rs",
+        "tests/testsuite/config.rs"
+      ]
+    },
+    {
+      "id": "oss-146",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "rust",
+      "repo": "rust-lang/cargo",
+      "license": "Apache-2.0 OR MIT",
+      "pr_number": 16811,
+      "pr_url": "https://github.com/rust-lang/cargo/pull/16811",
+      "topic": "cargo:pr-16811",
+      "what_worked": "Set the `CARGO` environment variable when running the `rustc -vV` version probe, consistent with how `Compilation::fill_env()` sets it for all compilation invocations. Since #13659, the `-vV` probe goes through `RUSTC_WRAPPER` and `RUSTC_WORKSPACE_WRAPPER`. However, the `CARGO` env var is not set during this probe.",
+      "what_failed": "Merged fix from rust-lang/cargo (#16811)",
+      "file_paths": [
+        "src/cargo/util/rustc.rs",
+        "tests/testsuite/build.rs"
+      ]
+    },
+    {
+      "id": "oss-147",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "rust",
+      "repo": "rust-lang/cargo",
+      "license": "Apache-2.0 OR MIT",
+      "pr_number": 15525,
+      "pr_url": "https://github.com/rust-lang/cargo/pull/15525",
+      "topic": "cargo:pr-15525",
+      "what_worked": "This changes how cargo-publish works with the unstable `-Zpackage-workspace` feature. Before this, when publishing the entire workspace, like `cargo publish --workspace`, if there is a package with `package.pulibsh=false, it'll fail the entire publish process.",
+      "what_failed": "Merged fix from rust-lang/cargo (#15525)",
+      "file_paths": [
+        "src/cargo/ops/registry/publish.rs",
+        "tests/testsuite/publish.rs"
+      ]
+    },
+    {
+      "id": "oss-148",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "rust",
+      "repo": "rust-lang/cargo",
+      "license": "Apache-2.0 OR MIT",
+      "pr_number": 16632,
+      "pr_url": "https://github.com/rust-lang/cargo/pull/16632",
+      "topic": "cargo:pr-16632",
+      "what_worked": "When both `-Zbuild-analysis` and `--message-format=json` are enabled, emit a `build-started` JSON message to stdout containing the `run_id`. This allows external tools to associate the JSON output stream with the corresponding log file in `~/.cargo/log/{run_id}.jsonl`.",
+      "what_failed": "Merged fix from rust-lang/cargo (#16632)",
+      "file_paths": [
+        "src/ops/cargo_compile/mod.rs",
+        "src/util/machine_message.rs",
+        "tests/testsuite/build_analysis.rs"
+      ]
+    },
+    {
+      "id": "oss-149",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "rust",
+      "repo": "rust-lang/cargo",
+      "license": "Apache-2.0 OR MIT",
+      "pr_number": 16728,
+      "pr_url": "https://github.com/rust-lang/cargo/pull/16728",
+      "topic": "cargo:pr-16728",
+      "what_worked": "As discussed and agreed upon in the linked issue, this PR adds the iCloud Drive exclusion property alongside the existing Time Machine exclusion for macOS. The specific code changes include: - Renamed `exclude_from_time_machine` to `exclude_from_time_machine_and_cloud_sync`, and updated the related doc comments and inline comments.",
+      "what_failed": "Merged fix from rust-lang/cargo (#16728)",
+      "file_paths": [
+        "crates/cargo-util/src/paths.rs"
+      ]
+    },
+    {
+      "id": "oss-150",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "rust",
+      "repo": "rust-lang/cargo",
+      "license": "Apache-2.0 OR MIT",
+      "pr_number": 17319,
+      "pr_url": "https://github.com/rust-lang/cargo/pull/17319",
+      "topic": "cargo:pr-17319",
+      "what_worked": "The `--breaking` option in `cargo update` is documented as taking a `directory` argument: --breaking directory Update spec to latest SemVer-breaking version. This is incorrect - `--breaking` is a plain boolean flag with no argument.",
+      "what_failed": "Merged fix from rust-lang/cargo (#17319)",
+      "file_paths": [
+        "doc/book/src/commands/cargo-update.md",
+        "doc/man/cargo-update.md",
+        "doc/man/generated_txt/cargo-update.txt",
+        "etc/man/cargo-update.1"
+      ]
+    },
+    {
+      "id": "oss-151",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "rust",
+      "repo": "rust-lang/cargo",
+      "license": "Apache-2.0 OR MIT",
+      "pr_number": 17325,
+      "pr_url": "https://github.com/rust-lang/cargo/pull/17325",
+      "topic": "cargo:pr-17325",
+      "what_worked": "Adds the missing --output-format documentation for `cargo doc`: - doc/man/cargo-doc.md now includes the same options-output-format snippet that cargo-rustdoc.md already has.",
+      "what_failed": "Merged fix from rust-lang/cargo (#17325)",
+      "file_paths": [
+        "doc/book/src/commands/cargo-doc.md",
+        "doc/book/src/reference/unstable.md",
+        "doc/man/cargo-doc.md",
+        "doc/man/generated_txt/cargo-doc.txt",
+        "etc/man/cargo-doc.1"
+      ]
+    },
+    {
+      "id": "oss-152",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "rust",
+      "repo": "rust-lang/cargo",
+      "license": "Apache-2.0 OR MIT",
+      "pr_number": 15294,
+      "pr_url": "https://github.com/rust-lang/cargo/pull/15294",
+      "topic": "cargo:pr-15294",
+      "what_worked": "Since `rust 1.85.0`, It is no longer sufficient to use the `unsafe` keyword only at the call site. It must also be applied to the `extern` statement, hence, Cargo Book must be updated - closes and also update some more related content Run `mdbook build`.",
+      "what_failed": "Merged fix from rust-lang/cargo (#15294)",
+      "file_paths": [
+        "src/doc/src/reference/build-script-examples.md",
+        "src/doc/src/reference/semver.md"
+      ]
+    },
+    {
+      "id": "oss-153",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "sql-cpp",
+      "repo": "duckdb/duckdb",
+      "license": "MIT",
+      "pr_number": 17242,
+      "pr_url": "https://github.com/duckdb/duckdb/pull/17242",
+      "topic": "duckdb:pr-17242",
+      "what_worked": "Partially After this change duckdb arrays are readable from other tools without adding additional nesting and are consistent with the spec. This does not add preserving array size information. In both cases duckdb is able to read it correctly.",
+      "what_failed": "Merged fix from duckdb/duckdb (#17242)",
+      "file_paths": [
+        "extension/parquet/column_writer.cpp"
+      ]
+    },
+    {
+      "id": "oss-154",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "sql-cpp",
+      "repo": "duckdb/duckdb",
+      "license": "MIT",
+      "pr_number": 22177,
+      "pr_url": "https://github.com/duckdb/duckdb/pull/22177",
+      "topic": "duckdb:pr-22177",
+      "what_worked": "When union_by_name=true resolves a global nested type against a local non-nested column, ConstructMapExpression could still route the expression through remap_struct. That binder only accepts nested sources, which turns NULL-like parquet columns written as scalar types into an unnecessary failure.",
+      "what_failed": "Merged fix from duckdb/duckdb (#22177)",
+      "file_paths": [
+        "src/common/multi_file/multi_file_column_mapper.cpp",
+        "test/sql/copy/parquet/parquet_22147_union_by_name_nonnested.test"
+      ]
+    },
+    {
+      "id": "oss-155",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "sql-cpp",
+      "repo": "duckdb/duckdb",
+      "license": "MIT",
+      "pr_number": 24171,
+      "pr_url": "https://github.com/duckdb/duckdb/pull/24171",
+      "topic": "duckdb:pr-24171",
+      "what_worked": "JSON type detection never considered TIMESTAMP WITH TIME ZONE, so ISO-8601 strings with Z or numeric offsets became plain TIMESTAMP and dropped offset information. Solution Add TIMESTAMP_TZ to the JSON auto-detect candidates, accepted only when every non-null sampled value has an offset or Z. Plain timestamps without offset stay TIMESTAMP.",
+      "what_failed": "Merged fix from duckdb/duckdb (#24171)",
+      "file_paths": [
+        "extension/json/include/json_structure.hpp",
+        "extension/json/json_functions/json_structure.cpp",
+        "extension/json/json_functions/read_json.cpp",
+        "test/sql/json/table/read_json_dates.test",
+        "test/sql/json/table/read_json_timestamp_specials.test"
+      ]
+    },
+    {
+      "id": "oss-156",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "sql-cpp",
+      "repo": "duckdb/duckdb",
+      "license": "MIT",
+      "pr_number": 23829,
+      "pr_url": "https://github.com/duckdb/duckdb/pull/23829",
+      "topic": "duckdb:pr-23829",
+      "what_worked": "Parquet bloom-filter pruning hashed BLOB constants using their escaped display representation (for example, \\xFF) instead of their raw bytes. This could incorrectly exclude row groups containing matching values, affecting equality filters and join-filter pushdown. The Parquet encoding itself was not the cause.",
+      "what_failed": "Merged fix from duckdb/duckdb (#23829)",
+      "file_paths": [
+        "extension/parquet/parquet_statistics.cpp",
+        "test/sql/copy/parquet/bloom_filters.test"
+      ]
+    },
+    {
+      "id": "oss-157",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "sql-cpp",
+      "repo": "duckdb/duckdb",
+      "license": "MIT",
+      "pr_number": 24776,
+      "pr_url": "https://github.com/duckdb/duckdb/pull/24776",
+      "topic": "duckdb:pr-24776",
+      "what_worked": "Since the Identifier class was recently refactored to use case-insensitive equality, registered_name != column_name no longer detects identifiers that differ only by case. This skipped the alias-restoration logic for non-aliased column references, causing output schemas to use the user's typed case instead of the catalog spelling.",
+      "what_failed": "Merged fix from duckdb/duckdb (#24776)",
+      "file_paths": [
+        "src/planner/bind_context.cpp",
+        "test/sql/binder/test_case_insensitive_binding.test"
+      ]
+    },
+    {
+      "id": "oss-158",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "sql-cpp",
+      "repo": "duckdb/duckdb",
+      "license": "MIT",
+      "pr_number": 24735,
+      "pr_url": "https://github.com/duckdb/duckdb/pull/24735",
+      "topic": "duckdb:pr-24735",
+      "what_worked": "The DuckDB CLI's duckbox renderer lowercases the complete string returned by LogicalType::ToString() when rendering column types. This loses information for case-sensitive ENUM labels. For example: SELECT 'A'::ENUM('A', 'a') AS upper_a, 'A'::ENUM('a', 'A') AS lower_a; The two columns have distinct ENUM types, but duckbox currently renders both as enum('a', 'a').",
+      "what_failed": "Merged fix from duckdb/duckdb (#24735)",
+      "file_paths": [
+        "src/common/box_renderer.cpp",
+        "tools/shell/tests/test_rendering_mode_regression.py",
+        "tools/shell/tests/test_shell_basics.py"
+      ]
+    },
+    {
+      "id": "oss-159",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "sql-cpp",
+      "repo": "duckdb/duckdb",
+      "license": "MIT",
+      "pr_number": 20910,
+      "pr_url": "https://github.com/duckdb/duckdb/pull/20910",
+      "topic": "duckdb:pr-20910",
+      "what_worked": "Avoid overwriting existing error position when binding table macros Motivation When binding a TABLE_MACRO, we catch exceptions from BindNode(*query_node) and rethrow them as ErrorData.",
+      "what_failed": "Merged fix from duckdb/duckdb (#20910)",
+      "file_paths": [
+        "src/planner/binder/tableref/bind_table_function.cpp",
+        "test/sql/error/error_position.test",
+        "test/sql/error/error_position_json_execute.test"
+      ]
+    },
+    {
+      "id": "oss-160",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "sql-cpp",
+      "repo": "duckdb/duckdb",
+      "license": "MIT",
+      "pr_number": 22892,
+      "pr_url": "https://github.com/duckdb/duckdb/pull/22892",
+      "topic": "duckdb:pr-22892",
+      "what_worked": "The top-n window elimination optimizer rewrites a grouped row_number() top-n into an arg_min/arg_max aggregate. When the payload is wide it uses late materialization: it keeps only the row ids in the aggregate and re-scans the base table through a rowid = rowid semi-join to fetch the surviving column values.",
+      "what_failed": "Merged fix from duckdb/duckdb (#22892)",
+      "file_paths": [
+        "src/optimizer/topn_window_elimination.cpp",
+        "test/sql/optimizer/topn_window_elimination_late_materialization.test"
+      ]
+    },
+    {
+      "id": "oss-161",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "sql-cpp",
+      "repo": "duckdb/duckdb",
+      "license": "MIT",
+      "pr_number": 19363,
+      "pr_url": "https://github.com/duckdb/duckdb/pull/19363",
+      "topic": "duckdb:pr-19363",
+      "what_worked": "Query information_schema.tables to get each table's schema instead of parsing SQL. Emit CREATE SCHEMA statements before tables so dumps are replayable. Added getTableSchema() to lookup schema from catalog Use qualified names for TableColumnList() and SELECT queries Emit CREATE SCHEMA IF NOT EXISTS for non-main schemas Fixed error code check (SQLITE_DONE is success, not error)...",
+      "what_failed": "Merged fix from duckdb/duckdb (#19363)",
+      "file_paths": [
+        "tools/shell/shell.cpp",
+        "tools/shell/tests/test_shell_basics.py"
+      ]
+    },
+    {
+      "id": "oss-162",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "sql-cpp",
+      "repo": "duckdb/duckdb",
+      "license": "MIT",
+      "pr_number": 21056,
+      "pr_url": "https://github.com/duckdb/duckdb/pull/21056",
+      "topic": "duckdb:pr-21056",
+      "what_worked": "Introduces a new physical operator, PhysicalLimitedDistinct, to optimize queries using DISTINCT ... LIMIT N or GROUP BY ... LIMIT N by allowing early termination once enough distinct groups are found. Added the PhysicalLimitedDistinct operator, which uses a hash table to efficiently stop processing once the required number of distinct groups is found.",
+      "what_failed": "Merged fix from duckdb/duckdb (#21056)",
+      "file_paths": [
+        "src/common/enum_util.cpp",
+        "src/common/enums/physical_operator_type.cpp",
+        "src/execution/operator/aggregate/CMakeLists.txt",
+        "src/execution/operator/aggregate/physical_limited_distinct.cpp",
+        "src/execution/physical_plan/plan_limit.cpp",
+        "src/include/duckdb/common/enums/physical_operator_type.hpp"
+      ]
+    },
+    {
+      "id": "oss-163",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "sql-cpp",
+      "repo": "duckdb/duckdb",
+      "license": "MIT",
+      "pr_number": 22646,
+      "pr_url": "https://github.com/duckdb/duckdb/pull/22646",
+      "topic": "duckdb:pr-22646",
+      "what_worked": "File-backed logging could leave the CSV in a bad shape after CALL truncate_duckdb_logs() In one process, a blank line could appear before the header row when the log file was truncated and the header was written again. After restarting DuckDB, truncating could clear the file but skip writing a new header row when the path had been opened in append mode.",
+      "what_failed": "Merged fix from duckdb/duckdb (#22646)",
+      "file_paths": [
+        "src/logging/log_storage.cpp",
+        "test/configs/verify_statement_explain.json",
+        "test/configs/verify_statement_prepare.json",
+        "test/sql/logging/logging_file_truncate_rewrite.test"
+      ]
+    },
+    {
+      "id": "oss-164",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "sql-cpp",
+      "repo": "duckdb/duckdb",
+      "license": "MIT",
+      "pr_number": 23491,
+      "pr_url": "https://github.com/duckdb/duckdb/pull/23491",
+      "topic": "duckdb:pr-23491",
+      "what_worked": "This keeps aggregate-local ordering for DISTINCT window aggregates instead of treating a matching window ORDER BY as a replacement. That prevents the distinct window aggregate path from dropping the ordering needed by ordered aggregates such as LIST. Adds a regression test for LIST(DISTINCT c ORDER BY c) OVER (ORDER BY c) returning [0, 1]. Tests: make debug",
+      "what_failed": "Merged fix from duckdb/duckdb (#23491)",
+      "file_paths": [
+        "./build/debug/test/unittest",
+        "test/sql/window/test_window_distinct.test",
+        "src/function/window/window_aggregate_function.cpp",
+        "test/sql/window/test_window_distinct.test"
+      ]
+    },
+    {
+      "id": "oss-165",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "python",
+      "repo": "pandas-dev/pandas",
+      "license": "BSD-3-Clause",
+      "pr_number": 66145,
+      "pr_url": "https://github.com/pandas-dev/pandas/pull/66145",
+      "topic": "pandas:pr-66145",
+      "what_worked": "Deprecate the convert_dates and keep_default_dates keywords in read_json. A Pandas4Warning is raised only when either keyword is explicitly passed; behavior is otherwise unchanged. The name-based date-conversion heuristic these keywords drive can silently override an explicit dtype, and is the main behavioral divergence between the ujson and pyarrow engines.",
+      "what_failed": "Merged fix from pandas-dev/pandas (#66145)",
+      "file_paths": [
+        "doc/source/user_guide/io.rst",
+        "doc/source/whatsnew/v3.1.0.rst",
+        "pandas/io/json/_json.py",
+        "pandas/tests/io/json/test_deprecated_kwargs.py",
+        "pandas/tests/io/json/test_pandas.py",
+        "pandas/tests/io/json/test_readlines.py"
+      ]
+    },
+    {
+      "id": "oss-166",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "python",
+      "repo": "pandas-dev/pandas",
+      "license": "BSD-3-Clause",
+      "pr_number": 60736,
+      "pr_url": "https://github.com/pandas-dev/pandas/pull/60736",
+      "topic": "pandas:pr-60736",
+      "what_worked": "Tests added and passed if fixing a bug or adding a new feature All code checks passed. Added type annotations to new arguments/methods/functions. Added an entry in the latest doc/source/whatsnew/v3.0.0.rst file if fixing a bug or adding a new feature.",
+      "what_failed": "Merged fix from pandas-dev/pandas (#60736)",
+      "file_paths": [
+        "doc/source/whatsnew/v3.0.0.rst",
+        "pandas/core/algorithms.py",
+        "pandas/tests/series/methods/test_isin.py"
+      ]
+    },
+    {
+      "id": "oss-167",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "python",
+      "repo": "pandas-dev/pandas",
+      "license": "BSD-3-Clause",
+      "pr_number": 59201,
+      "pr_url": "https://github.com/pandas-dev/pandas/pull/59201",
+      "topic": "pandas:pr-59201",
+      "what_worked": "Add a Notes section to the .isin() method docs to clarify that we use iter over contains when checking each element in the values collection passed as argument. This clarification was requested because values can be a dict, which suggests that under the hood isin() uses contains rather than iter, which is not the case and might confuse some users.",
+      "what_failed": "Merged fix from pandas-dev/pandas (#59201)",
+      "file_paths": [
+        "pandas/core/frame.py"
+      ]
+    },
+    {
+      "id": "oss-168",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "python",
+      "repo": "pandas-dev/pandas",
+      "license": "BSD-3-Clause",
+      "pr_number": 60882,
+      "pr_url": "https://github.com/pandas-dev/pandas/pull/60882",
+      "topic": "pandas:pr-60882",
+      "what_worked": "Tests added and passed if fixing a bug or adding a new feature All code checks passed. Added type annotations to new arguments/methods/functions. Added an entry in the latest doc/source/whatsnew/vX.X.X.rst file if fixing a bug or adding a new feature.",
+      "what_failed": "Merged fix from pandas-dev/pandas (#60882)",
+      "file_paths": [
+        "doc/source/whatsnew/v3.0.0.rst",
+        "pandas/core/series.py",
+        "pandas/tests/series/test_constructors.py"
+      ]
+    },
+    {
+      "id": "oss-169",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "python",
+      "repo": "pandas-dev/pandas",
+      "license": "BSD-3-Clause",
+      "pr_number": 61451,
+      "pr_url": "https://github.com/pandas-dev/pandas/pull/61451",
+      "topic": "pandas:pr-61451",
+      "what_worked": "BUG: Fix DataFrame constructor misclassification of array-like with 'name' attribute Previously, any object with a .name attribute (like some vtkArray-like objects) was assumed to be a Series or Index, causing the DataFrame constructor to misinterpret the input and raise errors when passed valid 2D array-likes.",
+      "what_failed": "Merged fix from pandas-dev/pandas (#61451)",
+      "file_paths": [
+        "doc/source/whatsnew/v3.0.0.rst",
+        "doc/source/whatsnew/v3.0.0.rst",
+        "pandas/core/frame.py",
+        "pandas/tests/frame/test_constructors.py"
+      ]
+    },
+    {
+      "id": "oss-170",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "python",
+      "repo": "pandas-dev/pandas",
+      "license": "BSD-3-Clause",
+      "pr_number": 63318,
+      "pr_url": "https://github.com/pandas-dev/pandas/pull/63318",
+      "topic": "pandas:pr-63318",
+      "what_worked": "When reading Excel files with mixed data types (strings, dates, numbers in the same column), the calamine and openpyxl engines returned different Python types for datetime values: Engine Returned type openpyxl datetime.datetime calamine pd.Timestamp This is confusing for users who expect consistent behavior regardless of which engine they use.",
+      "what_failed": "Merged fix from pandas-dev/pandas (#63318)",
+      "file_paths": [
+        "pandas/io/excel/_calamine.py",
+        "pandas/tests/io/excel/test_readers.py"
+      ]
+    },
+    {
+      "id": "oss-171",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "python",
+      "repo": "pandas-dev/pandas",
+      "license": "BSD-3-Clause",
+      "pr_number": 65413,
+      "pr_url": "https://github.com/pandas-dev/pandas/pull/65413",
+      "topic": "pandas:pr-65413",
+      "what_worked": "Series.map() on a categorical column with a defaultdict and na_action=None incorrectly replaces NA values with float(\"NaN\") instead of mapping them through the defaultdict's default factory. Reproducer (before fix): The non-categorical column a correctly returns True, but the categorical column b returns NaN at row 2 instead of True.",
+      "what_failed": "Merged fix from pandas-dev/pandas (#65413)",
+      "file_paths": [
+        "doc/source/whatsnew/v3.1.0.rst",
+        "pandas/core/arrays/categorical.py",
+        "pandas/tests/arrays/categorical/test_map.py"
+      ]
+    },
+    {
+      "id": "oss-172",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "python",
+      "repo": "pandas-dev/pandas",
+      "license": "BSD-3-Clause",
+      "pr_number": 65470,
+      "pr_url": "https://github.com/pandas-dev/pandas/pull/65470",
+      "topic": "pandas:pr-65470",
+      "what_worked": "Should be tested by our existing tests by removing the fsspec upper pin and updating the lock file In the end this is actually an issue on our side and not a regression in fsspec: pandas.io.common._get_filepath_or_buffer opened fsspec URLs with fsspec.open(...).open(), which thus immediately discards the intermediate OpenFile object (the result of the first open() call).",
+      "what_failed": "Merged fix from pandas-dev/pandas (#65470)",
+      "file_paths": []
+    },
+    {
+      "id": "oss-173",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "python",
+      "repo": "pandas-dev/pandas",
+      "license": "BSD-3-Clause",
+      "pr_number": 64550,
+      "pr_url": "https://github.com/pandas-dev/pandas/pull/64550",
+      "topic": "pandas:pr-64550",
+      "what_worked": "Adds a regression test for GH#63650 where pd.to_numeric(pd.Series([\"1E3000000000\"]), errors=\"coerce\") caused a segfault due to signed integer overflow in precise_xstrtod The underlying bug was already fixed on main (commit 4228e61), but no test covered this specific case The test verifies the string parses to inf without crashing Test plan pytest...",
+      "what_failed": "Merged fix from pandas-dev/pandas (#64550)",
+      "file_paths": [
+        "pandas/tests/tools/test_to_numeric.py"
+      ]
+    },
+    {
+      "id": "oss-174",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "python",
+      "repo": "pandas-dev/pandas",
+      "license": "BSD-3-Clause",
+      "pr_number": 61871,
+      "pr_url": "https://github.com/pandas-dev/pandas/pull/61871",
+      "topic": "pandas:pr-61871",
+      "what_worked": "Before Fix: >>> df = pd.DataFrame({\"a\": [1, 2, 3]}) >>> df.describe(include=[\"datetime\"]) ... ValueError: No objects to concatenate After Fix: >>> df = pd.DataFrame({\"a\": [1, 2, 3]}) >>> df.describe(include=[\"datetime\"]) ...",
+      "what_failed": "Merged fix from pandas-dev/pandas (#61871)",
+      "file_paths": [
+        "pandas/core/methods/describe.py",
+        "pandas/tests/frame/methods/test_describe.py"
+      ]
+    },
+    {
+      "id": "oss-175",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "python",
+      "repo": "pandas-dev/pandas",
+      "license": "BSD-3-Clause",
+      "pr_number": 63463,
+      "pr_url": "https://github.com/pandas-dev/pandas/pull/63463",
+      "topic": "pandas:pr-63463",
+      "what_worked": "I am AI : Code is changed by me Claude, I read agents.md, ensuring that every changed line is reviewed . Summary - Enables Series.round() to work with object dtype. Example s = pd.Series([1.234, 2.567], dtype=object) s.round(2) TypeError s = pd.Series([1.234, 2.567], dtype=object) s.round(2) Series([1.23, 2.57], dtype=object) from decimal import Decimal s =...",
+      "what_failed": "Merged fix from pandas-dev/pandas (#63463)",
+      "file_paths": [
+        "doc/source/whatsnew/v3.0.0.rst",
+        "pandas/core/series.py",
+        "pandas/tests/series/methods/test_round.py"
+      ]
+    },
+    {
+      "id": "oss-176",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "python",
+      "repo": "pandas-dev/pandas",
+      "license": "BSD-3-Clause",
+      "pr_number": 63470,
+      "pr_url": "https://github.com/pandas-dev/pandas/pull/63470",
+      "topic": "pandas:pr-63470",
+      "what_worked": "Tests added and passed if fixing a bug or adding a new feature All code checks passed. Added type annotations to new arguments/methods/functions. Added an entry in the latest doc/source/whatsnew/vX.X.X.rst file if fixing a bug or adding a new feature. If I used AI to develop this pull request, I prompted it to follow AGENTS.md.",
+      "what_failed": "Merged fix from pandas-dev/pandas (#63470)",
+      "file_paths": [
+        "asv_bench/benchmarks/timedelta.py",
+        "doc/source/whatsnew/v3.1.0.rst",
+        "pandas/core/arrays/arrow/array.py",
+        "pandas/core/arrays/string_arrow.py",
+        "pandas/core/indexes/accessors.py",
+        "pandas/tests/extension/test_arrow.py"
+      ]
+    },
+    {
+      "id": "oss-177",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "go-devops",
+      "repo": "docker/compose",
+      "license": "Apache-2.0",
+      "pr_number": 13529,
+      "pr_url": "https://github.com/docker/compose/pull/13529",
+      "topic": "compose:pr-13529",
+      "what_worked": "When a network configuration (for example IPAM/subnet) changes, Compose stops containers and recreates the network. The Docker engine can restart those containers automatically (e.g., due to a restart policy).",
+      "what_failed": "Merged fix from docker/compose (#13529)",
+      "file_paths": [
+        "cmd/compose/compose.go",
+        "cmd/display/tty.go",
+        "pkg/e2e/networks_test.go"
+      ]
+    },
+    {
+      "id": "oss-178",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "go-devops",
+      "repo": "docker/compose",
+      "license": "Apache-2.0",
+      "pr_number": 39389,
+      "pr_url": "https://github.com/docker/compose/pull/39389",
+      "topic": "compose:pr-39389",
+      "what_worked": "As reported in docker/compose#6445, when deploying a Linux container on Windows (LCOW), the daemon made the wrong assumption when deciding which shell to use to execute the healthcheck, looking at the host's platform instead of the container's platform. This patch adds a check for the container's platform when deploying on Windows, and sets the correct shell.",
+      "what_failed": "Merged fix from docker/compose (#39389)",
+      "file_paths": [
+        "daemon/health.go"
+      ]
+    },
+    {
+      "id": "oss-179",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "go-devops",
+      "repo": "docker/compose",
+      "license": "Apache-2.0",
+      "pr_number": 12014,
+      "pr_url": "https://github.com/docker/compose/pull/12014",
+      "topic": "compose:pr-12014",
+      "what_worked": "For a single container project, when changing a file inside a sync+restart target, the container lifecycle is: stop -> die -> start -> restart. However, for an watched attached single container, when there are no more available containers we stop compose execution. Another issue is that we read inpect.State.Restarting the value is false \\( )/ .",
+      "what_failed": "Merged fix from docker/compose (#12014)",
+      "file_paths": [
+        "pkg/compose/start.go",
+        "pkg/e2e/watch_test.go"
+      ]
+    },
+    {
+      "id": "oss-180",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "go-devops",
+      "repo": "docker/compose",
+      "license": "Apache-2.0",
+      "pr_number": 12112,
+      "pr_url": "https://github.com/docker/compose/pull/12112",
+      "topic": "compose:pr-12112",
+      "what_worked": "When Compose is watching a project/reattaching streams on container start, it will make new API ContainerAttach() calls every time a container it's watching is started. However, it only closes the stream when the context used to start the attach is canceled.",
+      "what_failed": "Merged fix from docker/compose (#12112)",
+      "file_paths": [
+        "pkg/compose/attach.go"
+      ]
+    },
+    {
+      "id": "oss-181",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "go-devops",
+      "repo": "docker/compose",
+      "license": "Apache-2.0",
+      "pr_number": 12122,
+      "pr_url": "https://github.com/docker/compose/pull/12122",
+      "topic": "compose:pr-12122",
+      "what_worked": "As we detect service container has to be recreated, stop dependent containers so they don't miss dependency. This can be a blocker when service is actually a logging driver, as stopping it for recreation just lock the docker engine, as running dependent service still tries to publish logs.",
+      "what_failed": "Merged fix from docker/compose (#12122)",
+      "file_paths": [
+        "pkg/compose/convergence.go",
+        "pkg/e2e/compose_up_test.go",
+        "pkg/e2e/fixtures/logging-driver/compose.yaml"
+      ]
+    },
+    {
+      "id": "oss-182",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "go-devops",
+      "repo": "docker/compose",
+      "license": "Apache-2.0",
+      "pr_number": 12584,
+      "pr_url": "https://github.com/docker/compose/pull/12584",
+      "topic": "compose:pr-12584",
+      "what_worked": "Introduce include to only select a subset of files in source path for watch command. Illustration example: services: base: build: context: . dockerfile_inline: | FROM nginx develop: watch: - path: . include: \"*.txt\" can also be an array action: rebuild Related issue see compose-spec/compose-go#747 (not mandatory)",
+      "what_failed": "Merged fix from docker/compose (#12584)",
+      "file_paths": [
+        "pkg/compose/watch.go",
+        "pkg/e2e/fixtures/watch/include.yaml",
+        "pkg/e2e/watch_test.go",
+        "pkg/watch/notify.go"
+      ]
+    },
+    {
+      "id": "oss-183",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "go-devops",
+      "repo": "docker/compose",
+      "license": "Apache-2.0",
+      "pr_number": 5836,
+      "pr_url": "https://github.com/docker/compose/pull/5836",
+      "topic": "compose:pr-5836",
+      "what_worked": "Note: If the network indeed does not exist, the error will be raised later when trying to create a container that uses it. $ docker-compose up WARNING: The Docker Engine you're using is running in swarm mode. [...] Creating repro4399_abc_1 ...",
+      "what_failed": "Merged fix from docker/compose (#5836)",
+      "file_paths": [
+        "compose/network.py",
+        "tests/integration/network_test.py"
+      ]
+    },
+    {
+      "id": "oss-184",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "go-devops",
+      "repo": "docker/compose",
+      "license": "Apache-2.0",
+      "pr_number": 8955,
+      "pr_url": "https://github.com/docker/compose/pull/8955",
+      "topic": "compose:pr-8955",
+      "what_worked": "To align with the few existing config -xxx pseudo-commands used to inspect the compose model, I suggest we introduce compose config --images to list service images. This is a distinct command vs compose images which list the live images from running containers.",
+      "what_failed": "Merged fix from docker/compose (#8955)",
+      "file_paths": [
+        "cmd/compose/convert.go"
+      ]
+    },
+    {
+      "id": "oss-185",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "go-devops",
+      "repo": "docker/compose",
+      "license": "Apache-2.0",
+      "pr_number": 10090,
+      "pr_url": "https://github.com/docker/compose/pull/10090",
+      "topic": "compose:pr-10090",
+      "what_worked": "Do not use the older Volumes field in the API; instead rely on the more robust Mounts. For Linux containers, it seems that it's fine to set both of these. For Windows containers (WCOW), however, there appears to be a Moby bug that causes it to normalize the anonymous (Volumes) variant to lowercase, which can result in duplicative volume definitions and an error when trying to...",
+      "what_failed": "Merged fix from docker/compose (#10090)",
+      "file_paths": [
+        "pkg/compose/create.go"
+      ]
+    },
+    {
+      "id": "oss-186",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "go-devops",
+      "repo": "docker/compose",
+      "license": "Apache-2.0",
+      "pr_number": 12272,
+      "pr_url": "https://github.com/docker/compose/pull/12272",
+      "topic": "compose:pr-12272",
+      "what_worked": "As we scale down, always remove obsolete containers first, then highest-numbers. Doing so we enforce containers added with --no-recreate will replace the obsolete ones (offering some kind of hand-managed rolling upgrade) - added test case to cover this scenario we (try to) keep replica number low Related issue (not mandatory)",
+      "what_failed": "Merged fix from docker/compose (#12272)",
+      "file_paths": [
+        "pkg/compose/convergence.go",
+        "pkg/e2e/fixtures/scale/Dockerfile",
+        "pkg/e2e/fixtures/scale/build.yaml",
+        "pkg/e2e/scale_test.go"
+      ]
+    },
+    {
+      "id": "oss-187",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "go-devops",
+      "repo": "docker/compose",
+      "license": "Apache-2.0",
+      "pr_number": 12954,
+      "pr_url": "https://github.com/docker/compose/pull/12954",
+      "topic": "compose:pr-12954",
+      "what_worked": "Implemented volumes command with: GO template support service filtering test cases docs update. Given the following compose files: name: compose_1 volumes: vol_1: vol_2: vol_3: services: service_1: image: gcr.io/google-containers/pause restart: no volumes: - vol_1:/tmp/vol_1 - vol_2:/tmp/vol_2 service_2: image: gcr.io/google-containers/pause restart: no volumes...",
+      "what_failed": "Merged fix from docker/compose (#12954)",
+      "file_paths": [
+        "cmd/compose/compose.go",
+        "cmd/compose/volumes.go",
+        "docs/reference/compose.md",
+        "docs/reference/compose_volumes.md",
+        "docs/reference/docker_compose.yaml",
+        "docs/reference/docker_compose_volumes.yaml"
+      ]
+    },
+    {
+      "id": "oss-188",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "go-devops",
+      "repo": "docker/compose",
+      "license": "Apache-2.0",
+      "pr_number": 7744,
+      "pr_url": "https://github.com/docker/compose/pull/7744",
+      "topic": "compose:pr-7744",
+      "what_worked": "Regression in 1.27.0. When targeting an external overlay network, docker-compose should not verify that the external network exists. We allow the driver property for external network to be able to skip this verification. if self.external: if self.driver == 'overlay': Swarm nodes do not register overlay networks that were created on a different node unless they're in use.",
+      "what_failed": "Merged fix from docker/compose (#7744)",
+      "file_paths": [
+        "compose/config/config.py"
+      ]
+    },
+    {
+      "id": "oss-189",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "go-devops",
+      "repo": "helm/helm",
+      "license": "Apache-2.0",
+      "pr_number": 12588,
+      "pr_url": "https://github.com/helm/helm/pull/12588",
+      "topic": "helm:pr-12588",
+      "what_worked": "What this PR does / why we need it: This change makes the authorizer and registryAuthorizer of the registry client configurable via options. This allows Go SDK users to override the authentication behavior of the client. In my use-case we're doing programmatic pulls of a public chart stored on ghcr.io.",
+      "what_failed": "Merged fix from helm/helm (#12588)",
+      "file_paths": [
+        "pkg/registry/client.go"
+      ]
+    },
+    {
+      "id": "oss-190",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "go-devops",
+      "repo": "helm/helm",
+      "license": "Apache-2.0",
+      "pr_number": 8478,
+      "pr_url": "https://github.com/helm/helm/pull/8478",
+      "topic": "helm:pr-8478",
+      "what_worked": "There were two situations where a lockfile could end up with a version range as a version instead of a pinned version. When file:// was used. This would point to the file location on the filesystem but, instead of using the version in that chart at that file location the version range would be used. If a repository was used that was not added with helm repo add.",
+      "what_failed": "Merged fix from helm/helm (#8478)",
+      "file_paths": [
+        "internal/resolver/resolver.go",
+        "internal/resolver/resolver_test.go",
+        "pkg/downloader/manager.go",
+        "pkg/downloader/manager_test.go"
+      ]
+    },
+    {
+      "id": "oss-191",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "go-devops",
+      "repo": "helm/helm",
+      "license": "Apache-2.0",
+      "pr_number": 30697,
+      "pr_url": "https://github.com/helm/helm/pull/30697",
+      "topic": "helm:pr-30697",
+      "what_worked": "If a resource exists in the cluster and is to be adopted by helm install --take-ownership, it is left unchanged while helm reports the installation to have succeeded. This is due to CRs and CRDs being merged without three-way-merge, which results in an empty patch.",
+      "what_failed": "Merged fix from helm/helm (#30697)",
+      "file_paths": [
+        "pkg/action/action_test.go",
+        "pkg/action/install.go",
+        "pkg/action/install_test.go",
+        "pkg/kube/client.go",
+        "pkg/kube/client_test.go",
+        "pkg/kube/fake/fake.go"
+      ]
+    },
+    {
+      "id": "oss-192",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "go-devops",
+      "repo": "helm/helm",
+      "license": "Apache-2.0",
+      "pr_number": 32056,
+      "pr_url": "https://github.com/helm/helm/pull/32056",
+      "topic": "helm:pr-32056",
+      "what_worked": "Commands like helm registry login, helm push, and helm pull were writing success messages (Login Succeeded, Pushed:, Pulled:, Digest:) to stderr instead of stdout Root cause: newDefaultRegistryClient and newRegistryClientWithTLS in pkg/cmd/root.go hard-coded os.Stderr as the registry client writer, ignoring the out io.Writer (os.Stdout) passed from main() Fix: thread out...",
+      "what_failed": "Merged fix from helm/helm (#32056)",
+      "file_paths": [
+        "pkg/cmd/dependency_build.go",
+        "pkg/cmd/dependency_update.go",
+        "pkg/cmd/install.go",
+        "pkg/cmd/package.go",
+        "pkg/cmd/pull.go",
+        "pkg/cmd/push.go"
+      ]
+    },
+    {
+      "id": "oss-193",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "go-devops",
+      "repo": "helm/helm",
+      "license": "Apache-2.0",
+      "pr_number": 44636,
+      "pr_url": "https://github.com/helm/helm/pull/44636",
+      "topic": "helm:pr-44636",
+      "what_worked": "What this PR does / why we need it: If ipv6 is disabled the client-go PortForwarder logs an error: E0406 17 06.983609 29625 portforward.go:209] Unable to create listener: Error listen tcp6 [::1] socket: address family not supported by protocol This pull request removes this error log.",
+      "what_failed": "Merged fix from helm/helm (#44636)",
+      "file_paths": [
+        "staging/src/k8s.io/client-go/tools/portforward/portforward.go"
+      ]
+    },
+    {
+      "id": "oss-194",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "go-devops",
+      "repo": "helm/helm",
+      "license": "Apache-2.0",
+      "pr_number": 31970,
+      "pr_url": "https://github.com/helm/helm/pull/31970",
+      "topic": "helm:pr-31970",
+      "what_worked": "What this PR does / why we need it: This PR decouples pkg/cli from pkg/kube in the EnvSettings code path to prevent import cycles for Helm library consumers. Today, pkg/cli/environment.go imports pkg/kube only to use RetryingRoundTripper.",
+      "what_failed": "Merged fix from helm/helm (#31970)",
+      "file_paths": [
+        "pkg/cli/environment.go",
+        "pkg/kube/roundtripper.go",
+        "pkg/kubeenv/roundtripper.go",
+        "pkg/kubeenv/roundtripper_test.go"
+      ]
+    },
+    {
+      "id": "oss-195",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "go-devops",
+      "repo": "helm/helm",
+      "license": "Apache-2.0",
+      "pr_number": 9260,
+      "pr_url": "https://github.com/helm/helm/pull/9260",
+      "topic": "helm:pr-9260",
+      "what_worked": "What this PR does / why we need it: Example The following command is run with the below value files and a json schema specifying service.port is required. helm lint ./testchart --values ./testchart/second_values.yaml values.yaml { ... service: type: ClusterIP port: ... } second_values.yaml { ... service: port: 80 ... } The result is an error.",
+      "what_failed": "Merged fix from helm/helm (#9260)",
+      "file_paths": [
+        "pkg/lint/rules/values.go",
+        "pkg/lint/rules/values_test.go"
+      ]
+    },
+    {
+      "id": "oss-196",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "go-devops",
+      "repo": "helm/helm",
+      "license": "Apache-2.0",
+      "pr_number": 10387,
+      "pr_url": "https://github.com/helm/helm/pull/10387",
+      "topic": "helm:pr-10387",
+      "what_worked": "What this PR does / why we need it: The partition value can be greater than number of replicas, in that case no pods are rolled out. The expectedReplicas becomes a negative number. In the cases where the update does not change anything in the pod template, the updatedReplicas value from StatefulSet status remains unchanged.",
+      "what_failed": "Merged fix from helm/helm (#10387)",
+      "file_paths": [
+        "pkg/kube/ready.go",
+        "pkg/kube/ready_test.go"
+      ]
+    },
+    {
+      "id": "oss-197",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "go-devops",
+      "repo": "helm/helm",
+      "license": "Apache-2.0",
+      "pr_number": 31852,
+      "pr_url": "https://github.com/helm/helm/pull/31852",
+      "topic": "helm:pr-31852",
+      "what_worked": "What this PR does / why we need it: Fixes the Go import comment in pkg/kube/statuswait.go from helm.sh/helm/v3/pkg/kube to helm.sh/helm/v4/pkg/kube, matching every other file in the package. The stale v3 comment causes downstream tooling errors (e.g. kythe) when the module is vendored, since two conflicting import comments exist in the same package directory.",
+      "what_failed": "Merged fix from helm/helm (#31852)",
+      "file_paths": [
+        "pkg/kube/statuswait.go"
+      ]
+    },
+    {
+      "id": "oss-198",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "go-devops",
+      "repo": "helm/helm",
+      "license": "Apache-2.0",
+      "pr_number": 3597,
+      "pr_url": "https://github.com/helm/helm/pull/3597",
+      "topic": "helm:pr-3597",
+      "what_worked": "When using helm upgrade --install, if the first release fails, Helm will respond with an error saying that it cannot upgrade from an unknown state. With this feature, helm upgrade --install --force automates the same process as helm delete && helm install --replace.",
+      "what_failed": "Merged fix from helm/helm (#3597)",
+      "file_paths": [
+        "pkg/storage/storage.go",
+        "pkg/tiller/release_update.go",
+        "pkg/tiller/release_update_test.go"
+      ]
+    },
+    {
+      "id": "oss-199",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "go-devops",
+      "repo": "helm/helm",
+      "license": "Apache-2.0",
+      "pr_number": 31579,
+      "pr_url": "https://github.com/helm/helm/pull/31579",
+      "topic": "helm:pr-31579",
+      "what_worked": "What this PR does / why we need it: This is a rebase of #10603 Fixing a very old issue with frequent activity from users. When running helm test --logs, test pods with hook-succeeded delete policy were being deleted before logs could be retrieved, resulting in \"pods not found\" errors.",
+      "what_failed": "Merged fix from helm/helm (#31579)",
+      "file_paths": [
+        "pkg/action/hooks.go",
+        "pkg/action/release_testing.go",
+        "pkg/cmd/release_testing.go"
+      ]
+    },
+    {
+      "id": "oss-200",
+      "kind": "oss_real",
+      "lang": "en",
+      "stack": "go-devops",
+      "repo": "helm/helm",
+      "license": "Apache-2.0",
+      "pr_number": 31393,
+      "pr_url": "https://github.com/helm/helm/pull/31393",
+      "topic": "helm:pr-31393",
+      "what_worked": "What this PR does / why we need it: When we fails on deletion resource during helm upgrade for example. Report the error and do not fail silently: Before: Release \"test-release\" has been upgraded. Happy Helming!",
+      "what_failed": "Merged fix from helm/helm (#31393)",
+      "file_paths": [
+        "pkg/kube/client.go",
+        "pkg/kube/client_test.go"
+      ]
+    }
+  ]
+}

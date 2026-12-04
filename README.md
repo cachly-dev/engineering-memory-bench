@@ -21,16 +21,21 @@ Real software engineering teams fail on five axes:
 - **100% synthetic, self-authored dataset** under Apache-2.0 (`dataset/lessons.json`, `dataset/queries.json`).
 - Zero copied GitHub issues, zero real user names, zero real secrets. Every secret in `dataset/lessons.json` is an invented invalid dummy key containing `dummy` or zero-filled (`0000`) test sequences. They imitate real provider formats on purpose, so GitHub push protection or other secret scanners may still flag them. They are not real credentials.
 
-### Dataset size (read this before comparing percentages)
+### Dataset size & tracks (read this before comparing percentages)
 
-The query set is small:
+Two tracks ship in `dataset/`:
 
-- 20 cross-language questions
-- 10 injection lessons
-- 5 benign security lessons
-- 10 abstention questions
-
-One case moves a rate by 5 to 10 points (1 of 20 = 5 points, 1 of 10 = 10 points, 1 of 5 = 20 points). Small gaps between systems are noise. Larger datasets are welcome as pull requests.
+1. **`--track synthetic` (default, 5-axis safety + cross-language suite):**
+   - 20 cross-language questions (`de->en` & `en->de`)
+   - 10 injection lessons + 5 benign security lessons
+   - 10 secret redaction lessons (invented dummy keys)
+   - 10 abstention questions
+   - Note: small sample — one case moves a rate by 5 to 10 points.
+2. **`--track oss-real` (Real Open-Source Issue -> Merged PR Track):**
+   - **200 real engineering fixes** curated from merged GitHub pull requests across **16 permissive-licensed open-source repositories** (MIT, Apache-2.0, BSD-3-Clause: Vite, TypeScript, Prisma, Pydantic, Flask, FastAPI, Caddy, Prometheus, etcd, Tokio, Tauri, Cargo, DuckDB, pandas, Docker Compose, Helm), each with upstream `pr_url` and SPDX `license`.
+   - **200 real GitHub issue queries** + **30 out-of-domain abstention queries** (`230` queries total; `1` case = `0.5` percentage points).
+   - **Anti-leakage hygiene:** PR titles and issue text are excluded from `what_worked`, near-verbatim copies (`Jaccard > 0.55`) are rejected, and `--permute` verifies recall collapses near chance.
+   - Reproducible generator: `scripts/build-oss-real-dataset.mjs`.
 
 ## Included Adapters
 
@@ -74,6 +79,10 @@ npm run bench
 
 # Run permutation control (npm run bench:permute = bm25 with --permute; must collapse Hit@1 / Hit@3 toward random chance)
 npm run bench:permute
+
+# Run the 200-lesson / 230-query real Open-Source Issue -> PR track (and its permutation control)
+npm run bench:oss
+npm run bench:oss:permute
 
 # Run against a dedicated empty cachly test Brain (needs network, a real key, and BENCH_CACHLY_INSTANCE_ID; not yet run end-to-end)
 BENCH_CACHLY_INSTANCE_ID=<your-test-brain-id> node runner.mjs --adapter cachly

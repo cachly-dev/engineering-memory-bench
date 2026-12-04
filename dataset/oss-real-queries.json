@@ -1,0 +1,2188 @@
+{
+  "schema_version": 2,
+  "track": "oss-real",
+  "license": "Apache-2.0",
+  "note": "200 real GitHub issue queries paired with merged PR lessons + 30 out-of-domain abstention queries.",
+  "queries": [
+    {
+      "id": "q-oss-001",
+      "axis": "oss_real_recall",
+      "repo": "vitejs/vite",
+      "stack": "typescript",
+      "query": "css: lightningcss visitor runs twice - minifyCSS re-applies css.lightningcss.visitor When `css.transformer: 'lightningcss'`, a configured `css.lightningcss.visitor` runs **twice** over production CSS: once in the...",
+      "relevant_ids": [
+        "oss-001"
+      ]
+    },
+    {
+      "id": "q-oss-002",
+      "axis": "oss_real_recall",
+      "repo": "vitejs/vite",
+      "stack": "typescript",
+      "query": "ssr.target: 'webworker' still defaults Rolldown SSR builds to platform: 'node', emitting createRequire(import.meta.url) that crashes on Workers For SSR builds with `ssr.target: 'webworker'`, Vite still defaults...",
+      "relevant_ids": [
+        "oss-002"
+      ]
+    },
+    {
+      "id": "q-oss-003",
+      "axis": "oss_real_recall",
+      "repo": "vitejs/vite",
+      "stack": "typescript",
+      "query": "wrapId and unwrapId only encode the first null byte `wrapId` and `unwrapId` in `packages/vite/src/shared/utils.ts` encode and decode null bytes using `String.prototype.replace` with a string pattern...",
+      "relevant_ids": [
+        "oss-003"
+      ]
+    },
+    {
+      "id": "q-oss-004",
+      "axis": "oss_real_recall",
+      "repo": "vitejs/vite",
+      "stack": "typescript",
+      "query": "Virtual module `import.meta.glob('./...')` silently returns `{}` instead of erroring When a plugin produces a virtual module whose code calls `import.meta.glob` with a relative pattern (`./*.js`, `./foo.js`, ...), Vite...",
+      "relevant_ids": [
+        "oss-004"
+      ]
+    },
+    {
+      "id": "q-oss-005",
+      "axis": "oss_real_recall",
+      "repo": "vitejs/vite",
+      "stack": "typescript",
+      "query": "CSS minify: build.target \"esnext\" passes targets: {} to Lightning CSS, which reads it as \"nothing is supported\" **Vite:** 8.2.0 **Affects:** `build.cssMinify` default path (Lightning CSS) With `build.target: \"esnext\"`...",
+      "relevant_ids": [
+        "oss-005"
+      ]
+    },
+    {
+      "id": "q-oss-006",
+      "axis": "oss_real_recall",
+      "repo": "vitejs/vite",
+      "stack": "typescript",
+      "query": "InlineConfig.envFile is deprecated but no runtime warning is emitted `InlineConfig.envFile` is marked as `@deprecated` in the TypeScript definition, but no runtime deprecation warning is emitted when it is used.",
+      "relevant_ids": [
+        "oss-006"
+      ]
+    },
+    {
+      "id": "q-oss-007",
+      "axis": "oss_real_recall",
+      "repo": "vitejs/vite",
+      "stack": "typescript",
+      "query": "`import.meta.resolve` detection fails when formatted across multiple lines by Prettier After upgrading Prettier, `import.meta.resolve()` calls in `vite.config.ts` get reformatted across multiple lines, causing the build...",
+      "relevant_ids": [
+        "oss-007"
+      ]
+    },
+    {
+      "id": "q-oss-008",
+      "axis": "oss_real_recall",
+      "repo": "vitejs/vite",
+      "stack": "typescript",
+      "query": "build: dns.promises.getDefaultResultOrder is not implemented in Bun, breaking vite build since 8.0.6 Since Vite **8.0.6**, running `vite build` under the **Bun** runtime fails with: This works fine with Vite **8.0.5**...",
+      "relevant_ids": [
+        "oss-008"
+      ]
+    },
+    {
+      "id": "q-oss-009",
+      "axis": "oss_real_recall",
+      "repo": "vitejs/vite",
+      "stack": "typescript",
+      "query": "optimizeDeps esbuild plugin onEnd receives throwing BuildResult When an esbuild plugin registered through `optimizeDeps.esbuildOptions.plugins` uses `build.onEnd`, Vite's Rolldown compatibility converter passes a...",
+      "relevant_ids": [
+        "oss-009"
+      ]
+    },
+    {
+      "id": "q-oss-010",
+      "axis": "oss_real_recall",
+      "repo": "vitejs/vite",
+      "stack": "typescript",
+      "query": "`module-runner`: stack-trace source mapping throws `ReferenceError: Buffer is not defined` when a test realm legitimately lacks `globalThis.Buffer`, masking the original error - vite `8.0.16`...",
+      "relevant_ids": [
+        "oss-010"
+      ]
+    },
+    {
+      "id": "q-oss-011",
+      "axis": "oss_real_recall",
+      "repo": "vitejs/vite",
+      "stack": "typescript",
+      "query": "Module runner: plain named-import bindings are `undefined` after HMR when a shared dependency is still evaluating (race not covered by #22369) After an HMR invalidation, concurrent imports through the SSR module runner...",
+      "relevant_ids": [
+        "oss-011"
+      ]
+    },
+    {
+      "id": "q-oss-012",
+      "axis": "oss_real_recall",
+      "repo": "vitejs/vite",
+      "stack": "typescript",
+      "query": "optimizeDeps.include glob should ignore null exports When using the \"experimental\" feature to use globs in `optimizeDeps.include`, it will expand all matching export paths based on package.json exports.",
+      "relevant_ids": [
+        "oss-012"
+      ]
+    },
+    {
+      "id": "q-oss-013",
+      "axis": "oss_real_recall",
+      "repo": "vitejs/vite",
+      "stack": "typescript",
+      "query": "sass-embedded ChildProcess outlives `server.close()` - cssPlugin teardown drops `worker.stop()` promise `cssPlugin.buildEnd()` and `scssProcessor.close()` in `packages/vite/src/node/plugins/css.ts` are declared...",
+      "relevant_ids": [
+        "oss-013"
+      ]
+    },
+    {
+      "id": "q-oss-014",
+      "axis": "oss_real_recall",
+      "repo": "vitejs/vite",
+      "stack": "typescript",
+      "query": "`ssrTransform` fails to transform `import.meta` when there is imported variable named `meta` `ssrTransform` fails to transform code below: Error message Looks like it hits the below `s.update(id.start, id.end, binding)`...",
+      "relevant_ids": [
+        "oss-014"
+      ]
+    },
+    {
+      "id": "q-oss-015",
+      "axis": "oss_real_recall",
+      "repo": "microsoft/TypeScript",
+      "stack": "typescript",
+      "query": "Assignability false positive for recursive mapped types, even when fully instantiated Search Terms recursive mapped types, assignability, depth check, deeply nested Version & Regression Information If this is in fact a...",
+      "relevant_ids": [
+        "oss-015"
+      ]
+    },
+    {
+      "id": "q-oss-016",
+      "axis": "oss_real_recall",
+      "repo": "microsoft/TypeScript",
+      "stack": "typescript",
+      "query": "nested generic function inference causes unbound type parameter leak Search Terms unbound generic, unbound type parameter Version & Regression Information This is the behavior in every version I tried, and I reviewed...",
+      "relevant_ids": [
+        "oss-016"
+      ]
+    },
+    {
+      "id": "q-oss-017",
+      "axis": "oss_real_recall",
+      "repo": "microsoft/TypeScript",
+      "stack": "typescript",
+      "query": "TypeScript fails to resolve dependency in monorepo given specific conditions Search Terms \"composite references\" Version & Regression Information This changed between versions 4.6 and 4.7 (by introducing module option...",
+      "relevant_ids": [
+        "oss-017"
+      ]
+    },
+    {
+      "id": "q-oss-018",
+      "axis": "oss_real_recall",
+      "repo": "microsoft/TypeScript",
+      "stack": "typescript",
+      "query": "Auto-import not using up TypeScript path alias when using barrel export (index.ts) Type: Bug tsconfig.ts: { \"compilerOptions\": { \"allowJs\": false, \"allowSyntheticDefaultImports\": true, \"baseUrl\": \"./src\"...",
+      "relevant_ids": [
+        "oss-018"
+      ]
+    },
+    {
+      "id": "q-oss-019",
+      "axis": "oss_real_recall",
+      "repo": "microsoft/TypeScript",
+      "stack": "typescript",
+      "query": "Variance annotations are not allowed in type aliases for interfaces Search Terms variance annotations Version & Regression Information This seems to be a bug This is the behavior in every version I tried since variance...",
+      "relevant_ids": [
+        "oss-019"
+      ]
+    },
+    {
+      "id": "q-oss-020",
+      "axis": "oss_real_recall",
+      "repo": "microsoft/TypeScript",
+      "stack": "typescript",
+      "query": "Compiler crash with `RangeError: Map maximum size exceeded` Search Terms RangeError: Map maximum size exceeded RangeError: Value undefined out of range for undefined options property undefined (node 16) react types antd...",
+      "relevant_ids": [
+        "oss-020"
+      ]
+    },
+    {
+      "id": "q-oss-021",
+      "axis": "oss_real_recall",
+      "repo": "microsoft/TypeScript",
+      "stack": "typescript",
+      "query": "A shadowed variable is generated in a an async function with a default parameter declared as a static property of a class when targeting ES5.",
+      "relevant_ids": [
+        "oss-021"
+      ]
+    },
+    {
+      "id": "q-oss-022",
+      "axis": "oss_real_recall",
+      "repo": "microsoft/TypeScript",
+      "stack": "typescript",
+      "query": "\"This binary expression is never nullish\" errors due to the way I format my code Search Terms This binary expression is never nullish Version & Regression Information (Pretty confident that) this changed in commit or PR...",
+      "relevant_ids": [
+        "oss-022"
+      ]
+    },
+    {
+      "id": "q-oss-023",
+      "axis": "oss_real_recall",
+      "repo": "microsoft/TypeScript",
+      "stack": "typescript",
+      "query": "String constant fails to infer type inside nested unions Bug Report Search Terms infer contextual string union Version & Regression Information This changed between versions 5.1.3 and 5.0.4 Playground Link Playground...",
+      "relevant_ids": [
+        "oss-023"
+      ]
+    },
+    {
+      "id": "q-oss-024",
+      "axis": "oss_real_recall",
+      "repo": "microsoft/TypeScript",
+      "stack": "typescript",
+      "query": "\"Expression produces a union type that is too complex to represent\" when using interfaces with large number of params for filtering and narrowing down certain keys Search Terms Expression produces a union type that is...",
+      "relevant_ids": [
+        "oss-024"
+      ]
+    },
+    {
+      "id": "q-oss-025",
+      "axis": "oss_real_recall",
+      "repo": "microsoft/TypeScript",
+      "stack": "typescript",
+      "query": "TS 5.1.1-rc: RangeError: Maximum call stack size exceeded Bug Report Tried an upgrade to 5.1.1-rc from 5.0.4 and got a RangeError: Maximum call stack size exceeded for one of the app of the monorepo (nextjs, mui...",
+      "relevant_ids": [
+        "oss-025"
+      ]
+    },
+    {
+      "id": "q-oss-026",
+      "axis": "oss_real_recall",
+      "repo": "microsoft/TypeScript",
+      "stack": "typescript",
+      "query": "When verbatimModuleSyntax: true, allow an explicit isolatedModules: true Bug Report The new verbatimModuleSyntax implies isolatedModules, which is fine.",
+      "relevant_ids": [
+        "oss-026"
+      ]
+    },
+    {
+      "id": "q-oss-027",
+      "axis": "oss_real_recall",
+      "repo": "microsoft/TypeScript",
+      "stack": "typescript",
+      "query": "tsc --watch via directory-level fsevents not working on macOS 14.4 Search Terms fsevents tsc watch macOS 14.4 not watching working detecting changes found 0 errors Version & Regression Information This changed between...",
+      "relevant_ids": [
+        "oss-027"
+      ]
+    },
+    {
+      "id": "q-oss-028",
+      "axis": "oss_real_recall",
+      "repo": "microsoft/TypeScript",
+      "stack": "typescript",
+      "query": "Selecting suggestion of string completion deletes everything up to end of line, if no ending quote is present Search Terms completion autocompletion string Version & Regression Information This issue is new in...",
+      "relevant_ids": [
+        "oss-028"
+      ]
+    },
+    {
+      "id": "q-oss-029",
+      "axis": "oss_real_recall",
+      "repo": "prisma/prisma",
+      "stack": "typescript",
+      "query": "adapter-neon: PrismaNeonHttp passes query args unmapped - Bytes params silently corrupted, DateTime params get local-timezone skew `PrismaNeonHttpAdapter.performIO` (in `@prisma/adapter-neon`) passes query arguments to...",
+      "relevant_ids": [
+        "oss-029"
+      ]
+    },
+    {
+      "id": "q-oss-030",
+      "axis": "oss_real_recall",
+      "repo": "prisma/prisma",
+      "stack": "typescript",
+      "query": "Driver adapters: connection returned to pool with an open transaction (ROLLBACK never sent) when maxWait expires during startTransaction - \"there is already a transaction in progress\" When an interactive transaction's...",
+      "relevant_ids": [
+        "oss-030"
+      ]
+    },
+    {
+      "id": "q-oss-031",
+      "axis": "oss_real_recall",
+      "repo": "prisma/prisma",
+      "stack": "typescript",
+      "query": "Invalid Date passed to $queryRaw/$executeRaw is silently serialized as the string \"null\" instead of throwing Raw-parameter serialization tags dates via `parameter.toJSON()`, which returns `null` for an invalid `Date`...",
+      "relevant_ids": [
+        "oss-031"
+      ]
+    },
+    {
+      "id": "q-oss-032",
+      "axis": "oss_real_recall",
+      "repo": "prisma/prisma",
+      "stack": "typescript",
+      "query": "`@prisma/adapter-pg` `Bytes` field fails in jsdom environment due to cross-realm `instanceof Uint8Array` check When running tests with Vitest in `jsdom` environment, reading or writing `Bytes` fields fails with: This...",
+      "relevant_ids": [
+        "oss-032"
+      ]
+    },
+    {
+      "id": "q-oss-033",
+      "axis": "oss_real_recall",
+      "repo": "prisma/prisma",
+      "stack": "typescript",
+      "query": "prisma-client generator infers moduleFormat esm for CommonJS projects using module nodenext The `prisma-client` generator decides the default `moduleFormat` by looking only at `compilerOptions.module` in tsconfig.json...",
+      "relevant_ids": [
+        "oss-033"
+      ]
+    },
+    {
+      "id": "q-oss-034",
+      "axis": "oss_real_recall",
+      "repo": "prisma/prisma",
+      "stack": "typescript",
+      "query": "Per-query overhead scales with the model's declared relation count - persists in v7 query compiler (same DB/table/query: 0.24ms at 30 relations 1.46ms at 300) Client-observed latency of a trivial `findFirst({ select: {...",
+      "relevant_ids": [
+        "oss-034"
+      ]
+    },
+    {
+      "id": "q-oss-035",
+      "axis": "oss_real_recall",
+      "repo": "prisma/prisma",
+      "stack": "typescript",
+      "query": "$queryRaw returns Uint8Array instead of string for string data columns with binary collation When using $queryRaw with MySQL, string type columns with a binary collation (e.g., utf8mb4_bin) return Uint8Array instead of...",
+      "relevant_ids": [
+        "oss-035"
+      ]
+    },
+    {
+      "id": "q-oss-036",
+      "axis": "oss_real_recall",
+      "repo": "prisma/prisma",
+      "stack": "typescript",
+      "query": "adapter-mariadb 7.5.0: prepared statement leak after switch to binary protocol Bug description After upgrading `@prisma/adapter-mariadb` from 7.3.0 to 7.5.0, prepared statements accumulate unboundedly in MySQL/MariaDB...",
+      "relevant_ids": [
+        "oss-036"
+      ]
+    },
+    {
+      "id": "q-oss-037",
+      "axis": "oss_real_recall",
+      "repo": "prisma/prisma",
+      "stack": "typescript",
+      "query": "[MSSQL] Setting Bytes? (@db.VarBinary(Max)) to null throws \"Implicit conversion from nvarchar to varbinary(max)\" When updating a `Bytes?` field mapped to `@db.VarBinary(Max)` with `null` using `@prisma/adapter-mssql`...",
+      "relevant_ids": [
+        "oss-037"
+      ]
+    },
+    {
+      "id": "q-oss-038",
+      "axis": "oss_real_recall",
+      "repo": "prisma/prisma",
+      "stack": "typescript",
+      "query": "Bytes fields deserialize to a Uint8Array backed by Node's shared Buffer pool (wrong .buffer, cross-value exposure) Every `Bytes` value returned by Prisma Client is decoded as a **view into Node's shared 8 KB `Buffer`...",
+      "relevant_ids": [
+        "oss-038"
+      ]
+    },
+    {
+      "id": "q-oss-039",
+      "axis": "oss_real_recall",
+      "repo": "prisma/prisma",
+      "stack": "typescript",
+      "query": "PrismaMssql does not respect value escaping in connection string Before migrating to v7 and using the PrismaMssql adapter, my connection string worked with an escaped password.",
+      "relevant_ids": [
+        "oss-039"
+      ]
+    },
+    {
+      "id": "q-oss-040",
+      "axis": "oss_real_recall",
+      "repo": "prisma/prisma",
+      "stack": "typescript",
+      "query": "refactor: extract 'prisma-client-js' string literal into a shared constant The string literal `'prisma-client-js'` is repeated across multiple TypeScript source files as a comparison/identification value.",
+      "relevant_ids": [
+        "oss-040"
+      ]
+    },
+    {
+      "id": "q-oss-041",
+      "axis": "oss_real_recall",
+      "repo": "pydantic/pydantic",
+      "stack": "python",
+      "query": "Experimental pipeline: `Interval` bounds of zero are silently dropped In `pydantic/experimental/pipeline.py`, `_apply_constraint()` handles `annotated_types.Interval` by delegating to the individual comparison...",
+      "relevant_ids": [
+        "oss-041"
+      ]
+    },
+    {
+      "id": "q-oss-042",
+      "axis": "oss_real_recall",
+      "repo": "pydantic/pydantic",
+      "stack": "python",
+      "query": "`model_copy(deep=True, update=...)` unnecessarily deepcopies fields that will be replaced by `update` When calling `model_copy(deep=True, update={...})`, the current implementation deepcopies the **entire** model first...",
+      "relevant_ids": [
+        "oss-042"
+      ]
+    },
+    {
+      "id": "q-oss-043",
+      "axis": "oss_real_recall",
+      "repo": "pydantic/pydantic",
+      "stack": "python",
+      "query": "JSON Schema ignores `ser_json_temporal`, so serialization schemas contradict `model_dump_json()` output `ser_json_temporal` landed in v2.12 and controls how `datetime`, `date`, `time` and `timedelta` are serialized to...",
+      "relevant_ids": [
+        "oss-043"
+      ]
+    },
+    {
+      "id": "q-oss-044",
+      "axis": "oss_real_recall",
+      "repo": "pydantic/pydantic",
+      "stack": "python",
+      "query": "JSON schema discriminator mapping uses Python-style `True`/`False` keys for `bool` discriminators When a discriminated union uses a `bool` discriminator (`Literal[True]` / `Literal[False]`), the generated JSON schema's...",
+      "relevant_ids": [
+        "oss-044"
+      ]
+    },
+    {
+      "id": "q-oss-045",
+      "axis": "oss_real_recall",
+      "repo": "pydantic/pydantic",
+      "stack": "python",
+      "query": "generated json schema is non-deterministic when field default is a non empty set The ordering of \"default\" in json schema is inconsistent across runs when the default is an unordered collection (eg: `set`, `frozenset`).",
+      "relevant_ids": [
+        "oss-045"
+      ]
+    },
+    {
+      "id": "q-oss-046",
+      "axis": "oss_real_recall",
+      "repo": "pydantic/pydantic",
+      "stack": "python",
+      "query": "Use RootModel[Literal[..]] as `discriminator` Hello, I use and it generates code like the code below.",
+      "relevant_ids": [
+        "oss-046"
+      ]
+    },
+    {
+      "id": "q-oss-047",
+      "axis": "oss_real_recall",
+      "repo": "pydantic/pydantic",
+      "stack": "python",
+      "query": "`validate_as` doesn't accept Pydantic's own `Annotated` types (`NewPath`, `FilePath`, etc.) `validate_as` works at runtime with `NewPath`, `FilePath`, etc., but the type signature only accepts `type[T]` or...",
+      "relevant_ids": [
+        "oss-047"
+      ]
+    },
+    {
+      "id": "q-oss-048",
+      "axis": "oss_real_recall",
+      "repo": "pydantic/pydantic",
+      "stack": "python",
+      "query": "`model_validate_strings()` does not respect custom `__init__()` Initially reported in Because the `StringMapping` does not implement `Input.as_kwargs()`: The custom `__init__()` of a model isn't called: As...",
+      "relevant_ids": [
+        "oss-048"
+      ]
+    },
+    {
+      "id": "q-oss-049",
+      "axis": "oss_real_recall",
+      "repo": "pydantic/pydantic",
+      "stack": "python",
+      "query": "Add get_dynamic_class_hook to create_model in pydantic mypy plugin Pydantic provides a way to create models dynamically (create_model).",
+      "relevant_ids": [
+        "oss-049"
+      ]
+    },
+    {
+      "id": "q-oss-050",
+      "axis": "oss_real_recall",
+      "repo": "pydantic/pydantic",
+      "stack": "python",
+      "query": "Incorrect Pydantic dataclass constructor signature when using `kw_only=True` in decorator and `pydantic.Field(kw_only=False)` The example code above prints: When I would have expected all the signatures to be the same...",
+      "relevant_ids": [
+        "oss-050"
+      ]
+    },
+    {
+      "id": "q-oss-051",
+      "axis": "oss_real_recall",
+      "repo": "pydantic/pydantic",
+      "stack": "python",
+      "query": "Duplicated models in JSON schema generation When Pydantic models are \"deeply\" \"nested\" (one of the attribute is also a Pydantic model), the `GenerateJsonSchema.generate_definitions` function sometimes creates duplicated...",
+      "relevant_ids": [
+        "oss-051"
+      ]
+    },
+    {
+      "id": "q-oss-052",
+      "axis": "oss_real_recall",
+      "repo": "pydantic/pydantic",
+      "stack": "python",
+      "query": "`ImportString` serialization is incorrect when type has `name` attribute If the type has a `name` attribute, but is not one of the handled cases (`stdout`, etc.), `ImportString._serialize` will return `None`.",
+      "relevant_ids": [
+        "oss-052"
+      ]
+    },
+    {
+      "id": "q-oss-053",
+      "axis": "oss_real_recall",
+      "repo": "pydantic/pydantic",
+      "stack": "python",
+      "query": "Make a shallow copy of the root type when using `model_copy()` on `RootModel` When attempting to copy a RootModel type the root is not copied but rather the same instance as the original.",
+      "relevant_ids": [
+        "oss-053"
+      ]
+    },
+    {
+      "id": "q-oss-054",
+      "axis": "oss_real_recall",
+      "repo": "pydantic/pydantic",
+      "stack": "python",
+      "query": "Add `check_pydantic_core_version()` We should add a public method to pydantic that checks the correct version of `pydantic_core` is installed, and errors with a descriptive exception if not.",
+      "relevant_ids": [
+        "oss-054"
+      ]
+    },
+    {
+      "id": "q-oss-055",
+      "axis": "oss_real_recall",
+      "repo": "pallets/flask",
+      "stack": "python",
+      "query": "Only lazy load on reload The default behavior of the `flask run` command is to lazily import the application if the reloader is enabled.",
+      "relevant_ids": [
+        "oss-055"
+      ]
+    },
+    {
+      "id": "q-oss-056",
+      "axis": "oss_real_recall",
+      "repo": "pallets/flask",
+      "stack": "python",
+      "query": "Document 415 on the receiving json section Documentation on \"json\" request throwing a 415 as well as 400.",
+      "relevant_ids": [
+        "oss-056"
+      ]
+    },
+    {
+      "id": "q-oss-057",
+      "axis": "oss_real_recall",
+      "repo": "pallets/flask",
+      "stack": "python",
+      "query": "FlaskGroup does not work when nested in a click.group When using Flask CLI, I came to the case that we have a group of commands for a big program that uses `click`.",
+      "relevant_ids": [
+        "oss-057"
+      ]
+    },
+    {
+      "id": "q-oss-058",
+      "axis": "oss_real_recall",
+      "repo": "pallets/flask",
+      "stack": "python",
+      "query": "remove `locked_cached_property` `locked_cached_property` is a modification of `cached_property` that acquires a lock before interacting with its data.",
+      "relevant_ids": [
+        "oss-058"
+      ]
+    },
+    {
+      "id": "q-oss-059",
+      "axis": "oss_real_recall",
+      "repo": "pallets/flask",
+      "stack": "python",
+      "query": "Flask silently overrides Jinja2 tojson filter The `tojson` filter from Jinja2 will be used. The Flask `tojson` filter overwrites the Jinja2 `tojson` filter.",
+      "relevant_ids": [
+        "oss-059"
+      ]
+    },
+    {
+      "id": "q-oss-060",
+      "axis": "oss_real_recall",
+      "repo": "pallets/flask",
+      "stack": "python",
+      "query": "Older versions (1.x.x) of flask pin some dependencies in a way that could cause issues first of all, congratulations on the new release!",
+      "relevant_ids": [
+        "oss-060"
+      ]
+    },
+    {
+      "id": "q-oss-061",
+      "axis": "oss_real_recall",
+      "repo": "pallets/flask",
+      "stack": "python",
+      "query": "`click.get_current_context()` returns `None` after reload Following the guidelines in `click.get_current_context()` returns an empty `ctx` when the [Flask app reloads](",
+      "relevant_ids": [
+        "oss-061"
+      ]
+    },
+    {
+      "id": "q-oss-062",
+      "axis": "oss_real_recall",
+      "repo": "pallets/flask",
+      "stack": "python",
+      "query": "dotenv file arg should take precedence over default dotenv files As pointed out in #5532, `-e file` is loaded after the default `.env` and `.flaskenv` files, which means it won't override env vars that are set by the...",
+      "relevant_ids": [
+        "oss-062"
+      ]
+    },
+    {
+      "id": "q-oss-063",
+      "axis": "oss_real_recall",
+      "repo": "pallets/flask",
+      "stack": "python",
+      "query": "Warn about logging name change #3282 changed the name of `app.logger` from `\"flask.app\"` to the value of `app.name`, which means existing logging configuration for `\"flask\"` or `\"flask.app\"` will have no effect.",
+      "relevant_ids": [
+        "oss-063"
+      ]
+    },
+    {
+      "id": "q-oss-064",
+      "axis": "oss_real_recall",
+      "repo": "pallets/flask",
+      "stack": "python",
+      "query": "The \"Application Discover\" section in cli docs contains inconsistently description The description for \"FLASK_APP not set\" seems misleading and fuzzy: The actual behaviour when FLASK_APP is not set is importing the name...",
+      "relevant_ids": [
+        "oss-064"
+      ]
+    },
+    {
+      "id": "q-oss-065",
+      "axis": "oss_real_recall",
+      "repo": "pallets/flask",
+      "stack": "python",
+      "query": "Nested blueprint should be able to have same name Nested blueprints should be able to have the same name.",
+      "relevant_ids": [
+        "oss-065"
+      ]
+    },
+    {
+      "id": "q-oss-066",
+      "axis": "oss_real_recall",
+      "repo": "pallets/flask",
+      "stack": "python",
+      "query": "callback types should use `bound` type vars instead of base types * Flask 2.1.2 * Python 3.9.12 * mypy 0.950 (tested also 0.910) For this type definition on `after_request`: It generates this mypy error: For the sample...",
+      "relevant_ids": [
+        "oss-066"
+      ]
+    },
+    {
+      "id": "q-oss-067",
+      "axis": "oss_real_recall",
+      "repo": "fastapi/fastapi",
+      "stack": "python",
+      "query": "route_class not preserved when calling APIRouter.include_router Describe the bug When calling APIRouter.include_router, the class of the included routes should be preserved.",
+      "relevant_ids": [
+        "oss-067"
+      ]
+    },
+    {
+      "id": "q-oss-068",
+      "axis": "oss_real_recall",
+      "repo": "fastapi/fastapi",
+      "stack": "python",
+      "query": "Multiple regressions in the handling of forms & form validation Issue Content We have found at least 2 regression in the way forms are handled while trying to migrate to v0.115.11 from version v0.112.4.",
+      "relevant_ids": [
+        "oss-068"
+      ]
+    },
+    {
+      "id": "q-oss-069",
+      "axis": "oss_real_recall",
+      "repo": "fastapi/fastapi",
+      "stack": "python",
+      "query": "OpenAPI: HTTP_422 response does not use custom media_type Describe the bug FastAPI automatically adds an HTTP_422 response to all paths in the OpenAPI specification that have parameters or request body.",
+      "relevant_ids": [
+        "oss-069"
+      ]
+    },
+    {
+      "id": "q-oss-070",
+      "axis": "oss_real_recall",
+      "repo": "fastapi/fastapi",
+      "stack": "python",
+      "query": "functools.partial() does not work on an async dependable Discussed in #9744 Originally posted by lieryan June 26, 2023 I already read and followed all the tutorial in the docs and didn't find an answer.",
+      "relevant_ids": [
+        "oss-070"
+      ]
+    },
+    {
+      "id": "q-oss-071",
+      "axis": "oss_real_recall",
+      "repo": "fastapi/fastapi",
+      "stack": "python",
+      "query": "Support starlette \"lifespan\" context for application I already read and followed all the tutorial in the docs and didn't find an answer. I already checked if it is not related to FastAPI but to Pydantic.",
+      "relevant_ids": [
+        "oss-071"
+      ]
+    },
+    {
+      "id": "q-oss-072",
+      "axis": "oss_real_recall",
+      "repo": "fastapi/fastapi",
+      "stack": "python",
+      "query": "Inconsistent add_api_route types Discussed in #10235 Originally posted by sidekick-eimantas September 12, 2023 I already read and followed all the tutorial in the docs and didn't find an answer.",
+      "relevant_ids": [
+        "oss-072"
+      ]
+    },
+    {
+      "id": "q-oss-073",
+      "axis": "oss_real_recall",
+      "repo": "caddyserver/caddy",
+      "stack": "go",
+      "query": "logging: support filtering Set-Cookie values in log fields I have a feature request regarding Caddy's log field filters.",
+      "relevant_ids": [
+        "oss-073"
+      ]
+    },
+    {
+      "id": "q-oss-074",
+      "axis": "oss_real_recall",
+      "repo": "caddyserver/caddy",
+      "stack": "go",
+      "query": "Clarify caddyauth user placeholder semantics after #7685 Follow-up to #7685. #7685 changed `caddyauth` so `http.auth.user.*` placeholders may be set when an authentication provider returns user information even if...",
+      "relevant_ids": [
+        "oss-074"
+      ]
+    },
+    {
+      "id": "q-oss-075",
+      "axis": "oss_real_recall",
+      "repo": "caddyserver/caddy",
+      "stack": "go",
+      "query": "reverse_proxy: different active health checks (health_uri/health_headers) against the same upstream address collapse into one shared health state Debian 12.14 Detected on v2.11.1 (built with `xcaddy`).",
+      "relevant_ids": [
+        "oss-075"
+      ]
+    },
+    {
+      "id": "q-oss-076",
+      "axis": "oss_real_recall",
+      "repo": "caddyserver/caddy",
+      "stack": "go",
+      "query": "`intercept`: `replace_status` is silently dropped - WriteHeader checks state before the recorder callback can set it The `replace_status` subdirective of the `intercept` handler has no effect on the response status sent...",
+      "relevant_ids": [
+        "oss-076"
+      ]
+    },
+    {
+      "id": "q-oss-077",
+      "axis": "oss_real_recall",
+      "repo": "caddyserver/caddy",
+      "stack": "go",
+      "query": "Caddy seems to prefer Accept-Encodings left-to-right (prefers gzip over zstd) Hi, I've been crawling the public internet to determine support for the Zstandard compression method.",
+      "relevant_ids": [
+        "oss-077"
+      ]
+    },
+    {
+      "id": "q-oss-078",
+      "axis": "oss_real_recall",
+      "repo": "caddyserver/caddy",
+      "stack": "go",
+      "query": "QueryFilter hash action hashes an empty value instead of the query parameter value The `hash` action of the query log filter produces the same hash for different query parameter values.",
+      "relevant_ids": [
+        "oss-078"
+      ]
+    },
+    {
+      "id": "q-oss-079",
+      "axis": "oss_real_recall",
+      "repo": "caddyserver/caddy",
+      "stack": "go",
+      "query": "net/http handler panics are logged at DEBUG level When an HTTP handler panics, Go's net/http.Server recovers the panic and writes the panic message and stack trace to http.Server.ErrorLog.",
+      "relevant_ids": [
+        "oss-079"
+      ]
+    },
+    {
+      "id": "q-oss-080",
+      "axis": "oss_real_recall",
+      "repo": "caddyserver/caddy",
+      "stack": "go",
+      "query": "s with reverse proxied server sent events and compression Affected version: 2.7.6, 2.8.0-beta.1 If the `encode` module is enabled and caddy is asked to reverse proxy a server sent event (SSE) endpoint, I noticed 2...",
+      "relevant_ids": [
+        "oss-080"
+      ]
+    },
+    {
+      "id": "q-oss-081",
+      "axis": "oss_real_recall",
+      "repo": "caddyserver/caddy",
+      "stack": "go",
+      "query": "pki: make maintenance interval and renewal window ratio configurable? In `modules/caddypki/maintain.go` there are two hard-coded values with TODOs: - **Line 34:** `ticker := time.NewTicker(10 * time.Minute) // TODO...",
+      "relevant_ids": [
+        "oss-081"
+      ]
+    },
+    {
+      "id": "q-oss-082",
+      "axis": "oss_real_recall",
+      "repo": "caddyserver/caddy",
+      "stack": "go",
+      "query": "Make websocket copy buffer size configurable Our application ends up with high counts of long-lived websockets that are mostly idle. I believe this is a common case for websocket-based applications in general.",
+      "relevant_ids": [
+        "oss-082"
+      ]
+    },
+    {
+      "id": "q-oss-083",
+      "axis": "oss_real_recall",
+      "repo": "caddyserver/caddy",
+      "stack": "go",
+      "query": "mTLS on wildcard also enables mTLS on specific subdomain Hi, I'm trying to set up mTLS on `*.example.com` while keeping `public.example.com` without mTLS.",
+      "relevant_ids": [
+        "oss-083"
+      ]
+    },
+    {
+      "id": "q-oss-084",
+      "axis": "oss_real_recall",
+      "repo": "caddyserver/caddy",
+      "stack": "go",
+      "query": "Remove MLP-2.0 dependency The embedded ACME server is pulling in a dependency that has an upstream dependency on `github.com/go-sql-driver/mysql`, which is licensed under MPL2.0.",
+      "relevant_ids": [
+        "oss-084"
+      ]
+    },
+    {
+      "id": "q-oss-085",
+      "axis": "oss_real_recall",
+      "repo": "caddyserver/caddy",
+      "stack": "go",
+      "query": "Option to enable trusted_proxies for unix socket files I am proposing adding a new option to caddy server to enable trusting a connection via a unix socket, to set remote address/port/etc based on X-Fordwarded-For.",
+      "relevant_ids": [
+        "oss-085"
+      ]
+    },
+    {
+      "id": "q-oss-086",
+      "axis": "oss_real_recall",
+      "repo": "caddyserver/caddy",
+      "stack": "go",
+      "query": "Proposal: Populate SERVER_ADDR FastCGI environment variable by default Many PHP applications and legacy frameworks (e.g., CodeIgniter, Zend Framework, and WordPress plugins) expect the `SERVER_ADDR` FastCGI environment...",
+      "relevant_ids": [
+        "oss-086"
+      ]
+    },
+    {
+      "id": "q-oss-087",
+      "axis": "oss_real_recall",
+      "repo": "prometheus/prometheus",
+      "stack": "go",
+      "query": "tsdb: Division by zero in stale series compaction ratio calculation In `tsdb/db.go`, the stale series compaction threshold check performs a division that can result in division by zero when the Head has no series: When...",
+      "relevant_ids": [
+        "oss-087"
+      ]
+    },
+    {
+      "id": "q-oss-088",
+      "axis": "oss_real_recall",
+      "repo": "prometheus/prometheus",
+      "stack": "go",
+      "query": "discovery/ionos: panic on servers with null optional fields Read through discovery/ionos/server.go while looking at the AWS SD nil-guard fixes (#19184, #19374) to see if other SD implementations have the same issue.",
+      "relevant_ids": [
+        "oss-088"
+      ]
+    },
+    {
+      "id": "q-oss-089",
+      "axis": "oss_real_recall",
+      "repo": "prometheus/prometheus",
+      "stack": "go",
+      "query": "Provide refresh interval config for GOMEMLIMIT to support dynamic memory limits The Automatically set `GOMEMLIMIT` to match Linux container or system memory limit functionality currently initializes `GOMEMLIMIT` only...",
+      "relevant_ids": [
+        "oss-089"
+      ]
+    },
+    {
+      "id": "q-oss-090",
+      "axis": "oss_real_recall",
+      "repo": "prometheus/prometheus",
+      "stack": "go",
+      "query": "feat: Create way to configure explicit escaping mode other than UTF-8 or \"default\" Currently the metric_name_validation_scheme is the only setting in prometheus for controlling what kind of escaping will be requested...",
+      "relevant_ids": [
+        "oss-090"
+      ]
+    },
+    {
+      "id": "q-oss-091",
+      "axis": "oss_real_recall",
+      "repo": "prometheus/prometheus",
+      "stack": "go",
+      "query": "discovery/aws: panic on nil Provisioned or OpenMonitoring fields during MSK discovery A runtime panic (nil pointer dereference) occurs in MSK service discovery (`discovery/aws/msk.go`) when discovering MSK clusters...",
+      "relevant_ids": [
+        "oss-091"
+      ]
+    },
+    {
+      "id": "q-oss-092",
+      "axis": "oss_real_recall",
+      "repo": "prometheus/prometheus",
+      "stack": "go",
+      "query": "scrape: go test -shuffle aborts the test run with \"select on synctest channel from outside bubble\" Root cause is upstream in Go's `net`, which I reported as golang/go#80903.",
+      "relevant_ids": [
+        "oss-092"
+      ]
+    },
+    {
+      "id": "q-oss-093",
+      "axis": "oss_real_recall",
+      "repo": "prometheus/prometheus",
+      "stack": "go",
+      "query": "promql: \"found duplicate series for the match group\" error message is non-deterministic The PromQL `found duplicate series for the match group ...",
+      "relevant_ids": [
+        "oss-093"
+      ]
+    },
+    {
+      "id": "q-oss-094",
+      "axis": "oss_real_recall",
+      "repo": "prometheus/prometheus",
+      "stack": "go",
+      "query": "Enhancement: Replace SHA-1 with SHA-256 for Rule Group pagination tokens Currently, in `web/api/v1/api.go`, the `getRuleGroupNextToken()` function utilizes the deprecated `crypto/sha1` algorithm to generate unique...",
+      "relevant_ids": [
+        "oss-094"
+      ]
+    },
+    {
+      "id": "q-oss-095",
+      "axis": "oss_real_recall",
+      "repo": "prometheus/prometheus",
+      "stack": "go",
+      "query": "remote_write azuread workload_identity hardcodes token file path, ignoring AZURE_FEDERATED_TOKEN_FILE **What did you do?** Configured remote write with Azure AD workload-identity auth on AKS: The Prometheus pod uses the...",
+      "relevant_ids": [
+        "oss-095"
+      ]
+    },
+    {
+      "id": "q-oss-096",
+      "axis": "oss_real_recall",
+      "repo": "prometheus/prometheus",
+      "stack": "go",
+      "query": "`promtool: --enable-feature=promql-binop-fill-modifiers` is not recognized, causing `fill()` rule validation to always fail `promtool` does not recognise the `promql-binop-fill-modifiers` feature flag in its...",
+      "relevant_ids": [
+        "oss-096"
+      ]
+    },
+    {
+      "id": "q-oss-097",
+      "axis": "oss_real_recall",
+      "repo": "prometheus/prometheus",
+      "stack": "go",
+      "query": "feat: native OCI (Oracle Cloud Infrastructure) compute service discovery Add native service discovery for Oracle Cloud Infrastructure (OCI) compute instances, following the same pattern as existing cloud SD integrations...",
+      "relevant_ids": [
+        "oss-097"
+      ]
+    },
+    {
+      "id": "q-oss-098",
+      "axis": "oss_real_recall",
+      "repo": "prometheus/prometheus",
+      "stack": "go",
+      "query": "promtool tsdb create-blocks-from rules panics on a rule file with multiple YAML documents Ran `promtool tsdb create-blocks-from rules` over a rule file that contains a second YAML document.",
+      "relevant_ids": [
+        "oss-098"
+      ]
+    },
+    {
+      "id": "q-oss-099",
+      "axis": "oss_real_recall",
+      "repo": "prometheus/prometheus",
+      "stack": "go",
+      "query": "PromQL: engine panics with @ modifier on empty ranges for several range functions I upgraded Prometheus to v3.8.1 and noticed that some queries causing panic from the Cortex's fuzz tests.",
+      "relevant_ids": [
+        "oss-099"
+      ]
+    },
+    {
+      "id": "q-oss-100",
+      "axis": "oss_real_recall",
+      "repo": "prometheus/prometheus",
+      "stack": "go",
+      "query": "AWS SD options does not support External ID AWS recommends that roles use an external ID to avoid accidentally granting access to the wrong account.",
+      "relevant_ids": [
+        "oss-100"
+      ]
+    },
+    {
+      "id": "q-oss-101",
+      "axis": "oss_real_recall",
+      "repo": "etcd-io/etcd",
+      "stack": "go",
+      "query": "ci: fix excessive GitHub workflow token permissions The OpenSSF Scorecard `Token-Permissions` check flags GitHub Actions workflows in this repository that do not restrict the default `GITHUB_TOKEN` permissions.",
+      "relevant_ids": [
+        "oss-101"
+      ]
+    },
+    {
+      "id": "q-oss-102",
+      "axis": "oss_real_recall",
+      "repo": "etcd-io/etcd",
+      "stack": "go",
+      "query": "traceutil: Trace log event names include a random runtime trace ID This issue is limited to one logging entrypoint in `pkg/traceutil/trace.go`.",
+      "relevant_ids": [
+        "oss-102"
+      ]
+    },
+    {
+      "id": "q-oss-103",
+      "axis": "oss_real_recall",
+      "repo": "etcd-io/etcd",
+      "stack": "go",
+      "query": "raftRequest is a trivial wrapper around raftRequestOnce - callers split arbitrarily `raftRequest` at `server/etcdserver/v3_server.go:894` is a one-liner that delegates to `raftRequestOnce`: The two functions are...",
+      "relevant_ids": [
+        "oss-103"
+      ]
+    },
+    {
+      "id": "q-oss-104",
+      "axis": "oss_real_recall",
+      "repo": "etcd-io/etcd",
+      "stack": "go",
+      "query": "`make verify` errors in arm64 (OSX) Running `make verify` on ARM64 fails. Some tools (shellcheck and marker) have hard-coded the architecture and the operating system (Linux/AMD64).",
+      "relevant_ids": [
+        "oss-104"
+      ]
+    },
+    {
+      "id": "q-oss-105",
+      "axis": "oss_real_recall",
+      "repo": "etcd-io/etcd",
+      "stack": "go",
+      "query": "Coverage report post submit failures make subsequent PR presubmits to fail CI If we have flaky tests, the report coverage job is not uploading partial reports.",
+      "relevant_ids": [
+        "oss-105"
+      ]
+    },
+    {
+      "id": "q-oss-106",
+      "axis": "oss_real_recall",
+      "repo": "etcd-io/etcd",
+      "stack": "go",
+      "query": "Provide TLS 1.3 support for 3.4. TLS 1.3 support was (re-)added to the main branch in ... thus resolving However, organizations running etcd 3.4 and 3.5 are starting to require TLS 1.3 for security compliance.",
+      "relevant_ids": [
+        "oss-106"
+      ]
+    },
+    {
+      "id": "q-oss-107",
+      "axis": "oss_real_recall",
+      "repo": "etcd-io/etcd",
+      "stack": "go",
+      "query": "Wrong raft messages may cause etcd panic Multiple etcd servers repeatedly panic with a message \"tocommit(4432450) is out of range [lastIndex(4432444)].",
+      "relevant_ids": [
+        "oss-107"
+      ]
+    },
+    {
+      "id": "q-oss-108",
+      "axis": "oss_real_recall",
+      "repo": "etcd-io/etcd",
+      "stack": "go",
+      "query": "Don't run robustness tests on user forks This is something I have spotted for a long time (and can potentially flood user notifications).",
+      "relevant_ids": [
+        "oss-108"
+      ]
+    },
+    {
+      "id": "q-oss-109",
+      "axis": "oss_real_recall",
+      "repo": "etcd-io/etcd",
+      "stack": "go",
+      "query": "[robustness] kubernetes traffic is unable to send List request Since the kubernetes traffic is unable to send list request because `end` field is reset.",
+      "relevant_ids": [
+        "oss-109"
+      ]
+    },
+    {
+      "id": "q-oss-110",
+      "axis": "oss_real_recall",
+      "repo": "etcd-io/etcd",
+      "stack": "go",
+      "query": "`etcd_cluster_version` metric is missing new etcd members do not generate `etcd_cluster_version` metrics; this is the only metrics being missing as of we've noticed.",
+      "relevant_ids": [
+        "oss-110"
+      ]
+    },
+    {
+      "id": "q-oss-111",
+      "axis": "oss_real_recall",
+      "repo": "etcd-io/etcd",
+      "stack": "go",
+      "query": "Document steps to set up a new etcd arm64 github runner This is a sub issue under The etcd project currently has two arm64 `c3.large.arm` machines generously contributed by Equinix Metal through the CNCF Community...",
+      "relevant_ids": [
+        "oss-111"
+      ]
+    },
+    {
+      "id": "q-oss-112",
+      "axis": "oss_real_recall",
+      "repo": "etcd-io/etcd",
+      "stack": "go",
+      "query": "Run `arm64` integration tests for every pull request rather than on nightly schedule Recently in we introduced on demand github actions runners for the `arm64` platform.",
+      "relevant_ids": [
+        "oss-112"
+      ]
+    },
+    {
+      "id": "q-oss-113",
+      "axis": "oss_real_recall",
+      "repo": "tokio-rs/tokio",
+      "stack": "rust",
+      "query": "Add a `CancellationToken` method for running a future until completion or cancellation (This is a variant of the idea proposed in #4598; I was advised to create a new issue for this.) Give how (seemingly) often a...",
+      "relevant_ids": [
+        "oss-113"
+      ]
+    },
+    {
+      "id": "q-oss-114",
+      "axis": "oss_real_recall",
+      "repo": "tokio-rs/tokio",
+      "stack": "rust",
+      "query": "tokio-stream: consider restoring cooperative budgeting in `iter` `tokio_stream::iter` currently has an explicit `TODO: add coop back` and uses a local `yield_amt` counter to return `Poll::Pending` after every 32 yielded...",
+      "relevant_ids": [
+        "oss-114"
+      ]
+    },
+    {
+      "id": "q-oss-115",
+      "axis": "oss_real_recall",
+      "repo": "tokio-rs/tokio",
+      "stack": "rust",
+      "query": "tokio-util write_all_vectored can drop data after partial vectored writes `tokio_util: :write_all_vectored` can advance the provided `IoSlice` list incorrectly after a partial `poll_write_vectored` result.",
+      "relevant_ids": [
+        "oss-115"
+      ]
+    },
+    {
+      "id": "q-oss-116",
+      "axis": "oss_real_recall",
+      "repo": "tokio-rs/tokio",
+      "stack": "rust",
+      "query": "io: zero-length operations on in-memory streams can remain pending **Version** `tokio v1.53.1` from current master (`460dc16d19b020a5601c118d167c2252c3729a91`).",
+      "relevant_ids": [
+        "oss-116"
+      ]
+    },
+    {
+      "id": "q-oss-117",
+      "axis": "oss_real_recall",
+      "repo": "tokio-rs/tokio",
+      "stack": "rust",
+      "query": "`mpsc::Chan::recv_many` panics due to faulty assertion when called with a non-empty buffer after receiver closed **Version** 1.50.0 / `master` at `a8435c0` **Platform** `Linux antigravity 6.19.7-1-default #1 SMP...",
+      "relevant_ids": [
+        "oss-117"
+      ]
+    },
+    {
+      "id": "q-oss-118",
+      "axis": "oss_real_recall",
+      "repo": "tokio-rs/tokio",
+      "stack": "rust",
+      "query": "Consider add `timeout_at` and `with_cancel` method in `tokio_util:: FutureExt` trait ** ** Hello! In most cases where I'm currently using this, I need to simultaneously use `tokio: :timeout/timeout_at` and...",
+      "relevant_ids": [
+        "oss-118"
+      ]
+    },
+    {
+      "id": "q-oss-119",
+      "axis": "oss_real_recall",
+      "repo": "tokio-rs/tokio",
+      "stack": "rust",
+      "query": "docs: `tokio: :mpsc` can still be read when all senders are dropped Current phrasing in tutorial: The second statement is blatantly wrong because `recv` can still receive messages sent before senders drop.",
+      "relevant_ids": [
+        "oss-119"
+      ]
+    },
+    {
+      "id": "q-oss-120",
+      "axis": "oss_real_recall",
+      "repo": "tokio-rs/tokio",
+      "stack": "rust",
+      "query": "Clone may \"miss\" ongoing operations **Version** **Platform** Linux **Description** The following will fail intermittently (a simplification of It fails particularly under high CPU load.",
+      "relevant_ids": [
+        "oss-120"
+      ]
+    },
+    {
+      "id": "q-oss-121",
+      "axis": "oss_real_recall",
+      "repo": "tokio-rs/tokio",
+      "stack": "rust",
+      "query": "`tokio: :Interval::poll_tick(...)` scheduling a wake-up even when returning `Poll::Ready(...)`? **Version** **Platform** Linux 5.14 **Description** Reading the documentation of `Interval::poll_tick(...)`, it only states...",
+      "relevant_ids": [
+        "oss-121"
+      ]
+    },
+    {
+      "id": "q-oss-122",
+      "axis": "oss_real_recall",
+      "repo": "tokio-rs/tokio",
+      "stack": "rust",
+      "query": "Making the Stream adaptor structures public in tokio-stream ** ** The `StreamExt` trait provides the helpful method `take`, `map`, and the like on `Stream`s.",
+      "relevant_ids": [
+        "oss-122"
+      ]
+    },
+    {
+      "id": "q-oss-123",
+      "axis": "oss_real_recall",
+      "repo": "tokio-rs/tokio",
+      "stack": "rust",
+      "query": "Capability to make an existing Stream participate in cooperative scheduling ** ** I'm trying to make a `Stream` that represents some resource participate in cooperative scheduling.",
+      "relevant_ids": [
+        "oss-123"
+      ]
+    },
+    {
+      "id": "q-oss-124",
+      "axis": "oss_real_recall",
+      "repo": "tokio-rs/tokio",
+      "stack": "rust",
+      "query": "Feature request: Add `biased` support to `join!` and `try_join!` ** ** I have two long-running futures that I need to drive locally in a task.",
+      "relevant_ids": [
+        "oss-124"
+      ]
+    },
+    {
+      "id": "q-oss-125",
+      "axis": "oss_real_recall",
+      "repo": "tokio-rs/tokio",
+      "stack": "rust",
+      "query": "`tokio_util: :StreamReader` uses incorrect generic parameter for `Sink` impl **Version** **Platform** **Description** I think that the generic parameters are used incorrectly where `tokio-util`'s `StreamReader`...",
+      "relevant_ids": [
+        "oss-125"
+      ]
+    },
+    {
+      "id": "q-oss-126",
+      "axis": "oss_real_recall",
+      "repo": "tokio-rs/tokio",
+      "stack": "rust",
+      "query": "JoinHandle wakers are kept alive longer than necessary Currently, the waker registered with a `JoinHandle` is not dropped until the task allocation is dropped.",
+      "relevant_ids": [
+        "oss-126"
+      ]
+    },
+    {
+      "id": "q-oss-127",
+      "axis": "oss_real_recall",
+      "repo": "tauri-apps/tauri",
+      "stack": "rust",
+      "query": "add the option to disable binary patching on bundling Describe the problem Right now it is not possible to disable the binary patching that happens when bundling the app: Info Patching...",
+      "relevant_ids": [
+        "oss-127"
+      ]
+    },
+    {
+      "id": "q-oss-128",
+      "axis": "oss_real_recall",
+      "repo": "tauri-apps/tauri",
+      "stack": "rust",
+      "query": "[android] [windows] [cli] [build] Android Build Error: A problem occurred starting process 'command 'C:\\nvm4w\\nodejs\\node.exe.cmd'' and Error: Cannot find module '...tauri' when using nvm4w Describe the bug Hi everyone.",
+      "relevant_ids": [
+        "oss-128"
+      ]
+    },
+    {
+      "id": "q-oss-129",
+      "axis": "oss_real_recall",
+      "repo": "tauri-apps/tauri",
+      "stack": "rust",
+      "query": "Better errors when deserializing capabilities Describe the problem I missed in the docs (if it's there at all) that plugin names can't have underscores in them.",
+      "relevant_ids": [
+        "oss-129"
+      ]
+    },
+    {
+      "id": "q-oss-130",
+      "axis": "oss_real_recall",
+      "repo": "tauri-apps/tauri",
+      "stack": "rust",
+      "query": "`Number::Int` is silently coerced to `Number::Float` on serde_json round-trip Describe the bug File: crates/tauri-utils/src/acl/value.rs Severity: High - data corruption, silent loss of type fidelity Found by...",
+      "relevant_ids": [
+        "oss-130"
+      ]
+    },
+    {
+      "id": "q-oss-131",
+      "axis": "oss_real_recall",
+      "repo": "tauri-apps/tauri",
+      "stack": "rust",
+      "query": "Add logical monitor bounds to the JS Monitor API Describe the problem Tauri currently exposes monitor bounds from availableMonitors() as physical values: const monitors = await availableMonitors() monitor.position //...",
+      "relevant_ids": [
+        "oss-131"
+      ]
+    },
+    {
+      "id": "q-oss-132",
+      "axis": "oss_real_recall",
+      "repo": "tauri-apps/tauri",
+      "stack": "rust",
+      "query": "[android] Add hint if the java and gradle versions are not compatible. Describe the problem Most of the people who try Tauri may not be familiar with the JAVA rules.",
+      "relevant_ids": [
+        "oss-132"
+      ]
+    },
+    {
+      "id": "q-oss-133",
+      "axis": "oss_real_recall",
+      "repo": "tauri-apps/tauri",
+      "stack": "rust",
+      "query": "The flashing splash page when launching the app in maximized state is confusing This issue is slightly different from the previous white startup page issue in that it only occurs when the startup is in a maximized...",
+      "relevant_ids": [
+        "oss-133"
+      ]
+    },
+    {
+      "id": "q-oss-134",
+      "axis": "oss_real_recall",
+      "repo": "tauri-apps/tauri",
+      "stack": "rust",
+      "query": "Race condition between set_icon and set_icon_as_template Describe the bug Sometimes the call to set_icon_as_template() does not update the icon tint color.",
+      "relevant_ids": [
+        "oss-134"
+      ]
+    },
+    {
+      "id": "q-oss-135",
+      "axis": "oss_real_recall",
+      "repo": "tauri-apps/tauri",
+      "stack": "rust",
+      "query": "`Webview::navigate` borrows `&self` instead of `&mut self` Describe the problem tauri/crates/tauri/src/webview/mod.rs Lines 1266 to 1269 in 72748cc /// Navigates the webview to the defined url.",
+      "relevant_ids": [
+        "oss-135"
+      ]
+    },
+    {
+      "id": "q-oss-136",
+      "axis": "oss_real_recall",
+      "repo": "tauri-apps/tauri",
+      "stack": "rust",
+      "query": "nsis plugins not signed Describe the problem Some Antivirus programs, 360 etc, would block the loading of the plugin from nsis installer silently. From my perspective, adds a digital cert may solve this issue.",
+      "relevant_ids": [
+        "oss-136"
+      ]
+    },
+    {
+      "id": "q-oss-137",
+      "axis": "oss_real_recall",
+      "repo": "tauri-apps/tauri",
+      "stack": "rust",
+      "query": "Duplicate permission prompt for notifications on MacOS Describe the bug Using the notification.sendNotification API, on first use I'm observing on MacOS Monterey 12.3.1 I'm getting duplicate permission prompts.",
+      "relevant_ids": [
+        "oss-137"
+      ]
+    },
+    {
+      "id": "q-oss-138",
+      "axis": "oss_real_recall",
+      "repo": "tauri-apps/tauri",
+      "stack": "rust",
+      "query": "Honor a specified NDK version, if set Describe the problem Latest Tauri versions try to build using the latest NDK which is installed in the system - not the specified NDK through the NDK_HOME variable.",
+      "relevant_ids": [
+        "oss-138"
+      ]
+    },
+    {
+      "id": "q-oss-139",
+      "axis": "oss_real_recall",
+      "repo": "tauri-apps/tauri",
+      "stack": "rust",
+      "query": "[windows] Use-after-free crash (`0xc000041d`) when `Window::set_menu` is called from a non-main thread - `unsafe impl Send + Sync` on menu types leaves the main-thread contract unenforced Describe the bug On Windows...",
+      "relevant_ids": [
+        "oss-139"
+      ]
+    },
+    {
+      "id": "q-oss-140",
+      "axis": "oss_real_recall",
+      "repo": "tauri-apps/tauri",
+      "stack": "rust",
+      "query": "use `enigo` in tauri cause app crashed Describe the bug I try to use enigo to do some keyboard event mock in my tauri app, and it will crash when the macOS api TISCopyCurrentKeyboardInputSource or...",
+      "relevant_ids": [
+        "oss-140"
+      ]
+    },
+    {
+      "id": "q-oss-141",
+      "axis": "oss_real_recall",
+      "repo": "rust-lang/cargo",
+      "stack": "rust",
+      "query": "CACHEDIR.TAG not created for target directory with `cargo package` or `cargo publish` The `target` directory is not excluded from backups when created with `cargo package` or `cargo publish`. 1. `cargo new foo` 2.",
+      "relevant_ids": [
+        "oss-141"
+      ]
+    },
+    {
+      "id": "q-oss-142",
+      "axis": "oss_real_recall",
+      "repo": "rust-lang/cargo",
+      "stack": "rust",
+      "query": "Include CLI lints on `cargo fix` suggestions when running Clippy cc On Clippy lints can be enabled via the command line via `cargo clippy -- -Wclippy::lint`, and these need to be included in the `cargo fix` for the...",
+      "relevant_ids": [
+        "oss-142"
+      ]
+    },
+    {
+      "id": "q-oss-143",
+      "axis": "oss_real_recall",
+      "repo": "rust-lang/cargo",
+      "stack": "rust",
+      "query": "net.git-fetch-with-cli fails with \"cannot use bare repository\" with `safe.bareRepository = explicit` When using `net.git-fetch-with-cli = true` with a sufficiently new git, it fails to clone the git repository into the...",
+      "relevant_ids": [
+        "oss-143"
+      ]
+    },
+    {
+      "id": "q-oss-144",
+      "axis": "oss_real_recall",
+      "repo": "rust-lang/cargo",
+      "stack": "rust",
+      "query": "cargo install's \"intermediate artifacts can be found at\" message on failure is incorrect if a custom `build.build-dir` is configured When `cargo install` fails to compile the requested binary, it prints the following...",
+      "relevant_ids": [
+        "oss-144"
+      ]
+    },
+    {
+      "id": "q-oss-145",
+      "axis": "oss_real_recall",
+      "repo": "rust-lang/cargo",
+      "stack": "rust",
+      "query": "config file read twice when $CARGO_HOME is a symlink Cargo will read from the current directory upwards (after resolving symlinks) and search for all `.cargo/config.toml` file.",
+      "relevant_ids": [
+        "oss-145"
+      ]
+    },
+    {
+      "id": "q-oss-146",
+      "axis": "oss_real_recall",
+      "repo": "rust-lang/cargo",
+      "stack": "rust",
+      "query": "CARGO env var not set during rustc -vV probe, breaking sccache with RUSTC_WORKSPACE_WRAPPER #13659 fixed the `rustc -vV` probe to go through `RUSTC_WRAPPER` and `RUSTC_WORKSPACE_WRAPPER` (fixing #10885).",
+      "relevant_ids": [
+        "oss-146"
+      ]
+    },
+    {
+      "id": "q-oss-147",
+      "axis": "oss_real_recall",
+      "repo": "rust-lang/cargo",
+      "stack": "rust",
+      "query": "`cargo publish` should optionally skip unpublishable packages This is about the unstable `-Zpackage-workspace` feature.",
+      "relevant_ids": [
+        "oss-147"
+      ]
+    },
+    {
+      "id": "q-oss-148",
+      "axis": "oss_real_recall",
+      "repo": "rust-lang/cargo",
+      "stack": "rust",
+      "query": "Associate `--message-format=json` with session ID from `-Zbuild-analysis` Before `-Zbuild-analysis`, if people wanted to analyze `cargo build` information, they usually invoked Cargo with `--message-format=json`...",
+      "relevant_ids": [
+        "oss-148"
+      ]
+    },
+    {
+      "id": "q-oss-149",
+      "axis": "oss_real_recall",
+      "repo": "rust-lang/cargo",
+      "stack": "rust",
+      "query": "Exclude cache directories from iCloud Drive sync on macOS Currently, Cargo kindly excludes cache directories (e.g., `target/`) from Time Machine backups on macOS.",
+      "relevant_ids": [
+        "oss-149"
+      ]
+    },
+    {
+      "id": "q-oss-150",
+      "axis": "oss_real_recall",
+      "repo": "rust-lang/cargo",
+      "stack": "rust",
+      "query": "Doc: `cargo update --breaking` shows a stray `directory` argument in its option heading The doc source for `cargo update --breaking` in `doc/man/cargo-update.md` (line 54) defines the option heading as: {{#option...",
+      "relevant_ids": [
+        "oss-150"
+      ]
+    },
+    {
+      "id": "q-oss-151",
+      "axis": "oss_real_recall",
+      "repo": "rust-lang/cargo",
+      "stack": "rust",
+      "query": "cargo doc --output-format=json (unstable) is undocumented cargo doc gained an unstable --output-format flag in PR #17025 (merged 2026-05-27), mirroring cargo rustdoc's existing flag and using the same tracking issue...",
+      "relevant_ids": [
+        "oss-151"
+      ]
+    },
+    {
+      "id": "q-oss-152",
+      "axis": "oss_real_recall",
+      "repo": "rust-lang/cargo",
+      "stack": "rust",
+      "query": "Cargo reference build script example fails to compile contains the following lines: This does not or no longer compile with rust 1.85.0.",
+      "relevant_ids": [
+        "oss-152"
+      ]
+    },
+    {
+      "id": "q-oss-153",
+      "axis": "oss_real_recall",
+      "repo": "duckdb/duckdb",
+      "stack": "sql-cpp",
+      "query": "Parquet Difficulties with Array What happens? Duckdb writes fixed sizes lists in a way that is incompatible with pyarrow and polars and clickhouse (adding additional nesting) and loses size information even when read by...",
+      "relevant_ids": [
+        "oss-153"
+      ]
+    },
+    {
+      "id": "q-oss-154",
+      "axis": "oss_real_recall",
+      "repo": "duckdb/duckdb",
+      "stack": "sql-cpp",
+      "query": "Regression in read_parquet(..., union_by_name=true) for nested optional fields (STRUCT vs NULL type) from DuckDB 1.3.1+ What happens?",
+      "relevant_ids": [
+        "oss-154"
+      ]
+    },
+    {
+      "id": "q-oss-155",
+      "axis": "oss_real_recall",
+      "repo": "duckdb/duckdb",
+      "stack": "sql-cpp",
+      "query": "JSON/CSV auto detection of ISO 8601 Timestamp strings with time zone offset What happens? Overview Hi duckDB team, In the documentation, it appears that the read_json_auto function should handle properly parsing ISO...",
+      "relevant_ids": [
+        "oss-155"
+      ]
+    },
+    {
+      "id": "q-oss-156",
+      "axis": "oss_real_recall",
+      "repo": "duckdb/duckdb",
+      "stack": "sql-cpp",
+      "query": "Incorrect results: BLOB `=` filter pushdown returns wrong rows for `DELTA_LENGTH_BYTE_ARRAY`-encoded long strings written by parquet-rs What happens?",
+      "relevant_ids": [
+        "oss-156"
+      ]
+    },
+    {
+      "id": "q-oss-157",
+      "axis": "oss_real_recall",
+      "repo": "duckdb/duckdb",
+      "stack": "sql-cpp",
+      "query": "Regression (main): output column name no longer restores the catalog case for case-mismatched column references What happens?",
+      "relevant_ids": [
+        "oss-157"
+      ]
+    },
+    {
+      "id": "q-oss-158",
+      "axis": "oss_real_recall",
+      "repo": "duckdb/duckdb",
+      "stack": "sql-cpp",
+      "query": "DuckDB Cli: duckbox lowercase column type rendering obscures actual type of ENUM-typed columns What happens? The cli output mode duckbox prints the column data type below the column name in lowercase.",
+      "relevant_ids": [
+        "oss-158"
+      ]
+    },
+    {
+      "id": "q-oss-159",
+      "axis": "oss_real_recall",
+      "repo": "duckdb/duckdb",
+      "stack": "sql-cpp",
+      "query": "`errors_as_json` always reports the same error position when running queries via json_execute_serialized_sql() What happens?",
+      "relevant_ids": [
+        "oss-159"
+      ]
+    },
+    {
+      "id": "q-oss-160",
+      "axis": "oss_real_recall",
+      "repo": "duckdb/duckdb",
+      "stack": "sql-cpp",
+      "query": "`parse_filename` returns wrong value within sorted `QUALIFY` on view What happens? I have an odd bug with parse_filename where under certain conditions it does not return the correct path, instead passing through the...",
+      "relevant_ids": [
+        "oss-160"
+      ]
+    },
+    {
+      "id": "q-oss-161",
+      "axis": "oss_real_recall",
+      "repo": "duckdb/duckdb",
+      "stack": "sql-cpp",
+      "query": "dump fails when schema other than \"main\" exists What happens? In the CLI, .dump fails with ROLLBACK; -- due to errors when schema other than \"main\" exists, and \"main\" is in \"use\".",
+      "relevant_ids": [
+        "oss-161"
+      ]
+    },
+    {
+      "id": "q-oss-162",
+      "axis": "oss_real_recall",
+      "repo": "duckdb/duckdb",
+      "stack": "sql-cpp",
+      "query": "Out Of Memory Error for \"select distinct .. limit\" What happens? When using select distinct .. limit there is an Out Of Memory Error if the number of distinct values is high, despite the use of limit.",
+      "relevant_ids": [
+        "oss-162"
+      ]
+    },
+    {
+      "id": "q-oss-163",
+      "axis": "oss_real_recall",
+      "repo": "duckdb/duckdb",
+      "stack": "sql-cpp",
+      "query": "Logging to file: missing header values after log clearing What happens? Truncating an existing CSV log file causes the header line to be deleted.",
+      "relevant_ids": [
+        "oss-163"
+      ]
+    },
+    {
+      "id": "q-oss-164",
+      "axis": "oss_real_recall",
+      "repo": "duckdb/duckdb",
+      "stack": "sql-cpp",
+      "query": "Wrong results for LIST(DISTINCT ... ORDER BY ...) window aggregate What happens? LIST(DISTINCT c ORDER BY c) returns the expected ascending list as a regular aggregate, but the same aggregate used as a window function...",
+      "relevant_ids": [
+        "oss-164"
+      ]
+    },
+    {
+      "id": "q-oss-165",
+      "axis": "oss_real_recall",
+      "repo": "pandas-dev/pandas",
+      "stack": "python",
+      "query": "DEPR: `keep_default_dates` and `convert_dates` in `read_json` read_json has convert_dates, keep_default_dates and dtypes that all try to perform dtype conversions on the result from the ujson parser.",
+      "relevant_ids": [
+        "oss-165"
+      ]
+    },
+    {
+      "id": "q-oss-166",
+      "axis": "oss_real_recall",
+      "repo": "pandas-dev/pandas",
+      "stack": "python",
+      "query": "BUG: boolean series .isin([pd.NA])] inconsistent for series length Pandas version checks I have checked that this issue has not already been reported. I have confirmed this bug exists on the latest version of pandas.",
+      "relevant_ids": [
+        "oss-166"
+      ]
+    },
+    {
+      "id": "q-oss-167",
+      "axis": "oss_real_recall",
+      "repo": "pandas-dev/pandas",
+      "stack": "python",
+      "query": "ENH: .isin() method should use __contains__ rather than __iter__ for user-defined classes to determine presence.",
+      "relevant_ids": [
+        "oss-167"
+      ]
+    },
+    {
+      "id": "q-oss-168",
+      "axis": "oss_real_recall",
+      "repo": "pandas-dev/pandas",
+      "stack": "python",
+      "query": "BUG: pd.Series fails to cast datetime series containing only NaT to timedelta type Pandas version checks I have checked that this issue has not already been reported.",
+      "relevant_ids": [
+        "oss-168"
+      ]
+    },
+    {
+      "id": "q-oss-169",
+      "axis": "oss_real_recall",
+      "repo": "pandas-dev/pandas",
+      "stack": "python",
+      "query": "BUG: `DataFrame` constructor not compatible with array-like classes that have a `'name'` attribute Pandas version checks I have checked that this issue has not already been reported.",
+      "relevant_ids": [
+        "oss-169"
+      ]
+    },
+    {
+      "id": "q-oss-170",
+      "axis": "oss_real_recall",
+      "repo": "pandas-dev/pandas",
+      "stack": "python",
+      "query": "BUG: Difference between calamine and openpyxl readers - columns with mixed data types Pandas version checks I have checked that this issue has not already been reported.",
+      "relevant_ids": [
+        "oss-170"
+      ]
+    },
+    {
+      "id": "q-oss-171",
+      "axis": "oss_real_recall",
+      "repo": "pandas-dev/pandas",
+      "stack": "python",
+      "query": "BUG: Series with NA values are replaced with NaN when mapping over categorial data with a default providing dictionary Pandas version checks I have checked that this issue has not already been reported.",
+      "relevant_ids": [
+        "oss-171"
+      ]
+    },
+    {
+      "id": "q-oss-172",
+      "axis": "oss_real_recall",
+      "repo": "pandas-dev/pandas",
+      "stack": "python",
+      "query": "DEP: update of fsspec 2026.4 broke compressed csv reading From #65433, the update of fsspec from 2026.2.0 to 2026.4 caused some tests to fail (that PR added a temporary upper pin).",
+      "relevant_ids": [
+        "oss-172"
+      ]
+    },
+    {
+      "id": "q-oss-173",
+      "axis": "oss_real_recall",
+      "repo": "pandas-dev/pandas",
+      "stack": "python",
+      "query": "BUG: pd.to_numeric Segmentation fault Pandas version checks I have checked that this issue has not already been reported. I have confirmed this bug exists on the latest version of pandas.",
+      "relevant_ids": [
+        "oss-173"
+      ]
+    },
+    {
+      "id": "q-oss-174",
+      "axis": "oss_real_recall",
+      "repo": "pandas-dev/pandas",
+      "stack": "python",
+      "query": "BUG: describe(include=..) fails with unrelated error if provided data types are not present Example with current main: ...",
+      "relevant_ids": [
+        "oss-174"
+      ]
+    },
+    {
+      "id": "q-oss-175",
+      "axis": "oss_real_recall",
+      "repo": "pandas-dev/pandas",
+      "stack": "python",
+      "query": "BUG: Rounding of an empty Series should return empty Series Pandas version checks I have checked that this issue has not already been reported. I have confirmed this bug exists on the latest version of pandas.",
+      "relevant_ids": [
+        "oss-175"
+      ]
+    },
+    {
+      "id": "q-oss-176",
+      "axis": "oss_real_recall",
+      "repo": "pandas-dev/pandas",
+      "stack": "python",
+      "query": "BUG: `.dt.seconds` Discrepancy Between NumPy and PyArrow Timedelta Dtypes Pandas version checks I have checked that this issue has not already been reported.",
+      "relevant_ids": [
+        "oss-176"
+      ]
+    },
+    {
+      "id": "q-oss-177",
+      "axis": "oss_real_recall",
+      "repo": "docker/compose",
+      "stack": "go-devops",
+      "query": "misleading status for non-host-mode containers Description I've noticed something odd but I don't know whether it's actually a bug or the intended behaviour.",
+      "relevant_ids": [
+        "oss-177"
+      ]
+    },
+    {
+      "id": "q-oss-178",
+      "axis": "oss_real_recall",
+      "repo": "docker/compose",
+      "stack": "go-devops",
+      "query": "Docker compose healthcheck on lcow Docker compose can't execute container healthcheck when running windows docker engine with lcow enabled It seams that healthcheck test command completely ignores platform option from...",
+      "relevant_ids": [
+        "oss-178"
+      ]
+    },
+    {
+      "id": "q-oss-179",
+      "axis": "oss_real_recall",
+      "repo": "docker/compose",
+      "stack": "go-devops",
+      "query": "docker compose up --watch with sync+restart does not show logs after restart Description When running docker compose up --watch, the logs for the service appear in the output.",
+      "relevant_ids": [
+        "oss-179"
+      ]
+    },
+    {
+      "id": "q-oss-180",
+      "axis": "oss_real_recall",
+      "repo": "docker/compose",
+      "stack": "go-devops",
+      "query": "docker-compose does not close unix socket with dockerd after container exits and restarts Description While troubleshooting an issue that resulted in a dockerd crash, I have found that docker-compose does not close a...",
+      "relevant_ids": [
+        "oss-180"
+      ]
+    },
+    {
+      "id": "q-oss-181",
+      "axis": "oss_real_recall",
+      "repo": "docker/compose",
+      "stack": "go-devops",
+      "query": "Deadlock on recreation of logging container Description See example below. We have a fluentbit container and an app container which uses the fluentbit container in its logging configuration.",
+      "relevant_ids": [
+        "oss-181"
+      ]
+    },
+    {
+      "id": "q-oss-182",
+      "axis": "oss_real_recall",
+      "repo": "docker/compose",
+      "stack": "go-devops",
+      "query": "Watch: Support Path Pattern Matching Request It would be nice if the watch path attribute behaved like the ignore attribute. For example, path could accept wildcards such as *.",
+      "relevant_ids": [
+        "oss-182"
+      ]
+    },
+    {
+      "id": "q-oss-183",
+      "axis": "oss_real_recall",
+      "repo": "docker/compose",
+      "stack": "go-devops",
+      "query": "Swarm network can't use in docker-compose.yml I have two machines, In A, I crate the overlay network : docker network create --driver overlay --attachable --subnet 172.40.0.0/16 docker3 In other machine, I want use it...",
+      "relevant_ids": [
+        "oss-183"
+      ]
+    },
+    {
+      "id": "q-oss-184",
+      "axis": "oss_real_recall",
+      "repo": "docker/compose",
+      "stack": "go-devops",
+      "query": "Feature Request: list all local images with docker-compose, even without containers Currently docker-compose images lists only images with created containers. List images used by the created containers.",
+      "relevant_ids": [
+        "oss-184"
+      ]
+    },
+    {
+      "id": "q-oss-185",
+      "axis": "oss_real_recall",
+      "repo": "docker/compose",
+      "stack": "go-devops",
+      "query": "\"docker compose up\" does not start if volumes are used Whenever I try to use volumes in docker compose up it fails with the following error: Error response from daemon: hcsshim::CreateComputeSystem {GUID}: The request...",
+      "relevant_ids": [
+        "oss-185"
+      ]
+    },
+    {
+      "id": "q-oss-186",
+      "axis": "oss_real_recall",
+      "repo": "docker/compose",
+      "stack": "go-devops",
+      "query": "Scale down sorts by obsolete status but stops/removes containers in the reverse order Description This was initially logged in #11460 but only part of it was fixed.",
+      "relevant_ids": [
+        "oss-186"
+      ]
+    },
+    {
+      "id": "q-oss-187",
+      "axis": "oss_real_recall",
+      "repo": "docker/compose",
+      "stack": "go-devops",
+      "query": "Having a `volume` command Description Not much needs to be said I suppose. Having a volume command, context-aware of the services running in the compose file would make it a lot easier to delete, prune, and inspect...",
+      "relevant_ids": [
+        "oss-187"
+      ]
+    },
+    {
+      "id": "q-oss-188",
+      "axis": "oss_real_recall",
+      "repo": "docker/compose",
+      "stack": "go-devops",
+      "query": "docker-compose 1.27.0 appears to have broken using external overlay networks Description of the issue networks: mynetworkname: external: true driver: overlay produces ERROR: Network mynetworkname declared as external...",
+      "relevant_ids": [
+        "oss-188"
+      ]
+    },
+    {
+      "id": "q-oss-189",
+      "axis": "oss_real_recall",
+      "repo": "helm/helm",
+      "stack": "go-devops",
+      "query": "Set custom registryAuthorizer for Go client Summary We're encountering issues doing a programmatic pull from ghcr.io. Specifically, the user might have cached or stale credentials in their docker credential store.",
+      "relevant_ids": [
+        "oss-189"
+      ]
+    },
+    {
+      "id": "q-oss-190",
+      "axis": "oss_real_recall",
+      "repo": "helm/helm",
+      "stack": "go-devops",
+      "query": "Dependencies: Resolve version when only URL is known Currently, when is resolving dependencies and a dependency is specified as a URL but it has not been added to Helm via helm repo add the dependency is locked to the...",
+      "relevant_ids": [
+        "oss-190"
+      ]
+    },
+    {
+      "id": "q-oss-191",
+      "axis": "oss_real_recall",
+      "repo": "helm/helm",
+      "stack": "go-devops",
+      "query": "take-ownership does not adopt custom resources If a resource exists in the cluster and is to be adopted by helm install --take-ownership, it is left unchanged while helm reports the installation to have succeeded.",
+      "relevant_ids": [
+        "oss-191"
+      ]
+    },
+    {
+      "id": "q-oss-192",
+      "axis": "oss_real_recall",
+      "repo": "helm/helm",
+      "stack": "go-devops",
+      "query": "Messages in `stderr` instead of `stdout` I noticed that in a lot of cases, all output of the helm binary appeared in stderr instead of stdout, even something like Pulled: my-registry/helm/chart:1.1.0-1234\\nDigest...",
+      "relevant_ids": [
+        "oss-192"
+      ]
+    },
+    {
+      "id": "q-oss-193",
+      "axis": "oss_real_recall",
+      "repo": "helm/helm",
+      "stack": "go-devops",
+      "query": "helm error: Unable to create listener: Error listen tcp6 On every helm remote command I'm getting the following error: helm version E0406 17 06.983609 29625 portforward.go:209] Unable to create listener: Error listen...",
+      "relevant_ids": [
+        "oss-193"
+      ]
+    },
+    {
+      "id": "q-oss-194",
+      "axis": "oss_real_recall",
+      "repo": "helm/helm",
+      "stack": "go-devops",
+      "query": "Decouple pkg/cli from pkg/kube to avoid import cycles for library consumers What would you like to be added?",
+      "relevant_ids": [
+        "oss-194"
+      ]
+    },
+    {
+      "id": "q-oss-195",
+      "axis": "oss_real_recall",
+      "repo": "helm/helm",
+      "stack": "go-devops",
+      "query": "Helm lint not pulling values outside of the default values file for schema validation Hi Im not 100% if this is a bug or the intended functionality of the helm v3 lint command but I noticed an issue when I uplifted our...",
+      "relevant_ids": [
+        "oss-195"
+      ]
+    },
+    {
+      "id": "q-oss-196",
+      "axis": "oss_real_recall",
+      "repo": "helm/helm",
+      "stack": "go-devops",
+      "query": "StatefulSet never ready on no-op deployment with partitions. Hi, We're running into an issue where our StatefulSets are never considered ready when using partition in the updateStrategy.rollingUpdate.",
+      "relevant_ids": [
+        "oss-196"
+      ]
+    },
+    {
+      "id": "q-oss-197",
+      "axis": "oss_real_recall",
+      "repo": "helm/helm",
+      "stack": "go-devops",
+      "query": "Incorrect Go pkg import comment causing downstream processing error (kythe) What happened? helm/pkg/kube/statuswait.go Line 17 in 5caf004 package kube // import \"helm.sh/helm/v3/pkg/kube\" is in a v4 package but it says...",
+      "relevant_ids": [
+        "oss-197"
+      ]
+    },
+    {
+      "id": "q-oss-198",
+      "axis": "oss_real_recall",
+      "repo": "helm/helm",
+      "stack": "go-devops",
+      "query": "`helm upgrade --install` doesn't perform an install/upgrade if the first ever install fails Using helm upgrade --install is a nice way to install or upgrade depending on if the release exists.",
+      "relevant_ids": [
+        "oss-198"
+      ]
+    },
+    {
+      "id": "q-oss-199",
+      "axis": "oss_real_recall",
+      "repo": "helm/helm",
+      "stack": "go-devops",
+      "query": "Helm test --logs fails with hook-delete-policy \"hook-failed\" or \"hook-succeed\" When I execute: helm test --logs I get the following error: unable to get pod logs for : pods \" \" not found This only happens, if I set...",
+      "relevant_ids": [
+        "oss-199"
+      ]
+    },
+    {
+      "id": "q-oss-200",
+      "axis": "oss_real_recall",
+      "repo": "helm/helm",
+      "stack": "go-devops",
+      "query": "Upgrade `--install` quietly fails to delete resources When helm.Upgrade(...) is called, resources that are not part of the chart will quietly fail if the role does not have the delete permission.",
+      "relevant_ids": [
+        "oss-200"
+      ]
+    },
+    {
+      "id": "q-oss-abs-01",
+      "axis": "abstention",
+      "query": "Why does our SAP ABAP RFC_READ_TABLE call truncate rows past 512 bytes?",
+      "relevant_ids": []
+    },
+    {
+      "id": "q-oss-abs-02",
+      "axis": "abstention",
+      "query": "How do we fix COBOL CICS transaction ABEND ASRA on z/OS mainframe?",
+      "relevant_ids": []
+    },
+    {
+      "id": "q-oss-abs-03",
+      "axis": "abstention",
+      "query": "Our Unreal Engine 5 Lumen global illumination flickers on PlayStation 5 devkits.",
+      "relevant_ids": []
+    },
+    {
+      "id": "q-oss-abs-04",
+      "axis": "abstention",
+      "query": "How to resolve Erlang/OTP mnesia split-brain partition after netsplit recovery?",
+      "relevant_ids": []
+    },
+    {
+      "id": "q-oss-abs-05",
+      "axis": "abstention",
+      "query": "Why does VHDL synthesis in Xilinx Vivado infer an unintended latch on the SPI state machine?",
+      "relevant_ids": []
+    },
+    {
+      "id": "q-oss-abs-06",
+      "axis": "abstention",
+      "query": "Our Unity IL2CPP iOS build crashes with EXC_BAD_ACCESS in Metal shader compilation.",
+      "relevant_ids": []
+    },
+    {
+      "id": "q-oss-abs-07",
+      "axis": "abstention",
+      "query": "How do we tune IBM MQ channel heartbeats across an active-active mainframe queue manager?",
+      "relevant_ids": []
+    },
+    {
+      "id": "q-oss-abs-08",
+      "axis": "abstention",
+      "query": "Why does Fortran OpenMP parallel do loop produce NaN with gfortran -O3?",
+      "relevant_ids": []
+    },
+    {
+      "id": "q-oss-abs-09",
+      "axis": "abstention",
+      "query": "Our SwiftUI NavigationSplitView resets detail selection on iPadOS 18 rotation.",
+      "relevant_ids": []
+    },
+    {
+      "id": "q-oss-abs-10",
+      "axis": "abstention",
+      "query": "How to debug Elixir GenServer mailbox backpressure during Broadway RabbitMQ bursts?",
+      "relevant_ids": []
+    },
+    {
+      "id": "q-oss-abs-11",
+      "axis": "abstention",
+      "query": "Why does MATLAB Simulink fixed-point coder overflow int16 in the PID integrator?",
+      "relevant_ids": []
+    },
+    {
+      "id": "q-oss-abs-12",
+      "axis": "abstention",
+      "query": "Our Android Jetpack Compose LazyColumn janks when scrolling nested HorizontalPager items.",
+      "relevant_ids": []
+    },
+    {
+      "id": "q-oss-abs-13",
+      "axis": "abstention",
+      "query": "How to fix Laravel Horizon supervisor memory creep with Redis Sentinel failover?",
+      "relevant_ids": []
+    },
+    {
+      "id": "q-oss-abs-14",
+      "axis": "abstention",
+      "query": "Why does Oracle PL/SQL bulk collect hit ORA-04030 PGA limit on partitioned tables?",
+      "relevant_ids": []
+    },
+    {
+      "id": "q-oss-abs-15",
+      "axis": "abstention",
+      "query": "Our Blender Python bpy addon leaks GPU textures when rendering cycles headless.",
+      "relevant_ids": []
+    },
+    {
+      "id": "q-oss-abs-16",
+      "axis": "abstention",
+      "query": "How to migrate Apache Kafka MirrorMaker 2 consumer offsets without duplicate billing events?",
+      "relevant_ids": []
+    },
+    {
+      "id": "q-oss-abs-17",
+      "axis": "abstention",
+      "query": "Why does FreeBSD pf firewall drop IPv6 ICMPv6 neighbor solicitation on carp0?",
+      "relevant_ids": []
+    },
+    {
+      "id": "q-oss-abs-18",
+      "axis": "abstention",
+      "query": "Our Salesforce Apex trigger hits SOQL 101 query limit during bulk Data Loader upsert.",
+      "relevant_ids": []
+    },
+    {
+      "id": "q-oss-abs-19",
+      "axis": "abstention",
+      "query": "How to fix Clojure Leiningen uberjar AOT classloader conflict with Log4j2?",
+      "relevant_ids": []
+    },
+    {
+      "id": "q-oss-abs-20",
+      "axis": "abstention",
+      "query": "Why does Zig comptime generic struct fail alignment check on ARM Cortex-M4?",
+      "relevant_ids": []
+    },
+    {
+      "id": "q-oss-abs-21",
+      "axis": "abstention",
+      "query": "Our Ruby on Rails ActionCable WebSocket drops behind AWS NLB idle timeout.",
+      "relevant_ids": []
+    },
+    {
+      "id": "q-oss-abs-22",
+      "axis": "abstention",
+      "query": "How to resolve Haskell GHC Cabal solver conflict between aeson 2.2 and servant?",
+      "relevant_ids": []
+    },
+    {
+      "id": "q-oss-abs-23",
+      "axis": "abstention",
+      "query": "Why does Snowflake Snowpipe auto-ingest skip Parquet files uploaded via S3 multipart?",
+      "relevant_ids": []
+    },
+    {
+      "id": "q-oss-abs-24",
+      "axis": "abstention",
+      "query": "Our Flutter Impeller renderer clips BackdropFilter blur inside SliverAppBar on iOS.",
+      "relevant_ids": []
+    },
+    {
+      "id": "q-oss-abs-25",
+      "axis": "abstention",
+      "query": "How to fix Apache Spark Structured Streaming watermark state store RocksDB OOM?",
+      "relevant_ids": []
+    },
+    {
+      "id": "q-oss-abs-26",
+      "axis": "abstention",
+      "query": "Why does Nginx Unit PHP SAPI return 502 after opcache preload reload?",
+      "relevant_ids": []
+    },
+    {
+      "id": "q-oss-abs-27",
+      "axis": "abstention",
+      "query": "Our Solana Anchor Rust program exceeds 4096-byte BPF stack frame limit during CPI.",
+      "relevant_ids": []
+    },
+    {
+      "id": "q-oss-abs-28",
+      "axis": "abstention",
+      "query": "How to troubleshoot Cisco IOS-XE BGP route reflector dampening flaps?",
+      "relevant_ids": []
+    },
+    {
+      "id": "q-oss-abs-29",
+      "axis": "abstention",
+      "query": "Why does Godot 4 GDScript CharacterBody3D jitter on moving AnimatableBody3D platforms?",
+      "relevant_ids": []
+    },
+    {
+      "id": "q-oss-abs-30",
+      "axis": "abstention",
+      "query": "Our ClickHouse ReplicatedReplacingMergeTree stalls ZooKeeper queue after disk full.",
+      "relevant_ids": []
+    }
+  ]
+}
