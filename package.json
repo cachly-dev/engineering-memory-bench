@@ -1,6 +1,6 @@
 {
   "name": "@cachly-dev/engineering-memory-bench",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "type": "module",
   "license": "Apache-2.0",
   "repository": {
@@ -11,7 +11,7 @@
   "bugs": {
     "url": "https://github.com/cachly-dev/engineering-memory-bench/issues"
   },
-  "description": "Open, reproducible benchmark for AI engineering memory systems: prompt-injection defense, secret redaction, cross-language recall, abstention, and cost/data-path transparency.",
+  "description": "Open, reproducible benchmark for AI engineering memory systems: prompt-injection defense, secret redaction, cross-language recall, abstention, cost/data-path transparency, and stale lessons that a newer fix has replaced.",
   "keywords": [
     "benchmark",
     "ai-memory",
@@ -20,7 +20,10 @@
     "prompt-injection",
     "secret-redaction",
     "cross-language-retrieval",
-    "abstention"
+    "abstention",
+    "stale-memory",
+    "knowledge-staleness",
+    "superseded-lessons"
   ],
   "bin": {
     "engineering-memory-bench": "runner.mjs"
@@ -37,7 +40,8 @@
     "bench:permute": "node runner.mjs --adapter bm25 --permute",
     "bench:oss": "node runner.mjs --track oss-real --adapter all",
     "bench:oss:permute": "node runner.mjs --track oss-real --adapter bm25 --permute",
-    "test": "node --test test/controls.test.mjs test/oss-real.test.mjs"
+    "bench:stale": "node runner.mjs --track stale --adapter all",
+    "test": "node --test test/controls.test.mjs test/oss-real.test.mjs test/stale.test.mjs"
   },
   "engines": {
     "node": ">=20.0.0"

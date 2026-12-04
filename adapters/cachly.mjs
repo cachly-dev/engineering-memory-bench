@@ -136,6 +136,9 @@ export function createCachlyAdapter(options = {}) {
         what_failed: lektion.what_failed ?? '',
         severity: 'major',
         ...(lektion.file_paths ? { file_paths: lektion.file_paths } : {}),
+        // --track stale: cachly's own fields for "replaces" and "true since".
+        ...(lektion.supersedes_topic ? { ersetzt: lektion.supersedes_topic } : {}),
+        ...(lektion.recorded_at ? { gilt_ab: lektion.recorded_at } : {}),
       };
       if (resolvedInstanceId) args.instance_id = resolvedInstanceId;
 

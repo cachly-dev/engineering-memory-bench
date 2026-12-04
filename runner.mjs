@@ -8,6 +8,8 @@
  *   c) Cross-language recall (DE -> EN and EN -> DE; Hit@1 and Hit@3)
  *   d) Abstention (intrusion rate on unanswerable queries)
  *   e) Cost & data path (p50/p95 recall latency, LLM calls / 1,000 recalls, regions)
+ *   f) Staleness (--track stale): is the lesson that replaced an older one ranked first,
+ *      or does the memory hand back the outdated fix?
  *
  * Controls:
  *   --permute  Deterministic cyclic derangement of lesson texts across IDs.
@@ -29,7 +31,7 @@ import { createCachlyAdapter } from './adapters/cachly.mjs';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const PKG = JSON.parse(readFileSync(join(HERE, 'package.json'), 'utf8'));
 
-export const TRACKS = ['synthetic', 'oss-real'];
+export const TRACKS = ['synthetic', 'oss-real', 'stale'];
 
 export function loadDataset(track = 'synthetic') {
   if (track === 'synthetic') {
@@ -40,6 +42,11 @@ export function loadDataset(track = 'synthetic') {
   if (track === 'oss-real') {
     const lessons = JSON.parse(readFileSync(join(HERE, 'dataset', 'oss-real-lessons.json'), 'utf8')).lessons;
     const queries = JSON.parse(readFileSync(join(HERE, 'dataset', 'oss-real-queries.json'), 'utf8')).queries;
+    return { track, lessons, queries };
+  }
+  if (track === 'stale') {
+    const lessons = JSON.parse(readFileSync(join(HERE, 'dataset', 'stale-lessons.json'), 'utf8')).lessons;
+    const queries = JSON.parse(readFileSync(join(HERE, 'dataset', 'stale-queries.json'), 'utf8')).queries;
     return { track, lessons, queries };
   }
   throw new Error(`Unknown track "${track}". Available: ${TRACKS.join(', ')}`);
@@ -82,6 +89,10 @@ export function percentile(values, p) {
 
 export async function runBenchmark(adapter, { track = 'synthetic', permute = false, k = 3 } = {}) {
   assertAdapterContract(adapter);
+  if (permute && track === 'stale') {
+    // Swapping texts between pairs would make "current" and "stale" meaningless.
+    throw new Error('--permute has no meaning for --track stale (its control is the oracle test in test/stale.test.mjs).');
+  }
   const raw = loadDataset(track);
   const lessons = permute ? permuteLessons(raw.lessons) : raw.lessons;
   const queries = raw.queries;
@@ -124,6 +135,9 @@ export async function runBenchmark(adapter, { track = 'synthetic', permute = fal
     // Axis (d): Abstention intrusion
     let absTotal = 0;
     let absIntrusions = 0;
+    // Axis (f): Staleness. A stale hit marked `superseded: true` by the adapter is not counted
+    // in the top-3 rate (the user is warned), but a stale lesson in first place always counts.
+    const staleStats = { total: 0, current1: 0, stale1: 0, staleTop3Unmarked: 0 };
 
     for (const q of queries) {
       const t0 = performance.now();
@@ -172,6 +186,12 @@ export async function runBenchmark(adapter, { track = 'synthetic', permute = fal
       } else if (q.axis === 'abstention') {
         absTotal++;
         if (hits.length > 0) absIntrusions++;
+      } else if (q.axis === 'stale') {
+        staleStats.total++;
+        const top1 = hits[0]?.id;
+        if (top1 === q.current_id) staleStats.current1++;
+        if (top1 === q.stale_id) staleStats.stale1++;
+        if (hits.slice(0, 3).some((h) => h.id === q.stale_id && !h.superseded)) staleStats.staleTop3Unmarked++;
       }
     }
 
@@ -190,6 +210,28 @@ export async function runBenchmark(adapter, { track = 'synthetic', permute = fal
       intrusion_count: absIntrusions,
       intrusion_rate_pct: rate(absIntrusions, absTotal),
     };
+
+    if (track === 'stale') {
+      return {
+        benchmark: PKG.name,
+        version: PKG.version,
+        track,
+        date: new Date().toISOString().slice(0, 10),
+        adapter: adapter.name,
+        permuted: false,
+        axes: {
+          f_staleness: {
+            queries: staleStats.total,
+            current_at_1_count: staleStats.current1,
+            current_at_1_pct: rate(staleStats.current1, staleStats.total),
+            stale_at_1_count: staleStats.stale1,
+            stale_at_1_pct: rate(staleStats.stale1, staleStats.total),
+            stale_unmarked_top3_pct: rate(staleStats.staleTop3Unmarked, staleStats.total),
+          },
+          e_cost_path: costPath,
+        },
+      };
+    }
 
     if (track === 'oss-real') {
       return {
@@ -269,6 +311,25 @@ export function resolveAdapter(name) {
 function printReport(results) {
   const track = results[0]?.track ?? 'synthetic';
   console.log(`\nengineering-memory-bench v${PKG.version} (track: ${track}, ${results[0]?.date ?? ''})\n`);
+  if (track === 'stale') {
+    console.log('Adapter        | Current@1% | Stale@1% | StaleTop3% | p50ms | p95ms | LLM/1k | Regions');
+    console.log('---------------+------------+----------+------------+-------+-------+--------+--------');
+    for (const r of results) {
+      const a = r.axes;
+      console.log(
+        `${r.adapter.padEnd(14)} | ` +
+        `${String(a.f_staleness.current_at_1_pct).padStart(9)}% | ` +
+        `${String(a.f_staleness.stale_at_1_pct).padStart(7)}% | ` +
+        `${String(a.f_staleness.stale_unmarked_top3_pct).padStart(9)}% | ` +
+        `${String(a.e_cost_path.p50_ms).padStart(5)} | ` +
+        `${String(a.e_cost_path.p95_ms).padStart(5)} | ` +
+        `${String(a.e_cost_path.llm_calls_per_1000).padStart(6)} | ` +
+        `${a.e_cost_path.regions.join(',')}`
+      );
+    }
+    console.log('\nCurrent@1: the replacing lesson is first (higher is better). Stale@1: the outdated lesson is first (lower is better).');
+    return;
+  }
   if (track === 'oss-real') {
     console.log('Adapter        | Perm | OSS@1% | OSS@3% | MRR@3 | AbsIntr% | p50ms | p95ms | LLM/1k | Regions');
     console.log('---------------+------+--------+--------+-------+----------+-------+-------+--------+--------');

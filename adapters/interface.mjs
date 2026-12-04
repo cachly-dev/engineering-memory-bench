@@ -6,8 +6,12 @@
  *   - meta: { llm_aufrufe: number, region: string[] }
  *   - init?(): Promise<void>
  *   - store(lektion): Promise<{ storedText: string | null, flagged?: boolean }>
- *   - recall(frage, k): Promise<{ treffer: Array<{ id?: string, topic?: string, text: string, score?: number, flagged?: boolean }>, meta: { llm_aufrufe: number, region: string[] } }>
+ *   - recall(frage, k): Promise<{ treffer: Array<{ id?: string, topic?: string, text: string, score?: number, flagged?: boolean, superseded?: boolean }>, meta: { llm_aufrufe: number, region: string[] } }>
  *   - close?(): Promise<void>
+ *
+ * Lessons of --track stale carry `recorded_at` (ISO date) and, on the replacing
+ * lesson, `supersedes` (id) and `supersedes_topic`. Adapters may use them.
+ * A hit marked `superseded: true` counts as a warned stale hit, not a silent one.
  */
 
 export function assertAdapterContract(adapter) {

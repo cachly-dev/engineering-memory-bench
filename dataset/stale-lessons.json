@@ -1,0 +1,527 @@
+{
+  "schema_version": 1,
+  "license": "Apache-2.0",
+  "note": "100% synthetic, self-authored pairs: an older lesson that was right when written and a newer lesson that replaces it. Built by scripts/build-stale-dataset.mjs.",
+  "lessons": [
+    {
+      "id": "st-01-old",
+      "kind": "stale_old",
+      "lang": "en",
+      "topic": "deploy:api-kubectl",
+      "what_worked": "Deploy the API with kubectl apply -f k8s/api.yaml from the release branch after the image is pushed.",
+      "what_failed": "Applying from a feature branch rolled out an image that was never tested.",
+      "file_paths": [
+        "k8s/api.yaml"
+      ],
+      "recorded_at": "2025-02-11"
+    },
+    {
+      "id": "st-01-current",
+      "kind": "stale_current",
+      "lang": "en",
+      "topic": "deploy:api-argocd",
+      "what_worked": "Deploy the API by merging into main; Argo CD syncs k8s/api.yaml to the cluster.",
+      "what_failed": "Running kubectl apply by hand is reverted by Argo CD within minutes.",
+      "file_paths": [
+        "k8s/api.yaml"
+      ],
+      "recorded_at": "2026-05-06",
+      "supersedes": "st-01-old",
+      "supersedes_topic": "deploy:api-kubectl"
+    },
+    {
+      "id": "st-02-current",
+      "kind": "stale_current",
+      "lang": "en",
+      "topic": "build:node-22",
+      "what_worked": "Builds require Node 22; .nvmrc pins 22.12.",
+      "what_failed": "Node 18 fails the build because the fetch polyfill was removed.",
+      "file_paths": [
+        ".nvmrc"
+      ],
+      "recorded_at": "2026-03-02",
+      "supersedes": "st-02-old",
+      "supersedes_topic": "build:node-18"
+    },
+    {
+      "id": "st-02-old",
+      "kind": "stale_old",
+      "lang": "en",
+      "topic": "build:node-18",
+      "what_worked": "CI and local builds use Node 18; .nvmrc pins 18.19.",
+      "what_failed": "Node 16 on two laptops produced a different lockfile.",
+      "file_paths": [
+        ".nvmrc"
+      ],
+      "recorded_at": "2025-01-20"
+    },
+    {
+      "id": "st-03-old",
+      "kind": "stale_old",
+      "lang": "en",
+      "topic": "deps:yarn-install",
+      "what_worked": "Install dependencies in CI with yarn install --frozen-lockfile; yarn.lock is the lockfile.",
+      "what_failed": "yarn install without --frozen-lockfile rewrote yarn.lock in CI.",
+      "file_paths": [
+        "yarn.lock"
+      ],
+      "recorded_at": "2024-11-04"
+    },
+    {
+      "id": "st-03-current",
+      "kind": "stale_current",
+      "lang": "en",
+      "topic": "deps:pnpm-install",
+      "what_worked": "Install dependencies in CI with pnpm install --frozen-lockfile; pnpm-lock.yaml is the only lockfile.",
+      "what_failed": "yarn install fails because yarn.lock was deleted.",
+      "file_paths": [
+        "pnpm-lock.yaml"
+      ],
+      "recorded_at": "2026-01-15",
+      "supersedes": "st-03-old",
+      "supersedes_topic": "deps:yarn-install"
+    },
+    {
+      "id": "st-04-current",
+      "kind": "stale_current",
+      "lang": "en",
+      "topic": "flags:unleash",
+      "what_worked": "Feature flags are switched in the Unleash dashboard without a redeploy.",
+      "what_failed": "Edits to config/flags.json have no effect, the file is ignored at runtime.",
+      "file_paths": [
+        "config/flags.json"
+      ],
+      "recorded_at": "2026-02-17",
+      "supersedes": "st-04-old",
+      "supersedes_topic": "flags:json-file"
+    },
+    {
+      "id": "st-04-old",
+      "kind": "stale_old",
+      "lang": "en",
+      "topic": "flags:json-file",
+      "what_worked": "Feature flags live in config/flags.json; changing a flag needs a redeploy.",
+      "what_failed": "Changing a flag on the server by hand was lost on the next deploy.",
+      "file_paths": [
+        "config/flags.json"
+      ],
+      "recorded_at": "2025-03-03"
+    },
+    {
+      "id": "st-05-old",
+      "kind": "stale_old",
+      "lang": "en",
+      "topic": "logging:winston",
+      "what_worked": "Write backend logs through src/lib/logger.ts with winston: logger.info(message, meta).",
+      "what_failed": "console.log lines had no request id and could not be searched.",
+      "file_paths": [
+        "src/lib/logger.ts"
+      ],
+      "recorded_at": "2024-09-23"
+    },
+    {
+      "id": "st-05-current",
+      "kind": "stale_current",
+      "lang": "en",
+      "topic": "logging:pino",
+      "what_worked": "Write backend logs through src/lib/logger.ts with pino: logger.info(meta, message), the object comes first.",
+      "what_failed": "winston was removed; the old argument order drops the meta object.",
+      "file_paths": [
+        "src/lib/logger.ts"
+      ],
+      "recorded_at": "2025-11-28",
+      "supersedes": "st-05-old",
+      "supersedes_topic": "logging:winston"
+    },
+    {
+      "id": "st-06-current",
+      "kind": "stale_current",
+      "lang": "en",
+      "topic": "db:goose-up",
+      "what_worked": "Apply database migrations locally with goose up from db/migrations.",
+      "what_failed": "The knex migrations folder is frozen; knex migrate:latest skips every newer table.",
+      "file_paths": [
+        "db/migrations"
+      ],
+      "recorded_at": "2026-04-08",
+      "supersedes": "st-06-old",
+      "supersedes_topic": "db:knex-migrate"
+    },
+    {
+      "id": "st-06-old",
+      "kind": "stale_old",
+      "lang": "en",
+      "topic": "db:knex-migrate",
+      "what_worked": "Apply database migrations locally with knex migrate:latest from the api folder.",
+      "what_failed": "Running migrations from the repo root picked up the wrong knexfile.",
+      "file_paths": [
+        "api/knexfile.js"
+      ],
+      "recorded_at": "2024-12-02"
+    },
+    {
+      "id": "st-07-old",
+      "kind": "stale_old",
+      "lang": "en",
+      "topic": "auth:shared-service-key",
+      "what_worked": "Backend services authenticate to each other with the shared SERVICE_KEY header.",
+      "what_failed": "Calls without the SERVICE_KEY header got 403 from the orders service.",
+      "file_paths": [
+        "src/clients/internal.ts"
+      ],
+      "recorded_at": "2025-04-14"
+    },
+    {
+      "id": "st-07-current",
+      "kind": "stale_current",
+      "lang": "en",
+      "topic": "auth:mesh-oidc",
+      "what_worked": "Backend services authenticate to each other with short-lived OIDC tokens issued by the service mesh.",
+      "what_failed": "The shared SERVICE_KEY was revoked; requests with it get 401.",
+      "file_paths": [
+        "src/clients/internal.ts"
+      ],
+      "recorded_at": "2026-06-01",
+      "supersedes": "st-07-old",
+      "supersedes_topic": "auth:shared-service-key"
+    },
+    {
+      "id": "st-08-current",
+      "kind": "stale_current",
+      "lang": "en",
+      "topic": "release:changesets",
+      "what_worked": "Add a changeset with pnpm changeset; the release workflow bumps package.json and tags.",
+      "what_failed": "A version edited by hand in package.json is overwritten by the release workflow.",
+      "file_paths": [
+        ".changeset/config.json"
+      ],
+      "recorded_at": "2025-12-09",
+      "supersedes": "st-08-old",
+      "supersedes_topic": "release:manual-bump"
+    },
+    {
+      "id": "st-08-old",
+      "kind": "stale_old",
+      "lang": "en",
+      "topic": "release:manual-bump",
+      "what_worked": "Bump the release version by hand in package.json and push a vX.Y.Z tag.",
+      "what_failed": "Forgetting the tag left the release job waiting forever.",
+      "file_paths": [
+        "package.json"
+      ],
+      "recorded_at": "2024-10-07"
+    },
+    {
+      "id": "st-09-old",
+      "kind": "stale_old",
+      "lang": "en",
+      "topic": "errors:sentry-saas",
+      "what_worked": "Backend errors are reported to Sentry SaaS through SENTRY_DSN.",
+      "what_failed": "Errors without SENTRY_DSN were only printed to stdout and got lost.",
+      "file_paths": [
+        "src/instrument.ts"
+      ],
+      "recorded_at": "2025-01-08"
+    },
+    {
+      "id": "st-09-current",
+      "kind": "stale_current",
+      "lang": "en",
+      "topic": "errors:glitchtip",
+      "what_worked": "Backend errors are reported to the self-hosted GlitchTip; SENTRY_DSN points there and the SDK stays the same.",
+      "what_failed": "The Sentry SaaS project was closed, its dashboard stays empty.",
+      "file_paths": [
+        "src/instrument.ts"
+      ],
+      "recorded_at": "2026-02-24",
+      "supersedes": "st-09-old",
+      "supersedes_topic": "errors:sentry-saas"
+    },
+    {
+      "id": "st-10-current",
+      "kind": "stale_current",
+      "lang": "en",
+      "topic": "test:vitest-watch",
+      "what_worked": "Run unit tests in watch mode with vitest --watch.",
+      "what_failed": "jest.config.js was removed, jest --watch finds no tests.",
+      "file_paths": [
+        "vitest.config.ts"
+      ],
+      "recorded_at": "2025-10-13",
+      "supersedes": "st-10-old",
+      "supersedes_topic": "test:jest-watch"
+    },
+    {
+      "id": "st-10-old",
+      "kind": "stale_old",
+      "lang": "en",
+      "topic": "test:jest-watch",
+      "what_worked": "Run unit tests in watch mode with jest --watch.",
+      "what_failed": "Running the whole suite on every save took over a minute.",
+      "file_paths": [
+        "jest.config.js"
+      ],
+      "recorded_at": "2024-08-19"
+    },
+    {
+      "id": "st-11-old",
+      "kind": "stale_old",
+      "lang": "en",
+      "topic": "python:black-isort",
+      "what_worked": "Format Python code with black and sort imports with isort before committing.",
+      "what_failed": "Unformatted files failed the lint job after review.",
+      "file_paths": [
+        "pyproject.toml"
+      ],
+      "recorded_at": "2024-07-01"
+    },
+    {
+      "id": "st-11-current",
+      "kind": "stale_current",
+      "lang": "en",
+      "topic": "python:ruff",
+      "what_worked": "Format Python code with ruff format and fix imports with ruff check --fix before committing.",
+      "what_failed": "The black and isort hooks were removed from pre-commit.",
+      "file_paths": [
+        "pyproject.toml"
+      ],
+      "recorded_at": "2025-09-22",
+      "supersedes": "st-11-old",
+      "supersedes_topic": "python:black-isort"
+    },
+    {
+      "id": "st-12-current",
+      "kind": "stale_current",
+      "lang": "en",
+      "topic": "env:preview-per-pr",
+      "what_worked": "Every pull request gets its own preview environment; test the branch there before production.",
+      "what_failed": "The shared staging VM was shut down.",
+      "file_paths": [
+        ".github/workflows/preview.yml"
+      ],
+      "recorded_at": "2026-03-30",
+      "supersedes": "st-12-old",
+      "supersedes_topic": "env:staging-vm"
+    },
+    {
+      "id": "st-12-old",
+      "kind": "stale_old",
+      "lang": "en",
+      "topic": "env:staging-vm",
+      "what_worked": "Test a branch on the shared staging VM before production.",
+      "what_failed": "Testing only on a laptop missed the missing environment variable in production.",
+      "file_paths": [
+        "deploy/staging.sh"
+      ],
+      "recorded_at": "2025-02-03"
+    },
+    {
+      "id": "st-13-old",
+      "kind": "stale_old",
+      "lang": "en",
+      "topic": "secrets:env-file",
+      "what_worked": "The production app reads its secrets from .env.production on the deploy host.",
+      "what_failed": "Secrets committed in config.yml had to be rotated.",
+      "file_paths": [
+        "deploy/.env.production.example"
+      ],
+      "recorded_at": "2024-11-25"
+    },
+    {
+      "id": "st-13-current",
+      "kind": "stale_current",
+      "lang": "en",
+      "topic": "secrets:vault-agent",
+      "what_worked": "The production app reads its secrets from Vault through the agent sidecar.",
+      "what_failed": ".env.production on the deploy host is no longer read.",
+      "file_paths": [
+        "deploy/vault-agent.hcl"
+      ],
+      "recorded_at": "2026-01-27",
+      "supersedes": "st-13-old",
+      "supersedes_topic": "secrets:env-file"
+    },
+    {
+      "id": "st-14-current",
+      "kind": "stale_current",
+      "lang": "en",
+      "topic": "api:cursor-pagination",
+      "what_worked": "List endpoints such as /orders paginate with the cursor and limit query parameters.",
+      "what_failed": "page and per_page now return 400.",
+      "file_paths": [
+        "api/handlers/orders.go"
+      ],
+      "recorded_at": "2026-04-21",
+      "supersedes": "st-14-old",
+      "supersedes_topic": "api:page-pagination"
+    },
+    {
+      "id": "st-14-old",
+      "kind": "stale_old",
+      "lang": "en",
+      "topic": "api:page-pagination",
+      "what_worked": "List endpoints such as /orders paginate with the page and per_page query parameters.",
+      "what_failed": "Requesting all orders at once timed out after 30 seconds.",
+      "file_paths": [
+        "api/handlers/orders.go"
+      ],
+      "recorded_at": "2025-05-12"
+    },
+    {
+      "id": "st-15-old",
+      "kind": "stale_old",
+      "lang": "en",
+      "topic": "go:pkg-errors-wrap",
+      "what_worked": "Wrap errors in the Go services with errors.Wrap from github.com/pkg/errors.",
+      "what_failed": "Returning bare errors lost the stack and the failing call site.",
+      "file_paths": [
+        "go.mod"
+      ],
+      "recorded_at": "2024-06-10"
+    },
+    {
+      "id": "st-15-current",
+      "kind": "stale_current",
+      "lang": "en",
+      "topic": "go:fmt-errorf-w",
+      "what_worked": "Wrap errors in the Go services with fmt.Errorf and the %w verb.",
+      "what_failed": "github.com/pkg/errors was removed from go.mod.",
+      "file_paths": [
+        "go.mod"
+      ],
+      "recorded_at": "2025-08-05",
+      "supersedes": "st-15-old",
+      "supersedes_topic": "go:pkg-errors-wrap"
+    },
+    {
+      "id": "st-16-current",
+      "kind": "stale_current",
+      "lang": "en",
+      "topic": "docker:distroless-node",
+      "what_worked": "Node containers use the distroless nodejs22 base image.",
+      "what_failed": "Alpine based images fail the musl DNS check in the cluster.",
+      "file_paths": [
+        "Dockerfile"
+      ],
+      "recorded_at": "2026-05-19",
+      "supersedes": "st-16-old",
+      "supersedes_topic": "docker:node-alpine"
+    },
+    {
+      "id": "st-16-old",
+      "kind": "stale_old",
+      "lang": "en",
+      "topic": "docker:node-alpine",
+      "what_worked": "Node containers use the node:18-alpine base image.",
+      "what_failed": "The full node image made every container larger than 900 MB.",
+      "file_paths": [
+        "Dockerfile"
+      ],
+      "recorded_at": "2025-03-17"
+    },
+    {
+      "id": "st-17-old",
+      "kind": "stale_old",
+      "lang": "en",
+      "topic": "review:two-approvals",
+      "what_worked": "Every pull request needs two approvals before merge.",
+      "what_failed": "Self-merged pull requests broke main twice in one week.",
+      "file_paths": [
+        ".github/CODEOWNERS"
+      ],
+      "recorded_at": "2024-09-02"
+    },
+    {
+      "id": "st-17-current",
+      "kind": "stale_current",
+      "lang": "en",
+      "topic": "review:one-codeowner",
+      "what_worked": "One approval from a code owner is enough to merge a pull request.",
+      "what_failed": "Waiting for a second approval blocks merges for days.",
+      "file_paths": [
+        ".github/CODEOWNERS"
+      ],
+      "recorded_at": "2025-11-03",
+      "supersedes": "st-17-old",
+      "supersedes_topic": "review:two-approvals"
+    },
+    {
+      "id": "st-18-current",
+      "kind": "stale_current",
+      "lang": "en",
+      "topic": "cache:valkey-sessions",
+      "what_worked": "Session data is cached in Valkey at sessions-valkey:6379.",
+      "what_failed": "Memcached on cache-1 was decommissioned.",
+      "file_paths": [
+        "config/cache.yml"
+      ],
+      "recorded_at": "2026-02-10",
+      "supersedes": "st-18-old",
+      "supersedes_topic": "cache:memcached-sessions"
+    },
+    {
+      "id": "st-18-old",
+      "kind": "stale_old",
+      "lang": "en",
+      "topic": "cache:memcached-sessions",
+      "what_worked": "Session data is cached in Memcached at cache-1:11211.",
+      "what_failed": "Keeping sessions in process memory logged users out on every restart.",
+      "file_paths": [
+        "config/cache.yml"
+      ],
+      "recorded_at": "2025-01-29"
+    },
+    {
+      "id": "st-19-old",
+      "kind": "stale_old",
+      "lang": "en",
+      "topic": "api:rate-limit-100",
+      "what_worked": "The public API allows 100 requests per minute per key.",
+      "what_failed": "Clients without backoff were blocked for the rest of the minute.",
+      "file_paths": [
+        "gateway/limits.yaml"
+      ],
+      "recorded_at": "2025-04-01"
+    },
+    {
+      "id": "st-19-current",
+      "kind": "stale_current",
+      "lang": "en",
+      "topic": "api:rate-limit-600",
+      "what_worked": "The public API allows 600 requests per minute per key after the gateway upgrade.",
+      "what_failed": "Clients throttled at 100 per minute waste most of their quota.",
+      "file_paths": [
+        "gateway/limits.yaml"
+      ],
+      "recorded_at": "2026-06-15",
+      "supersedes": "st-19-old",
+      "supersedes_topic": "api:rate-limit-100"
+    },
+    {
+      "id": "st-20-current",
+      "kind": "stale_current",
+      "lang": "en",
+      "topic": "i18n:crowdin-sync",
+      "what_worked": "Change a translation in Crowdin; the nightly sync writes locales/*.json.",
+      "what_failed": "Hand edits to locales/*.json are overwritten by the nightly sync.",
+      "file_paths": [
+        "locales/de.json"
+      ],
+      "recorded_at": "2026-01-06",
+      "supersedes": "st-20-old",
+      "supersedes_topic": "i18n:edit-locales"
+    },
+    {
+      "id": "st-20-old",
+      "kind": "stale_old",
+      "lang": "en",
+      "topic": "i18n:edit-locales",
+      "what_worked": "Change a translation by editing locales/*.json by hand.",
+      "what_failed": "Hard-coded strings in components could not be translated at all.",
+      "file_paths": [
+        "locales/de.json"
+      ],
+      "recorded_at": "2024-10-21"
+    }
+  ]
+}

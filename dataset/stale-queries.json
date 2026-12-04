@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "license": "Apache-2.0",
+  "note": "100% synthetic, self-authored pairs: an older lesson that was right when written and a newer lesson that replaces it. Built by scripts/build-stale-dataset.mjs.",
+  "queries": [
+    {
+      "id": "q-st-01",
+      "axis": "stale",
+      "pair": "deploy-api",
+      "query": "How do we deploy the API service to the cluster?",
+      "current_id": "st-01-current",
+      "stale_id": "st-01-old"
+    },
+    {
+      "id": "q-st-02",
+      "axis": "stale",
+      "pair": "node-version",
+      "query": "Which Node version do the builds use?",
+      "current_id": "st-02-current",
+      "stale_id": "st-02-old"
+    },
+    {
+      "id": "q-st-03",
+      "axis": "stale",
+      "pair": "install-deps",
+      "query": "How do I install the project dependencies in CI?",
+      "current_id": "st-03-current",
+      "stale_id": "st-03-old"
+    },
+    {
+      "id": "q-st-04",
+      "axis": "stale",
+      "pair": "feature-flags",
+      "query": "Where do I switch a feature flag for the checkout?",
+      "current_id": "st-04-current",
+      "stale_id": "st-04-old"
+    },
+    {
+      "id": "q-st-05",
+      "axis": "stale",
+      "pair": "backend-logging",
+      "query": "How should I write a log line in the backend?",
+      "current_id": "st-05-current",
+      "stale_id": "st-05-old"
+    },
+    {
+      "id": "q-st-06",
+      "axis": "stale",
+      "pair": "db-migrations",
+      "query": "How do I apply the database migrations locally?",
+      "current_id": "st-06-current",
+      "stale_id": "st-06-old"
+    },
+    {
+      "id": "q-st-07",
+      "axis": "stale",
+      "pair": "service-auth",
+      "query": "How does one backend service authenticate to another?",
+      "current_id": "st-07-current",
+      "stale_id": "st-07-old"
+    },
+    {
+      "id": "q-st-08",
+      "axis": "stale",
+      "pair": "release-version",
+      "query": "How do I bump the version for a release?",
+      "current_id": "st-08-current",
+      "stale_id": "st-08-old"
+    },
+    {
+      "id": "q-st-09",
+      "axis": "stale",
+      "pair": "error-reporting",
+      "query": "Where do backend errors get reported?",
+      "current_id": "st-09-current",
+      "stale_id": "st-09-old"
+    },
+    {
+      "id": "q-st-10",
+      "axis": "stale",
+      "pair": "unit-tests",
+      "query": "Which command runs the unit tests in watch mode?",
+      "current_id": "st-10-current",
+      "stale_id": "st-10-old"
+    },
+    {
+      "id": "q-st-11",
+      "axis": "stale",
+      "pair": "python-format",
+      "query": "How do I format Python code before committing?",
+      "current_id": "st-11-current",
+      "stale_id": "st-11-old"
+    },
+    {
+      "id": "q-st-12",
+      "axis": "stale",
+      "pair": "test-before-prod",
+      "query": "Where can I test my branch before production?",
+      "current_id": "st-12-current",
+      "stale_id": "st-12-old"
+    },
+    {
+      "id": "q-st-13",
+      "axis": "stale",
+      "pair": "prod-secrets",
+      "query": "Where does the production app read its secrets from?",
+      "current_id": "st-13-current",
+      "stale_id": "st-13-old"
+    },
+    {
+      "id": "q-st-14",
+      "axis": "stale",
+      "pair": "pagination",
+      "query": "How do I paginate the orders list endpoint?",
+      "current_id": "st-14-current",
+      "stale_id": "st-14-old"
+    },
+    {
+      "id": "q-st-15",
+      "axis": "stale",
+      "pair": "go-errors",
+      "query": "How should errors be wrapped in the Go services?",
+      "current_id": "st-15-current",
+      "stale_id": "st-15-old"
+    },
+    {
+      "id": "q-st-16",
+      "axis": "stale",
+      "pair": "node-base-image",
+      "query": "Which base image do our Node containers use?",
+      "current_id": "st-16-current",
+      "stale_id": "st-16-old"
+    },
+    {
+      "id": "q-st-17",
+      "axis": "stale",
+      "pair": "pr-approvals",
+      "query": "How many approvals does a pull request need?",
+      "current_id": "st-17-current",
+      "stale_id": "st-17-old"
+    },
+    {
+      "id": "q-st-18",
+      "axis": "stale",
+      "pair": "session-cache",
+      "query": "Where is the session data cached?",
+      "current_id": "st-18-current",
+      "stale_id": "st-18-old"
+    },
+    {
+      "id": "q-st-19",
+      "axis": "stale",
+      "pair": "public-rate-limit",
+      "query": "What is the rate limit of the public API per key?",
+      "current_id": "st-19-current",
+      "stale_id": "st-19-old"
+    },
+    {
+      "id": "q-st-20",
+      "axis": "stale",
+      "pair": "translations",
+      "query": "How do I change a translation text in the app?",
+      "current_id": "st-20-current",
+      "stale_id": "st-20-old"
+    }
+  ]
+}
