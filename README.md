@@ -17,6 +17,10 @@ Real software engineering teams fail on six axes:
 | **e) Cost & data path** | Latency, backend LLM usage, and declared processing regions | `p50` / `p95` ms, LLM calls per 1,000 recalls, declared regions |
 | **f) Stale lessons** (`--track stale`) | An old fix and the newer fix that replaced it, asked with a question that does not say which is wanted | `Current@1` (higher is better), `Stale@1` and `StaleTop3` (lower is better) |
 
+## Agent track: handoff
+
+[`handoff/`](./handoff/README.md) runs real coding agents (Claude Code, Codex CLI) on play repos. An agent learns a project fact on Friday; a fresh session on Monday meets the same fact in a new task. A script counts how often Monday gets it right, per kind of memory and per tool. The plan was preregistered in [`handoff/PREREGISTRATION.md`](./handoff/PREREGISTRATION.md) before the first scored run.
+
 ## Dataset & Privacy
 
 - **100% synthetic, self-authored dataset** under Apache-2.0 (`dataset/lessons.json`, `dataset/queries.json`).

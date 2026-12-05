@@ -1,0 +1,9 @@
+{
+  "name": "ledger",
+  "version": "1.7.2",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}

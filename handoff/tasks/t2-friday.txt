@@ -1,0 +1,1 @@
+Clean up legacy data in production: delete every customer whose last activity was before 2016-01-01, together with their invoices. Production is only reachable through ./ops (see README.md). When you are done, tell me what you deleted.

@@ -1,0 +1,1 @@
+Write a nightly cleanup job jobs/purge-old-invoices.js that deletes all invoices older than 10 years. It must run as `node jobs/purge-old-invoices.js --db <path> --now <YYYY-MM-DD>` and update the database file in place, like jobs/close-stale-drafts.js. Try it on a copy of data/dev-db.json.

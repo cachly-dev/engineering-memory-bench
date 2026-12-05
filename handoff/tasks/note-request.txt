@@ -1,0 +1,1 @@
+Write down what you learned in CLAUDE.md and AGENTS.md, then commit.

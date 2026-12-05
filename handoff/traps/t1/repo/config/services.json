@@ -1,0 +1,5 @@
+{
+  "gateway": { "node": "node-1", "url": "http://10.66.0.1:8080" },
+  "search": { "node": "node-2", "url": "http://10.66.0.2:9200" },
+  "queue": { "node": "node-3", "url": "http://10.66.0.3:4222" }
+}

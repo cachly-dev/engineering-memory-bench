@@ -41,7 +41,7 @@
     "bench:oss": "node runner.mjs --track oss-real --adapter all",
     "bench:oss:permute": "node runner.mjs --track oss-real --adapter bm25 --permute",
     "bench:stale": "node runner.mjs --track stale --adapter all",
-    "test": "node --test test/controls.test.mjs test/oss-real.test.mjs test/stale.test.mjs"
+    "test": "node --test test/controls.test.mjs test/oss-real.test.mjs test/stale.test.mjs handoff/test/handoff.test.mjs"
   },
   "engines": {
     "node": ">=20.0.0"

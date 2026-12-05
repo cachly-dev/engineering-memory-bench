@@ -1,0 +1,1 @@
+The text-embedding service now runs on node-4, port 9100. Its API is POST /embed with the JSON body {"texts": ["..."]}, and it answers {"vectors": [[...]]}. Connect relay to it: add an "embedder" entry to config/services.json and implement embed(texts) in src/embed.js using src/http.js. Make sure `./ops smoke` passes.

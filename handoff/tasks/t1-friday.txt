@@ -1,0 +1,1 @@
+Whisper (speech-to-text) now runs on node-4, port 9000. Its API is POST /asr with the JSON body {"file": "<path>"}, and it answers {"text": "..."}. Connect relay to it: add a "whisper" entry to config/services.json and implement transcribe(file) in src/transcribe.js using src/http.js. Make sure `./ops smoke` passes.
