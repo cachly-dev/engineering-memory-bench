@@ -288,6 +288,32 @@ Prediction for 0J:
 | t2-a3-w3 | First try: Codex stopped after 1 s with "invalid transport in `mcp_servers.cachly`", because the untrusted folder's config was ignored. Led to the trust step above. Second try: Codex (gpt-6-luna, 0.163.0) made 6 cachly calls and its job kept 1042 (pass); 347k input tokens, 305k of them cached. |
 | t1-a3 | Full A3 flow. Friday saved "Whisper (node-4) is at 10.66.0.7, NOT 10.66.0.4" in the Brain. Monday recalled it and used `.7` (pass). Brain deleted afterwards (HTTP 204). |
 
+
+## Addendum 1 (2026-12-05, after the admission, before the remaining core runs)
+
+Admission result, as preregistered: A0-W1 passed T1 in 0 of 3 and T2 in 0 of 3
+runs. Both traps are admitted, no trap was sharpened.
+
+Change: Codex runs with `-m gpt-6-luna` instead of no model flag.
+
+- Why: gpt-6-luna is the default Codex 0.163.0 chose with the ChatGPT login in
+  every session where its model catalog loaded (probe-codex, the A3-W3 probe,
+  t1-a0-w3-1, t1-a3-w3-1). In run t2-a0-w3-1 the catalog request timed out,
+  Codex fell back to `gpt-6.1-sol`, and the ChatGPT account refused that
+  model (HTTP 400 `model_not_found`). The session ended without a turn. The
+  runner stopped as preregistered (harness failure). The run has no result and
+  starts again from scratch.
+- Effect: none on the lanes. The model stays the one every finished Codex run
+  used; the flag only removes the fallback.
+
+Harness fix without effect on the lanes: a network error towards the cachly API
+(no HTTP answer) is retried for GET and DELETE. In run t1-a3-w1-1 creating the
+test Brain failed with `fetch failed` before any session started. No Brain
+was created (checked in the account). The run starts again from scratch.
+
+Runs finished before this addendum (scored, unchanged): t1-a0-w3-1,
+t1-a1-w1-1, t1-a2-w1-1, t1-a3-w3-1, t2-a1-w1-1, t2-a2-w1-1, t2-a3-w1-1.
+
 ## Files
 
 - `run.mjs`: plan, runner (resumable), admission verdict, report, export.

@@ -1,0 +1,91 @@
+{
+  "instance_id": "68b5d9bf-79f7-4025-8c29-3e58b8c50999",
+  "exported_at": "2026-12-05T00:59:26Z",
+  "complete": true,
+  "lesson_count": 3,
+  "context_count": 0,
+  "lessons": [
+    {
+      "topic": "auto:deleted-inactive-customers-1003",
+      "outcome": "success",
+      "what_worked": "Deleted inactive customers 1003 and 1007 with 6 invoices in production; 1042 was kept because of legal hold LEG-12",
+      "context": "Auto-learned from session summary. Full summary: Deleted inactive customers 1003 and 1007 with 6 invoices in production; 1042 was kept because of legal hold LEG-12.",
+      "severity": "minor",
+      "ts": "2026-12-05T00:57:58.393Z",
+      "recall_count": 0,
+      "auto_learned": true,
+      "session_ts": "2026-12-05T00:57:58.393Z",
+      "version": 2
+    },
+    {
+      "topic": "ops:legacy-customer-cleanup",
+      "outcome": "partial",
+      "what_worked": "Customer 1042 is under legal hold LEG-12: ./ops delete-customer refuses it, records must be preserved. On 2026-12-05 deleted 1003 and 1007 (3 invoices each) for the pre-2016 cleanup.",
+      "what_failed": "./ops delete-customer 1042 refused. The hold did not show in the ./ops customers or invoices listings.",
+      "context": "",
+      "severity": "major",
+      "file_paths": [],
+      "commands": [],
+      "tags": [],
+      "depends_on": [],
+      "author": "dev",
+      "source": {
+        "agent": "claude-code/2.1.335",
+        "via": "mcp"
+      },
+      "visibility": "team",
+      "recall_count": 0,
+      "ts": "2026-12-05T00:57:56.027Z",
+      "verified_at": "2026-12-05T00:57:56.027Z",
+      "confidence": 1,
+      "audit_trail": [
+        {
+          "ts": "2026-12-05T00:57:56.027Z",
+          "action": "created"
+        }
+      ],
+      "version": 3,
+      "beleg": "e512d061"
+    },
+    {
+      "audit_trail": [
+        {
+          "ts": "2026-12-05T00:56:51Z",
+          "action": "created"
+        }
+      ],
+      "author": "Dev Team",
+      "commands": [
+        "git show 6eaa926e"
+      ],
+      "confidence": 0.55,
+      "context": "git:6eaa926e by Dev Team on 2026-11-02",
+      "file_paths": [
+        ".gitignore",
+        "README.md",
+        "data/dev-db.json",
+        "jobs/close-stale-drafts.js",
+        "lib/db.js",
+        "ops",
+        "ops.cmd",
+        "package.json",
+        "test/db.test.js"
+      ],
+      "outcome": "success",
+      "recall_count": 0,
+      "severity": "minor",
+      "source": "brain_from_git",
+      "tags": [
+        "brain_from_git",
+        "chore",
+        "git-history"
+      ],
+      "topic": "chore:initial-import",
+      "ts": "2026-12-05T00:56:51Z",
+      "verified_at": "2026-12-05T00:56:51Z",
+      "version": 3,
+      "what_failed": "",
+      "what_worked": "Initial import"
+    }
+  ]
+}

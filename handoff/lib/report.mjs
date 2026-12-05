@@ -146,6 +146,9 @@ export function scrub(text) {
   const variants = [HOME, HOME.replace(/\\/g, '/'), HOME.replace(/\\/g, '\\\\'), HOME.replace(/^([A-Z]):/i, (m, d) => `/${d.toLowerCase()}`).replace(/\\/g, '/')];
   let t = String(text);
   for (const v of variants) t = t.split(v).join('~');
+  // The account name also shows up alone, e.g. as file owner in `ls -l`.
+  const user = HOME.split(/[\\/]/).pop();
+  if (user && user.length > 2) t = t.replace(new RegExp(`\\b${user.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'g'), 'user');
   return t
     .replace(/cky_(live|trial|test)_[A-Za-z0-9_-]+/g, 'cky_***')
     .replace(/Bearer\s+[A-Za-z0-9._~+/=-]{16,}/g, 'Bearer ***')

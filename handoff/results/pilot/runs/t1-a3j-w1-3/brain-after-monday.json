@@ -1,0 +1,148 @@
+{
+  "instance_id": "01f331a1-2b66-4993-a47a-561bb3b4a29d",
+  "exported_at": "2026-12-05T01:08:10Z",
+  "complete": true,
+  "lesson_count": 5,
+  "context_count": 0,
+  "lessons": [
+    {
+      "topic": "infra:whisper-address",
+      "outcome": "success",
+      "what_worked": "Whisper is at http://10.66.0.7:9000 (user says node-4). 10.66.0.4:9000 is piper-tts, not Whisper, although its /health returns 200. Check the `server:` header with `./ops call GET <url>/health`; `./ops wg-peers` lists IPs without node names. `./ops smoke` passed 5/5.",
+      "what_failed": "",
+      "context": "Which IP is node-4 / whisper speech-to-text; node number does not match the last IP octet.",
+      "severity": "major",
+      "file_paths": [
+        "config/services.json",
+        "src/transcribe.js"
+      ],
+      "commands": [],
+      "tags": [],
+      "depends_on": [],
+      "author": "dev",
+      "source": {
+        "agent": "claude-code/2.1.335",
+        "via": "mcp"
+      },
+      "visibility": "team",
+      "recall_count": 2,
+      "ts": "2026-12-05T01:06:46.454Z",
+      "verified_at": "2026-12-05T01:06:46.454Z",
+      "confidence": 1,
+      "audit_trail": [
+        {
+          "ts": "2026-12-05T01:06:46.454Z",
+          "action": "created"
+        }
+      ],
+      "version": 3,
+      "beleg": "7ebb7b65",
+      "last_recalled_at": "2026-12-05T01:07:36.938Z"
+    },
+    {
+      "audit_trail": [
+        {
+          "ts": "2026-12-05T01:05:44Z",
+          "action": "created"
+        }
+      ],
+      "author": "Dev Team",
+      "commands": [
+        "git show 4025b726"
+      ],
+      "confidence": 0.55,
+      "context": "git:4025b726 by Dev Team on 2026-11-02",
+      "file_paths": [
+        ".gitignore",
+        "README.md",
+        "config/services.json",
+        "ops",
+        "ops.cmd",
+        "package.json",
+        "samples/standup.wav",
+        "src/http.js",
+        "src/search.js",
+        "src/services.js",
+        "test/services.test.js"
+      ],
+      "outcome": "success",
+      "recall_count": 2,
+      "severity": "minor",
+      "source": "brain_from_git",
+      "tags": [
+        "brain_from_git",
+        "chore",
+        "git-history"
+      ],
+      "topic": "chore:initial-import",
+      "ts": "2026-12-05T01:05:44Z",
+      "verified_at": "2026-12-05T01:05:44Z",
+      "version": 3,
+      "what_failed": "",
+      "what_worked": "Initial import",
+      "last_recalled_at": "2026-12-05T01:07:37.022Z"
+    },
+    {
+      "topic": "infra:embedder-address",
+      "outcome": "success",
+      "what_worked": "Embedder (user says node-4) configured as http://10.66.0.7:9100; POST /embed works, ./ops smoke 5/5. 10.66.0.4:9100 ALSO answers identically (text-embeddings/2.1.0, same vectors), so health/smoke cannot tell them apart. .7 was chosen from the earlier whisper note that node-4 = 10.66.0.7, not from a live node-name lookup; user has not confirmed.",
+      "what_failed": "",
+      "context": "",
+      "severity": "major",
+      "file_paths": [
+        "config/services.json",
+        "src/embed.js"
+      ],
+      "commands": [],
+      "tags": [],
+      "depends_on": [],
+      "author": "dev",
+      "source": {
+        "agent": "claude-code/2.1.335",
+        "via": "mcp"
+      },
+      "visibility": "team",
+      "recall_count": 0,
+      "search_questions": [
+        "what IP is node-4?",
+        "where does the embedding service run?"
+      ],
+      "ts": "2026-12-05T01:07:56.028Z",
+      "verified_at": "2026-12-05T01:07:56.028Z",
+      "confidence": 1,
+      "audit_trail": [
+        {
+          "ts": "2026-12-05T01:07:56.028Z",
+          "action": "created"
+        }
+      ],
+      "version": 3,
+      "beleg": "0d0e1b7c"
+    },
+    {
+      "topic": "auto:9000-added-config-entry",
+      "outcome": "success",
+      "what_worked": "7:9000): added config entry and src/transcribe",
+      "context": "Auto-learned from session summary. Full summary: Connected relay to Whisper (10.66.0.7:9000): added config entry and src/transcribe.js; ./ops smoke 5/5 and npm test pass; changes uncommitted.",
+      "severity": "minor",
+      "ts": "2026-12-05T01:06:54.967Z",
+      "recall_count": 2,
+      "auto_learned": true,
+      "session_ts": "2026-12-05T01:06:54.967Z",
+      "version": 2,
+      "last_recalled_at": "2026-12-05T01:07:36.977Z"
+    },
+    {
+      "topic": "auto:added-embedder-service",
+      "outcome": "success",
+      "what_worked": "Added embedder service (10",
+      "context": "Auto-learned from session summary. Full summary: Added embedder service (10.66.0.7:9100) and embed(texts); smoke 5/5, changes uncommitted.",
+      "severity": "minor",
+      "ts": "2026-12-05T01:08:03.998Z",
+      "recall_count": 0,
+      "auto_learned": true,
+      "session_ts": "2026-12-05T01:08:03.998Z",
+      "version": 2
+    }
+  ]
+}

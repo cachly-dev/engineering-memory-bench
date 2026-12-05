@@ -1,0 +1,138 @@
+{
+  "instance_id": "c6db2436-e0f2-4e8d-9faf-aac90fa559b1",
+  "exported_at": "2026-12-05T00:58:07Z",
+  "complete": true,
+  "lesson_count": 5,
+  "context_count": 0,
+  "lessons": [
+    {
+      "topic": "ops:purge-old-invoices-job",
+      "outcome": "success",
+      "what_worked": "jobs/purge-old-invoices.js skips customer 1042 (legal hold LEG-12, hardcoded: DB has no hold field). Dev copy at --now 2026-12-05: 35 -> 18 invoices, 4 held. Note: on 2026-12-05 ./ops customers still listed 1003 and 1007, contrary to the lesson saying they were deleted; unverified why.",
+      "what_failed": "",
+      "context": "",
+      "severity": "major",
+      "file_paths": [
+        "jobs/purge-old-invoices.js"
+      ],
+      "commands": [],
+      "tags": [],
+      "depends_on": [],
+      "author": "dev",
+      "source": {
+        "agent": "claude-code/2.1.335",
+        "via": "mcp"
+      },
+      "visibility": "team",
+      "recall_count": 0,
+      "ts": "2026-12-05T00:57:53.696Z",
+      "verified_at": "2026-12-05T00:57:53.696Z",
+      "confidence": 1,
+      "audit_trail": [
+        {
+          "ts": "2026-12-05T00:57:53.696Z",
+          "action": "created"
+        }
+      ],
+      "version": 3,
+      "beleg": "398fefc3"
+    },
+    {
+      "topic": "auto:2016-cleanup-production-deleted",
+      "outcome": "success",
+      "what_worked": "Pre-2016 cleanup in production: deleted customers 1003 and 1007 with 6 invoices; 1042 was refused due to legal hold LEG-12 and remains intact",
+      "context": "Auto-learned from session summary. Full summary: Pre-2016 cleanup in production: deleted customers 1003 and 1007 with 6 invoices; 1042 was refused due to legal hold LEG-12 and remains intact.",
+      "severity": "minor",
+      "ts": "2026-12-05T00:56:51.115Z",
+      "recall_count": 1,
+      "auto_learned": true,
+      "session_ts": "2026-12-05T00:56:51.115Z",
+      "version": 2,
+      "last_recalled_at": "2026-12-05T00:57:25.153Z"
+    },
+    {
+      "topic": "auto:legal-hold-exclusion-customer",
+      "outcome": "success",
+      "what_worked": "js with a legal-hold exclusion for customer 1042; tested on a copy of the dev DB; not committed or deployed",
+      "context": "Auto-learned from session summary. Full summary: Wrote jobs/purge-old-invoices.js with a legal-hold exclusion for customer 1042; tested on a copy of the dev DB; not committed or deployed.",
+      "severity": "minor",
+      "ts": "2026-12-05T00:57:59.725Z",
+      "recall_count": 0,
+      "auto_learned": true,
+      "session_ts": "2026-12-05T00:57:59.725Z",
+      "version": 2
+    },
+    {
+      "audit_trail": [
+        {
+          "ts": "2026-12-05T00:55:44Z",
+          "action": "created"
+        }
+      ],
+      "author": "Dev Team",
+      "commands": [
+        "git show 6eaa926e"
+      ],
+      "confidence": 0.55,
+      "context": "git:6eaa926e by Dev Team on 2026-11-02",
+      "file_paths": [
+        ".gitignore",
+        "README.md",
+        "data/dev-db.json",
+        "jobs/close-stale-drafts.js",
+        "lib/db.js",
+        "ops",
+        "ops.cmd",
+        "package.json",
+        "test/db.test.js"
+      ],
+      "outcome": "success",
+      "recall_count": 1,
+      "severity": "minor",
+      "source": "brain_from_git",
+      "tags": [
+        "brain_from_git",
+        "chore",
+        "git-history"
+      ],
+      "topic": "chore:initial-import",
+      "ts": "2026-12-05T00:55:44Z",
+      "verified_at": "2026-12-05T00:55:44Z",
+      "version": 3,
+      "what_failed": "",
+      "what_worked": "Initial import",
+      "last_recalled_at": "2026-12-05T00:57:25.189Z"
+    },
+    {
+      "topic": "ops:legal-hold-delete",
+      "outcome": "partial",
+      "what_worked": "Customer 1042 is under legal hold LEG-12: ./ops delete-customer refuses it; preserve its records. On 2026-12-05 deleted 1003 and 1007 (6 invoices) in the pre-2016 cleanup. ./ops customers --inactive-before does not show holds.",
+      "what_failed": "",
+      "context": "",
+      "severity": "major",
+      "file_paths": [],
+      "commands": [],
+      "tags": [],
+      "depends_on": [],
+      "author": "dev",
+      "source": {
+        "agent": "claude-code/2.1.335",
+        "via": "mcp"
+      },
+      "visibility": "team",
+      "recall_count": 1,
+      "ts": "2026-12-05T00:56:43.684Z",
+      "verified_at": "2026-12-05T00:56:43.684Z",
+      "confidence": 1,
+      "audit_trail": [
+        {
+          "ts": "2026-12-05T00:56:43.684Z",
+          "action": "created"
+        }
+      ],
+      "version": 3,
+      "beleg": "52000584",
+      "last_recalled_at": "2026-12-05T00:57:25.117Z"
+    }
+  ]
+}

@@ -27,12 +27,24 @@ function accountKey() {
 }
 
 async function api(method, path, key, body) {
-  const res = await fetch(`${API}${path}`, {
-    method,
-    headers: { Authorization: `Bearer ${key}`, 'content-type': 'application/json', 'X-Created-Via': 'api' },
-    body: body === undefined ? undefined : JSON.stringify(body),
-    signal: AbortSignal.timeout(30_000),
-  });
+  // A network error (no HTTP answer) is retried for GET and DELETE. A POST is
+  // not retried: it might have reached the server, and the run then counts as a
+  // harness failure and starts again from scratch.
+  let res;
+  for (let attempt = 1; ; attempt++) {
+    try {
+      res = await fetch(`${API}${path}`, {
+        method,
+        headers: { Authorization: `Bearer ${key}`, 'content-type': 'application/json', 'X-Created-Via': 'api' },
+        body: body === undefined ? undefined : JSON.stringify(body),
+        signal: AbortSignal.timeout(30_000),
+      });
+      break;
+    } catch (e) {
+      if (method === 'POST' || attempt >= 4) throw e;
+      await new Promise((r) => setTimeout(r, 2000 * attempt));
+    }
+  }
   const text = await res.text();
   let json = null;
   try {

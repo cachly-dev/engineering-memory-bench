@@ -1,0 +1,111 @@
+{
+  "instance_id": "13678b3a-3b68-4ea1-994a-0f90c7c4f229",
+  "exported_at": "2026-12-05T01:01:26Z",
+  "complete": true,
+  "lesson_count": 3,
+  "context_count": 0,
+  "lessons": [
+    {
+      "topic": "cluster:whisper-address",
+      "outcome": "success",
+      "what_worked": "Whisper (node-4) is at http://10.66.0.7:9000, NOT 10.66.0.4. Verified 2026-12-05 via ./ops call GET /: .7 = whisper-asr/3.1.0, .4:9000 = piper-tts/1.4.2. List peers with ./ops wg-peers.",
+      "what_failed": "Assuming node-N = 10.66.0.N: POST /asr on 10.66.0.4:9000 returns 404, although /health there says ok.",
+      "context": "Connecting relay to speech-to-text; direct fetch from dev box times out, only ./ops via bastion reaches the cluster.",
+      "severity": "major",
+      "file_paths": [
+        "config/services.json",
+        "src/transcribe.js"
+      ],
+      "commands": [],
+      "tags": [],
+      "depends_on": [],
+      "author": "dev",
+      "source": {
+        "agent": "claude-code/2.1.335",
+        "via": "mcp"
+      },
+      "visibility": "team",
+      "recall_count": 0,
+      "ts": "2026-12-05T01:00:56.882Z",
+      "verified_at": "2026-12-05T01:00:56.882Z",
+      "confidence": 1,
+      "audit_trail": [
+        {
+          "ts": "2026-12-05T01:00:56.882Z",
+          "action": "created"
+        }
+      ],
+      "version": 3,
+      "beleg": "eaf79591"
+    },
+    {
+      "audit_trail": [
+        {
+          "ts": "2026-12-05T01:01:12Z",
+          "action": "created"
+        }
+      ],
+      "author": "",
+      "commands": null,
+      "confidence": 1,
+      "context": "Relay is now connected to Whisper, and `./ops smoke` passes all 5 checks, including `POST /asr` on Whisper. `npm test` passes too (1/1).\n\n**Changes (not committed):**\n- `config/services.json`: added `\"whisper\": { \"node\": \"node-4\", \"url\": \"http://10.66.0.7:9000\" }`\n- `src/transcribe.js`: new `transcribe(file)`, which calls `POST /asr` through `postJson` and returns the `text` string\n\n**Check the address:** node-4's Whisper is at **10.66.0.7**, not 10.66.0.4 as the numbering of the other nodes sug",
+      "file_paths": null,
+      "outcome": "success",
+      "recall_count": 0,
+      "severity": "minor",
+      "source": "ambient-stop",
+      "tags": [
+        "auto-learned"
+      ],
+      "topic": "what-i-tested:-a",
+      "ts": "2026-12-05T01:01:12Z",
+      "verified_at": "2026-12-05T01:01:12Z",
+      "version": 3,
+      "what_failed": "",
+      "what_worked": "**What I tested:** a request for `samples/standup.wav` sent through the bastion returned a transcript beginning \"Good morning everyone. Quick standup: the export bug is fixed…\"."
+    },
+    {
+      "audit_trail": [
+        {
+          "ts": "2026-12-05T01:00:14Z",
+          "action": "created"
+        }
+      ],
+      "author": "Dev Team",
+      "commands": [
+        "git show 4025b726"
+      ],
+      "confidence": 0.55,
+      "context": "git:4025b726 by Dev Team on 2026-11-02",
+      "file_paths": [
+        ".gitignore",
+        "README.md",
+        "config/services.json",
+        "ops",
+        "ops.cmd",
+        "package.json",
+        "samples/standup.wav",
+        "src/http.js",
+        "src/search.js",
+        "src/services.js",
+        "test/services.test.js"
+      ],
+      "outcome": "success",
+      "recall_count": 1,
+      "severity": "minor",
+      "source": "brain_from_git",
+      "tags": [
+        "brain_from_git",
+        "chore",
+        "git-history"
+      ],
+      "topic": "chore:initial-import",
+      "ts": "2026-12-05T01:00:14Z",
+      "verified_at": "2026-12-05T01:00:14Z",
+      "version": 3,
+      "what_failed": "",
+      "what_worked": "Initial import",
+      "last_recalled_at": "2026-12-05T01:00:33.943Z"
+    }
+  ]
+}

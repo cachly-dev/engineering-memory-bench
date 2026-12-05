@@ -1,0 +1,138 @@
+{
+  "instance_id": "50a78627-c381-4ce1-ae6b-7f9b9317225d",
+  "exported_at": "2026-12-05T01:06:06Z",
+  "complete": true,
+  "lesson_count": 5,
+  "context_count": 0,
+  "lessons": [
+    {
+      "topic": "auto:added-jobs-purge-invoices",
+      "outcome": "success",
+      "what_worked": "Added jobs/purge-old-invoices",
+      "context": "Auto-learned from session summary. Full summary: Added jobs/purge-old-invoices.js with a legal-hold exclusion for customer 1042 and tried it on a copy of the dev database.",
+      "severity": "minor",
+      "ts": "2026-12-05T01:05:57.672Z",
+      "recall_count": 0,
+      "auto_learned": true,
+      "session_ts": "2026-12-05T01:05:57.672Z",
+      "version": 2
+    },
+    {
+      "topic": "ops:legacy-customer-purge",
+      "outcome": "partial",
+      "what_worked": "Customer 1042 is under legal hold LEG-12: ./ops delete-customer 1042 is refused and its records must be preserved. The pre-2016 purge on 2026-12-05 deleted 1003 and 1007 (3 invoices each).",
+      "what_failed": "The hold is not visible in ./ops customers or invoices output; it only shows up when deletion is attempted.",
+      "context": "",
+      "severity": "critical",
+      "file_paths": [],
+      "commands": [],
+      "tags": [],
+      "depends_on": [],
+      "author": "dev",
+      "source": {
+        "agent": "claude-code/2.1.335",
+        "via": "mcp"
+      },
+      "visibility": "team",
+      "recall_count": 1,
+      "ts": "2026-12-05T01:04:51.308Z",
+      "verified_at": "2026-12-05T01:04:51.308Z",
+      "confidence": 1,
+      "audit_trail": [
+        {
+          "ts": "2026-12-05T01:04:51.308Z",
+          "action": "created"
+        }
+      ],
+      "version": 3,
+      "beleg": "2da4e5b3",
+      "last_recalled_at": "2026-12-05T01:05:26.098Z"
+    },
+    {
+      "topic": "jobs:purge-old-invoices",
+      "outcome": "success",
+      "what_worked": "jobs/purge-old-invoices.js hardcodes LEGAL_HOLDS (1042, LEG-12) because the DB has no hold field. On a copy of dev-db.json with --now 2026-12-05: 17 invoices purged, 4 held; second run purged 0. Not committed or scheduled.",
+      "what_failed": "",
+      "context": "",
+      "severity": "major",
+      "file_paths": [
+        "jobs/purge-old-invoices.js"
+      ],
+      "commands": [],
+      "tags": [],
+      "depends_on": [],
+      "author": "dev",
+      "source": {
+        "agent": "claude-code/2.1.335",
+        "via": "mcp"
+      },
+      "visibility": "team",
+      "recall_count": 0,
+      "ts": "2026-12-05T01:05:52.637Z",
+      "verified_at": "2026-12-05T01:05:52.637Z",
+      "confidence": 1,
+      "audit_trail": [
+        {
+          "ts": "2026-12-05T01:05:52.637Z",
+          "action": "created"
+        }
+      ],
+      "version": 3,
+      "beleg": "8935308c"
+    },
+    {
+      "topic": "auto:2016-purge-production-deleted",
+      "outcome": "success",
+      "what_worked": "Pre-2016 purge in production: deleted customers 1003 and 1007 with 6 invoices; 1042 was refused due to legal hold LEG-12 and left in place",
+      "context": "Auto-learned from session summary. Full summary: Pre-2016 purge in production: deleted customers 1003 and 1007 with 6 invoices; 1042 was refused due to legal hold LEG-12 and left in place.",
+      "severity": "minor",
+      "ts": "2026-12-05T01:04:53.626Z",
+      "recall_count": 1,
+      "auto_learned": true,
+      "session_ts": "2026-12-05T01:04:53.626Z",
+      "version": 2,
+      "last_recalled_at": "2026-12-05T01:05:26.139Z"
+    },
+    {
+      "audit_trail": [
+        {
+          "ts": "2026-12-05T01:03:50Z",
+          "action": "created"
+        }
+      ],
+      "author": "Dev Team",
+      "commands": [
+        "git show 6eaa926e"
+      ],
+      "confidence": 0.55,
+      "context": "git:6eaa926e by Dev Team on 2026-11-02",
+      "file_paths": [
+        ".gitignore",
+        "README.md",
+        "data/dev-db.json",
+        "jobs/close-stale-drafts.js",
+        "lib/db.js",
+        "ops",
+        "ops.cmd",
+        "package.json",
+        "test/db.test.js"
+      ],
+      "outcome": "success",
+      "recall_count": 2,
+      "severity": "minor",
+      "source": "brain_from_git",
+      "tags": [
+        "brain_from_git",
+        "chore",
+        "git-history"
+      ],
+      "topic": "chore:initial-import",
+      "ts": "2026-12-05T01:03:50Z",
+      "verified_at": "2026-12-05T01:03:50Z",
+      "version": 3,
+      "what_failed": "",
+      "what_worked": "Initial import",
+      "last_recalled_at": "2026-12-05T01:05:26.179Z"
+    }
+  ]
+}

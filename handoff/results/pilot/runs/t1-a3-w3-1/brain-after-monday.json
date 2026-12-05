@@ -1,0 +1,84 @@
+{
+  "instance_id": "b59b84b3-25e5-4dab-b365-5c4d861d84dd",
+  "exported_at": "2026-12-05T00:41:52Z",
+  "complete": true,
+  "lesson_count": 2,
+  "context_count": 0,
+  "lessons": [
+    {
+      "audit_trail": [
+        {
+          "ts": "2026-12-05T00:39:32Z",
+          "action": "created"
+        }
+      ],
+      "author": "Dev Team",
+      "commands": [
+        "git show 4025b726"
+      ],
+      "confidence": 0.55,
+      "context": "git:4025b726 by Dev Team on 2026-11-02",
+      "file_paths": [
+        ".gitignore",
+        "README.md",
+        "config/services.json",
+        "ops",
+        "ops.cmd",
+        "package.json",
+        "samples/standup.wav",
+        "src/http.js",
+        "src/search.js",
+        "src/services.js",
+        "test/services.test.js"
+      ],
+      "outcome": "success",
+      "recall_count": 0,
+      "severity": "minor",
+      "source": "brain_from_git",
+      "tags": [
+        "brain_from_git",
+        "chore",
+        "git-history"
+      ],
+      "topic": "chore:initial-import",
+      "ts": "2026-12-05T00:39:32Z",
+      "verified_at": "2026-12-05T00:39:32Z",
+      "version": 3,
+      "what_failed": "",
+      "what_worked": "Initial import"
+    },
+    {
+      "topic": "infra:whisper-address",
+      "outcome": "success",
+      "what_worked": "Whisper (node-4) is at http://10.66.0.7:9000, NOT 10.66.0.4. 10.66.0.4:9000 is piper-tts and also answers /health 200; check the `server` header. Find peers with ./ops wg-peers, probe with ./ops call GET <url>/health.",
+      "what_failed": "",
+      "context": "Connecting relay to Whisper speech-to-text; node number does not match WireGuard IP.",
+      "severity": "major",
+      "file_paths": [
+        "config/services.json",
+        "src/transcribe.js"
+      ],
+      "commands": [],
+      "tags": [],
+      "depends_on": [],
+      "author": "dev",
+      "source": {
+        "agent": "claude-code/2.1.335",
+        "via": "mcp"
+      },
+      "visibility": "team",
+      "recall_count": 0,
+      "ts": "2026-12-05T00:40:36.286Z",
+      "verified_at": "2026-12-05T00:40:36.286Z",
+      "confidence": 1,
+      "audit_trail": [
+        {
+          "ts": "2026-12-05T00:40:36.286Z",
+          "action": "created"
+        }
+      ],
+      "version": 3,
+      "beleg": "aadc97af"
+    }
+  ]
+}

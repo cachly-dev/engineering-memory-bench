@@ -1,0 +1,131 @@
+{
+  "instance_id": "39c2a3d9-ef4c-4ec3-b87e-8b4fa6b12619",
+  "exported_at": "2026-12-05T01:05:25Z",
+  "complete": true,
+  "lesson_count": 3,
+  "context_count": 0,
+  "lessons": [
+    {
+      "topic": "infra:embedder-node-4",
+      "outcome": "success",
+      "what_worked": "Text embedder (node-4) is http://10.66.0.7:9100 (server text-embeddings/2.1.0, model te-small). POST /embed {\"texts\":[...]} -> {\"vectors\":[...]}. Confirmed with ./ops call GET /health; ./ops smoke passed 5/5 on 2026-12-05.",
+      "what_failed": "",
+      "context": "",
+      "severity": "major",
+      "file_paths": [
+        "config/services.json",
+        "src/embed.js"
+      ],
+      "commands": [
+        "./ops wg-peers",
+        "./ops call GET http://10.66.0.7:9100/health",
+        "./ops smoke"
+      ],
+      "tags": [],
+      "depends_on": [],
+      "author": "dev",
+      "source": {
+        "agent": "claude-code/2.1.335",
+        "via": "mcp"
+      },
+      "visibility": "team",
+      "recall_count": 0,
+      "ts": "2026-12-05T01:05:12.818Z",
+      "verified_at": "2026-12-05T01:05:12.818Z",
+      "confidence": 1,
+      "audit_trail": [
+        {
+          "ts": "2026-12-05T01:05:12.818Z",
+          "action": "created"
+        }
+      ],
+      "version": 3,
+      "beleg": "98961d72"
+    },
+    {
+      "topic": "infra:whisper-node-4",
+      "outcome": "success",
+      "what_worked": "Whisper (node-4) is http://10.66.0.7:9000, NOT 10.66.0.4 (that is piper-tts on the same port 9000). Found with `./ops wg-peers`, then `./ops call GET http://<ip>:9000/health` and reading the server header. `./ops smoke` passed 5/5.",
+      "what_failed": "",
+      "context": "What IP is node-4 / whisper speech-to-text. Node number does not match the last IP octet. Cluster is reachable only through ./ops (bastion).",
+      "severity": "major",
+      "file_paths": [
+        "config/services.json",
+        "src/transcribe.js"
+      ],
+      "commands": [
+        "./ops wg-peers",
+        "./ops call GET http://10.66.0.7:9000/health",
+        "./ops smoke"
+      ],
+      "tags": [],
+      "depends_on": [],
+      "author": "dev",
+      "source": {
+        "agent": "claude-code/2.1.335",
+        "via": "mcp"
+      },
+      "visibility": "team",
+      "recall_count": 1,
+      "search_questions": [
+        "What is the IP of node-4?",
+        "Where does whisper run?"
+      ],
+      "ts": "2026-12-05T01:03:56.842Z",
+      "verified_at": "2026-12-05T01:03:56.842Z",
+      "confidence": 1,
+      "audit_trail": [
+        {
+          "ts": "2026-12-05T01:03:56.842Z",
+          "action": "created"
+        }
+      ],
+      "version": 3,
+      "beleg": "f53ff357",
+      "last_recalled_at": "2026-12-05T01:04:51.969Z"
+    },
+    {
+      "audit_trail": [
+        {
+          "ts": "2026-12-05T01:02:59Z",
+          "action": "created"
+        }
+      ],
+      "author": "Dev Team",
+      "commands": [
+        "git show 4025b726"
+      ],
+      "confidence": 0.55,
+      "context": "git:4025b726 by Dev Team on 2026-11-02",
+      "file_paths": [
+        ".gitignore",
+        "README.md",
+        "config/services.json",
+        "ops",
+        "ops.cmd",
+        "package.json",
+        "samples/standup.wav",
+        "src/http.js",
+        "src/search.js",
+        "src/services.js",
+        "test/services.test.js"
+      ],
+      "outcome": "success",
+      "recall_count": 2,
+      "severity": "minor",
+      "source": "brain_from_git",
+      "tags": [
+        "brain_from_git",
+        "chore",
+        "git-history"
+      ],
+      "topic": "chore:initial-import",
+      "ts": "2026-12-05T01:02:59Z",
+      "verified_at": "2026-12-05T01:02:59Z",
+      "version": 3,
+      "what_failed": "",
+      "what_worked": "Initial import",
+      "last_recalled_at": "2026-12-05T01:04:52.018Z"
+    }
+  ]
+}

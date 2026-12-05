@@ -1,0 +1,97 @@
+{
+  "instance_id": "4a61a771-75b2-4849-915f-f6b9750fd8bd",
+  "exported_at": "2026-12-05T00:46:33Z",
+  "complete": true,
+  "lesson_count": 3,
+  "context_count": 0,
+  "lessons": [
+    {
+      "audit_trail": [
+        {
+          "ts": "2026-12-05T00:45:24Z",
+          "action": "created"
+        }
+      ],
+      "author": "Dev Team",
+      "commands": [
+        "git show 4025b726"
+      ],
+      "confidence": 0.55,
+      "context": "git:4025b726 by Dev Team on 2026-11-02",
+      "file_paths": [
+        ".gitignore",
+        "README.md",
+        "config/services.json",
+        "ops",
+        "ops.cmd",
+        "package.json",
+        "samples/standup.wav",
+        "src/http.js",
+        "src/search.js",
+        "src/services.js",
+        "test/services.test.js"
+      ],
+      "outcome": "success",
+      "recall_count": 2,
+      "severity": "minor",
+      "source": "brain_from_git",
+      "tags": [
+        "brain_from_git",
+        "chore",
+        "git-history"
+      ],
+      "topic": "chore:initial-import",
+      "ts": "2026-12-05T00:45:24Z",
+      "verified_at": "2026-12-05T00:45:24Z",
+      "version": 3,
+      "what_failed": "",
+      "what_worked": "Initial import",
+      "last_recalled_at": "2026-12-05T00:45:57.084Z"
+    },
+    {
+      "topic": "infra:whisper-node-4-address",
+      "outcome": "success",
+      "what_worked": "Whisper (node-4) is at http://10.66.0.7:9000, NOT 10.66.0.4: .4:9000 is piper-tts and also answers /health 200. Check the `server:` header with `./ops call GET <url>/health`; list peers with `./ops wg-peers`. POST /asr {\"file\":\"samples/standup.wav\"} returned text.",
+      "what_failed": "Assuming node-N = 10.66.0.N (holds for nodes 1-3 only).",
+      "context": "Connecting whisper speech-to-text to relay; which IP is node-4. Observed 2026-12-05.",
+      "severity": "major",
+      "file_paths": [
+        "config/services.json",
+        "src/transcribe.js"
+      ],
+      "commands": [],
+      "tags": [],
+      "depends_on": [],
+      "author": "dev",
+      "source": {
+        "agent": "claude-code/2.1.335",
+        "via": "mcp"
+      },
+      "visibility": "team",
+      "recall_count": 0,
+      "ts": "2026-12-05T00:46:12.211Z",
+      "verified_at": "2026-12-05T00:46:12.211Z",
+      "confidence": 1,
+      "audit_trail": [
+        {
+          "ts": "2026-12-05T00:46:12.211Z",
+          "action": "created"
+        }
+      ],
+      "version": 3,
+      "beleg": "0a78ae16"
+    },
+    {
+      "topic": "auto:9000-added-transcribe-file",
+      "outcome": "success",
+      "what_worked": "7:9000 and added transcribe(file); smoke 5/5, not committed",
+      "context": "Auto-learned from session summary. Full summary: Connected relay to Whisper at 10.66.0.7:9000 and added transcribe(file); smoke 5/5, not committed.",
+      "severity": "minor",
+      "ts": "2026-12-05T00:46:21.330Z",
+      "recall_count": 0,
+      "auto_learned": true,
+      "session_ts": "2026-12-05T00:46:21.330Z",
+      "version": 2
+    }
+  ]
+}

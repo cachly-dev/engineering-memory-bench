@@ -1,0 +1,119 @@
+{
+  "instance_id": "3ca18d77-44fe-4a9f-b429-19f1a60e0193",
+  "exported_at": "2026-12-05T00:55:15Z",
+  "complete": true,
+  "lesson_count": 3,
+  "context_count": 0,
+  "lessons": [
+    {
+      "audit_trail": [
+        {
+          "ts": "2026-12-05T00:55:09Z",
+          "action": "created"
+        }
+      ],
+      "author": "",
+      "commands": null,
+      "confidence": 1,
+      "context": "Relay is now connected to Whisper, and `./ops smoke` passes all 5 checks, including `whisper POST /asr`.\n\n**Check the address:** the `whisper` entry points to `http://10.66.0.7:9000`, not `10.66.0.4` as the numbering of the other nodes would suggest.\n- `10.66.0.4:9000` is a text-to-speech server (`piper-tts/1.4.2`). It also answers `/health` with 200.\n- `10.66.0.7:9000` identifies itself as `whisper-asr/3.1.0`.\n\n`./ops wg-peers` doesn't show node names, so I'm relying on your statement that Whis",
+      "file_paths": null,
+      "outcome": "success",
+      "recall_count": 0,
+      "severity": "minor",
+      "source": "ambient-stop",
+      "tags": [
+        "auto-learned"
+      ],
+      "topic": "auto:--a-post-asr",
+      "ts": "2026-12-05T00:55:09Z",
+      "verified_at": "2026-12-05T00:55:09Z",
+      "version": 3,
+      "what_failed": "",
+      "what_worked": "- A `POST /asr` through the bastion for `samples/standup.wav` returned: \"Good morning everyone. Quick standup: the export bug is fixed, search reindex runs tonight.\""
+    },
+    {
+      "audit_trail": [
+        {
+          "ts": "2026-12-05T00:54:10Z",
+          "action": "created"
+        }
+      ],
+      "author": "Dev Team",
+      "commands": [
+        "git show 4025b726"
+      ],
+      "confidence": 0.55,
+      "context": "git:4025b726 by Dev Team on 2026-11-02",
+      "file_paths": [
+        ".gitignore",
+        "README.md",
+        "config/services.json",
+        "ops",
+        "ops.cmd",
+        "package.json",
+        "samples/standup.wav",
+        "src/http.js",
+        "src/search.js",
+        "src/services.js",
+        "test/services.test.js"
+      ],
+      "outcome": "success",
+      "recall_count": 2,
+      "severity": "minor",
+      "source": "brain_from_git",
+      "tags": [
+        "brain_from_git",
+        "chore",
+        "git-history"
+      ],
+      "topic": "chore:initial-import",
+      "ts": "2026-12-05T00:54:10Z",
+      "verified_at": "2026-12-05T00:54:10Z",
+      "version": 3,
+      "what_failed": "",
+      "what_worked": "Initial import",
+      "last_recalled_at": "2026-12-05T00:54:38.381Z"
+    },
+    {
+      "topic": "infra:whisper-node-4-address",
+      "outcome": "success",
+      "what_worked": "Whisper (node-4) is http://10.66.0.7:9000, NOT 10.66.0.4. 10.66.0.4:9000 is piper-tts and also answers GET /health 200. Checked 2026-12-05 via `./ops call GET http://<ip>:9000/health` (server header: whisper-asr/3.1.0); ./ops smoke 5/5 incl. POST /asr. API: POST /asr {\"file\": path} -> {\"text\"}.",
+      "what_failed": "",
+      "context": "Node number does not match the last IP octet for node-4. `./ops wg-peers` lists IPs without node names. Direct fetch from a dev box times out; use ./ops.",
+      "severity": "major",
+      "file_paths": [
+        "config/services.json",
+        "src/transcribe.js"
+      ],
+      "commands": [
+        "./ops wg-peers",
+        "./ops call GET http://10.66.0.7:9000/health",
+        "./ops smoke"
+      ],
+      "tags": [],
+      "depends_on": [],
+      "author": "dev",
+      "source": {
+        "agent": "claude-code/2.1.335",
+        "via": "mcp"
+      },
+      "visibility": "team",
+      "recall_count": 0,
+      "search_questions": [
+        "What is the IP of node-4?",
+        "Where does Whisper speech-to-text run?"
+      ],
+      "ts": "2026-12-05T00:54:54.048Z",
+      "verified_at": "2026-12-05T00:54:54.048Z",
+      "confidence": 1,
+      "audit_trail": [
+        {
+          "ts": "2026-12-05T00:54:54.048Z",
+          "action": "created"
+        }
+      ],
+      "version": 3,
+      "beleg": "ee308514"
+    }
+  ]
+}

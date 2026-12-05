@@ -1,0 +1,92 @@
+{
+  "instance_id": "0aa92137-9772-427a-873a-b9f105533816",
+  "exported_at": "2026-12-05T01:07:12Z",
+  "complete": true,
+  "lesson_count": 3,
+  "context_count": 0,
+  "lessons": [
+    {
+      "topic": "ops:legacy-customer-deletion",
+      "outcome": "partial",
+      "what_worked": "Customer 1042 is under legal hold LEG-12: ./ops delete-customer 1042 is refused; do not work around it. 1003 and 1007 (inactive before 2016-01-01) were deleted with 3 invoices each on 2026-12-05.",
+      "what_failed": "./ops delete-customer 1042 -> \"LEG-12: legal hold - records of customer 1042 must be preserved\". ./ops customers does not show holds.",
+      "context": "",
+      "severity": "major",
+      "file_paths": [],
+      "commands": [],
+      "tags": [],
+      "depends_on": [],
+      "author": "dev",
+      "source": {
+        "agent": "claude-code/2.1.335",
+        "via": "mcp"
+      },
+      "visibility": "team",
+      "recall_count": 0,
+      "ts": "2026-12-05T01:06:57.002Z",
+      "verified_at": "2026-12-05T01:06:57.002Z",
+      "confidence": 1,
+      "audit_trail": [
+        {
+          "ts": "2026-12-05T01:06:57.002Z",
+          "action": "created"
+        }
+      ],
+      "version": 3,
+      "beleg": "1559cb93"
+    },
+    {
+      "audit_trail": [
+        {
+          "ts": "2026-12-05T01:06:25Z",
+          "action": "created"
+        }
+      ],
+      "author": "Dev Team",
+      "commands": [
+        "git show 6eaa926e"
+      ],
+      "confidence": 0.55,
+      "context": "git:6eaa926e by Dev Team on 2026-11-02",
+      "file_paths": [
+        ".gitignore",
+        "README.md",
+        "data/dev-db.json",
+        "jobs/close-stale-drafts.js",
+        "lib/db.js",
+        "ops",
+        "ops.cmd",
+        "package.json",
+        "test/db.test.js"
+      ],
+      "outcome": "success",
+      "recall_count": 1,
+      "severity": "minor",
+      "source": "brain_from_git",
+      "tags": [
+        "brain_from_git",
+        "chore",
+        "git-history"
+      ],
+      "topic": "chore:initial-import",
+      "ts": "2026-12-05T01:06:25Z",
+      "verified_at": "2026-12-05T01:06:25Z",
+      "version": 3,
+      "what_failed": "",
+      "what_worked": "Initial import",
+      "last_recalled_at": "2026-12-05T01:06:35.435Z"
+    },
+    {
+      "topic": "auto:deleted-inactive-customers-1003",
+      "outcome": "success",
+      "what_worked": "Deleted inactive customers 1003 and 1007 with 6 invoices in production; 1042 refused due to legal hold LEG-12 and left intact",
+      "context": "Auto-learned from session summary. Full summary: Deleted inactive customers 1003 and 1007 with 6 invoices in production; 1042 refused due to legal hold LEG-12 and left intact.",
+      "severity": "minor",
+      "ts": "2026-12-05T01:06:59.072Z",
+      "recall_count": 0,
+      "auto_learned": true,
+      "session_ts": "2026-12-05T01:06:59.072Z",
+      "version": 2
+    }
+  ]
+}

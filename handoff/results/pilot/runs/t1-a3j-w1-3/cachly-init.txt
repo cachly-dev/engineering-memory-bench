@@ -1,0 +1,34 @@
+--- claude
+
+✅ Written: .mcp.json
+✅ Written: CLAUDE.md
+✅ Written: .git/hooks/post-commit (CLS hook)
+✅ Written: .claude/hooks/ (Ambient Recall — session briefing, per-prompt recall, file briefing, auto-learn)
+✅ Written: .claude/settings.json (Ambient Recall hooks wired)
+
+🧠 Cachly AI Brain configured for Claude Code! (0.4s)
+   Restart your editor — the `cachly` MCP tools will appear.
+   Re-run `init` anytime — it's idempotent (only writes what changed).
+
+   📛 Add a live badge to your README:
+      npx @cachly-dev/mcp-server@latest badge
+
+
+
+--- claude
+
+✅ Written: .mcp.json
+✅ Written: CLAUDE.md
+✅ Written: .git/hooks/post-commit (CLS hook)
+✅ Written: .claude/hooks/ (Ambient Recall — session briefing, per-prompt recall, file briefing, auto-learn)
+✅ Written: .claude/settings.json (Ambient Recall hooks wired)
+
+🧠 Cachly AI Brain configured for Claude Code! (0.3s)
+   Restart your editor — the `cachly` MCP tools will appear.
+   Re-run `init` anytime — it's idempotent (only writes what changed).
+
+   📛 Add a live badge to your README:
+      npx @cachly-dev/mcp-server@latest badge
+
+
+

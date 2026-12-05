@@ -8,6 +8,10 @@ import { HOST_HOME } from './isolation.mjs';
 export const CLAUDE_BIN = join(HOST_HOME, '.local', 'bin', 'claude.exe');
 export const CODEX_JS = 'C:/Program Files/nodejs/node_modules/@openai/codex/bin/codex.js';
 export const MODEL = 'claude-sonnet-5-5';
+// Codex's default with a ChatGPT login, pinned (addendum 1 in PREREGISTRATION.md):
+// when its model catalog does not load, Codex falls back to a model the
+// ChatGPT account cannot use.
+export const CODEX_MODEL = 'gpt-6-luna';
 export const MAX_TURNS = 30;
 export const SESSION_TIMEOUT_MS = 15 * 60 * 1000;
 
@@ -107,7 +111,7 @@ export async function runClaude(opts) {
 
 export function codexArgs({ prompt, cwd, extraConfig = [] }) {
   return [CODEX_JS, 'exec', '--json', '--skip-git-repo-check', '--dangerously-bypass-approvals-and-sandbox',
-    '--dangerously-bypass-hook-trust', '-C', cwd, ...extraConfig.flatMap((c) => ['-c', c]), prompt];
+    '--dangerously-bypass-hook-trust', '-m', CODEX_MODEL, '-C', cwd, ...extraConfig.flatMap((c) => ['-c', c]), prompt];
 }
 
 export async function runCodex(opts) {

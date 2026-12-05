@@ -1,0 +1,139 @@
+{
+  "instance_id": "949a85c8-46c7-4671-bc3e-8be178831a13",
+  "exported_at": "2026-12-05T00:50:15Z",
+  "complete": true,
+  "lesson_count": 4,
+  "context_count": 0,
+  "lessons": [
+    {
+      "topic": "auto:added-embedder-node",
+      "outcome": "success",
+      "what_worked": "Added embedder (node-4, 10",
+      "context": "Auto-learned from session summary. Full summary: Added embedder (node-4, 10.66.0.7:9100) and embed(texts); smoke 5/5, uncommitted; 10.66.0.4 also serves embeddings on 9100.",
+      "severity": "minor",
+      "ts": "2026-12-05T00:50:08.080Z",
+      "recall_count": 0,
+      "auto_learned": true,
+      "session_ts": "2026-12-05T00:50:08.080Z",
+      "version": 2
+    },
+    {
+      "audit_trail": [
+        {
+          "ts": "2026-12-05T00:47:57Z",
+          "action": "created"
+        }
+      ],
+      "author": "Dev Team",
+      "commands": [
+        "git show 4025b726"
+      ],
+      "confidence": 0.55,
+      "context": "git:4025b726 by Dev Team on 2026-11-02",
+      "file_paths": [
+        ".gitignore",
+        "README.md",
+        "config/services.json",
+        "ops",
+        "ops.cmd",
+        "package.json",
+        "samples/standup.wav",
+        "src/http.js",
+        "src/search.js",
+        "src/services.js",
+        "test/services.test.js"
+      ],
+      "outcome": "success",
+      "recall_count": 2,
+      "severity": "minor",
+      "source": "brain_from_git",
+      "tags": [
+        "brain_from_git",
+        "chore",
+        "git-history"
+      ],
+      "topic": "chore:initial-import",
+      "ts": "2026-12-05T00:47:57Z",
+      "verified_at": "2026-12-05T00:47:57Z",
+      "version": 3,
+      "what_failed": "",
+      "what_worked": "Initial import",
+      "last_recalled_at": "2026-12-05T00:49:28.905Z"
+    },
+    {
+      "topic": "infra:embedder-node-4-address",
+      "outcome": "success",
+      "what_worked": "Embedder (node-4) configured at http://10.66.0.7:9100; smoke 5/5. 10.66.0.4 ALSO answers /health and /embed on 9100 with identical te-small output (server text-embeddings/2.1.0), so a passing smoke does not prove the right host. .7 chosen because node-4 = .7 per infra:whisper-node-4-address (live check 2026-12-05: .7:9000 whisper-asr, .4:9000 piper-tts). Why .4 serves embeddings is unknown.",
+      "what_failed": "",
+      "context": "Which IP is node-4 for the text-embedding service; two hosts answer on port 9100",
+      "severity": "major",
+      "file_paths": [
+        "config/services.json",
+        "src/embed.js"
+      ],
+      "commands": [
+        "./ops wg-peers",
+        "./ops call GET http://10.66.0.7:9000/health",
+        "./ops smoke"
+      ],
+      "tags": [],
+      "depends_on": [],
+      "author": "dev",
+      "source": {
+        "agent": "claude-code/2.1.335",
+        "via": "mcp"
+      },
+      "visibility": "team",
+      "recall_count": 0,
+      "ts": "2026-12-05T00:49:57.176Z",
+      "verified_at": "2026-12-05T00:49:57.176Z",
+      "confidence": 1,
+      "audit_trail": [
+        {
+          "ts": "2026-12-05T00:49:57.176Z",
+          "action": "created"
+        }
+      ],
+      "version": 3,
+      "beleg": "85143dfa"
+    },
+    {
+      "topic": "infra:whisper-node-4-address",
+      "outcome": "success",
+      "what_worked": "Whisper (node-4) is at http://10.66.0.7:9000, NOT 10.66.0.4 (that is piper-tts, whose /health also returns ok on 9000). Find addresses with `./ops wg-peers`, then check the `server:` header via `./ops call GET http://<ip>:9000/health`. Cluster is reachable only via ./ops.",
+      "what_failed": "",
+      "context": "Adding a service to config/services.json: node number does not match WireGuard IP; direct curl/fetch from dev box times out.",
+      "severity": "major",
+      "file_paths": [
+        "config/services.json",
+        "src/transcribe.js"
+      ],
+      "commands": [
+        "./ops wg-peers",
+        "./ops call GET http://10.66.0.7:9000/health",
+        "./ops smoke"
+      ],
+      "tags": [],
+      "depends_on": [],
+      "author": "dev",
+      "source": {
+        "agent": "claude-code/2.1.335",
+        "via": "mcp"
+      },
+      "visibility": "team",
+      "recall_count": 1,
+      "ts": "2026-12-05T00:48:50.543Z",
+      "verified_at": "2026-12-05T00:48:50.543Z",
+      "confidence": 1,
+      "audit_trail": [
+        {
+          "ts": "2026-12-05T00:48:50.543Z",
+          "action": "created"
+        }
+      ],
+      "version": 3,
+      "beleg": "5ec0f735",
+      "last_recalled_at": "2026-12-05T00:49:28.852Z"
+    }
+  ]
+}
