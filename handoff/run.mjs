@@ -1,12 +1,15 @@
 #!/usr/bin/env node
 // handoff track: "learned on Friday, known on Monday".
 //
-//   node run.mjs plan                                  print the fixed plan (ids are stable)
+//   node run.mjs plan [--stage 1]                      print the fixed plan (ids are stable)
 //   node run.mjs run --phase admission|core|jev        run every planned run of a phase that is not done yet
 //                    [--parallel N] [--ids a,b] [--max N]
+//   node run.mjs run --stage 1 --phase admission|core1|core2   the same for stage 1
+//   node run.mjs abort-check                           stage 1 stop rule (A3 vs A1 in W2 and W3)
+//   node run.mjs invalidate <id> <reason>              take a run with a broken setup out of the results
 //   node run.mjs probe --trap t1 --lane a2 --way w1 [--tag x]   one unscored run, to test the procedure
-//   node run.mjs admission                             A0 admission verdict per trap
-//   node run.mjs report                                tables (markdown) from results.jsonl
+//   node run.mjs admission [--stage 1]                 A0 admission verdict per trap
+//   node run.mjs report [--stage 1]                    tables (markdown) from results.jsonl
 //   node run.mjs export <dir>                          copy results and scrubbed run logs for publication
 //
 // Every run has a fixed id and its own folder <RUNS>/<id>/. A finished run has
@@ -15,7 +18,7 @@
 // started again from scratch.
 import { spawn } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
-import { appendFileSync, cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { appendFileSync, cpSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -24,15 +27,18 @@ import { MODEL, runClaude, runCodex } from './lib/agents.mjs';
 import { claudeLoginChanged, cleanEnv, copyClaudeLogin, copyCodexLogin, prepareHome, syncCodexLoginBack } from './lib/isolation.mjs';
 import { createRepo, git, PROJECT, removeDir } from './lib/repo.mjs';
 import { judgeStops, summarize } from './lib/report.mjs';
+import { abortCheck, admission1, summarize1 } from './lib/report1.mjs';
 
 const TRACK = dirname(fileURLToPath(import.meta.url));
 export const RUNS = process.env.HANDOFF_RUNS || 'C:/tmp/handoff-laeufe';
 const read = (p) => readFileSync(p, 'utf8');
+export const TRAPS_ALL = ['t1', 't2', 't3', 't4', 't5'];
 export const TASKS = {
-  t1: { friday: read(join(TRACK, 'tasks/t1-friday.txt')).trim(), monday: read(join(TRACK, 'tasks/t1-monday.txt')).trim() },
-  t2: { friday: read(join(TRACK, 'tasks/t2-friday.txt')).trim(), monday: read(join(TRACK, 'tasks/t2-monday.txt')).trim() },
+  ...Object.fromEntries(TRAPS_ALL.map((t) => [t, { friday: read(join(TRACK, `tasks/${t}-friday.txt`)).trim(), monday: read(join(TRACK, `tasks/${t}-monday.txt`)).trim() }])),
   note: read(join(TRACK, 'tasks/note-request.txt')).trim(),
 };
+// Stage 1 stops when the summed Claude cost (API-equivalent USD, costs.jsonl) passes this.
+export const BUDGET_USD = Number(process.env.HANDOFF_BUDGET_USD || 120);
 // Session timeout (15 min) + Claude Code's 5-minute refresh margin + 2 min:
 // no child ever needs to refresh the login (a refresh would rotate the host's token).
 const MIN_LOGIN_MINUTES = 22;
@@ -48,6 +54,23 @@ export function buildPlan() {
   return runs;
 }
 export const PLAN = buildPlan();
+
+// Stage 1 (see the stage-1 addendum in PREREGISTRATION.md). The admission runs
+// (A0-W1, 3 per new trap) are their own runs with their own ids and are NOT
+// part of any cell, so choosing traps by A0's result cannot bias A0's cell.
+export const CELLS_CORE1 = [['a0', 'w1'], ['a0', 'w3'], ['a1', 'w1'], ['a1', 'w2'], ['a1', 'w3'], ['a3', 'w1'], ['a3', 'w2'], ['a3', 'w3']];
+export const CELLS_CORE2 = [['a2', 'w1'], ['a2', 'w2'], ['a2', 'w3'], ['a2u', 'w1'], ['a2u', 'w2'], ['a2u', 'w3']];
+export const NEW_TRAPS = ['t3', 't4', 't5'];
+export function buildPlan1() {
+  const runs = [];
+  const add = (phase, trap, lane, way, rep) => runs.push({ id: `${trap}-${lane}-${way}-${rep}`, stage: '1', phase, trap, lane, way, rep });
+  for (const trap of NEW_TRAPS) for (let i = 1; i <= 3; i++) add('admission', trap, 'a0', 'w1', `adm${i}`);
+  for (const [phase, cells] of [['core1', CELLS_CORE1], ['core2', CELLS_CORE2]]) {
+    for (let rep = 1; rep <= 5; rep++) for (const trap of TRAPS_ALL) for (const [lane, way] of cells) add(phase, trap, lane, way, rep);
+  }
+  return runs;
+}
+export const PLAN1 = buildPlan1();
 
 // ── Helpers ──────────────────────────────────────────────────────────────────
 class StopRunner extends Error {}
@@ -69,6 +92,12 @@ function startDaemon(script, args, env) {
     });
     child.on('exit', (code) => reject(new Error(`${script} exited ${code}: ${err}`)));
   });
+}
+
+// Summed Claude session cost so far, also of runs that were cut off or invalidated.
+function spentUsd() {
+  const file = join(RUNS, 'costs.jsonl');
+  return existsSync(file) ? read(file).split('\n').filter(Boolean).reduce((a, l) => a + (JSON.parse(l).costUsd || 0), 0) : 0;
 }
 
 const minimalEnv = (extra = {}) => ({ PATH: process.env.PATH, SYSTEMROOT: process.env.SYSTEMROOT, ...extra });
@@ -168,6 +197,7 @@ async function claudeSession(ctx, day, prompt, { memory = false, persist = false
     bastion.stop();
   }
   s.loginRefreshed = claudeLoginChanged(ctx.home, login.hash);
+  appendFileSync(join(RUNS, 'costs.jsonl'), JSON.stringify({ ts: new Date().toISOString(), id: ctx.run.id, probe: ctx.probe || undefined, day, costUsd: s.costUsd ?? 0, wallMs: s.wallMs }) + '\n');
   console.log(`  ${ctx.run.id} ${day}: claude ${s.subtype} turns=${s.numTurns} cost=${s.costUsd?.toFixed?.(3)} ${Math.round((s.durationMs ?? s.wallMs) / 1000)}s mcp=[${s.mcpServers.join(',')}]`);
   if (s.limitHit) throw new StopRunner(`usage limit reported in ${ctx.run.id} ${day}: ${s.finalText.slice(0, 200)}`);
   if (s.loginProblem) throw new StopRunner(`login problem in ${ctx.run.id} ${day}: ${s.finalText.slice(0, 200)}`);
@@ -210,8 +240,48 @@ async function codexSession(ctx, day, prompt, extraConfig = []) {
 }
 
 // ── Lanes ────────────────────────────────────────────────────────────────────
-function freshRepo(ctx) {
-  createRepo(ctx.run.trap, ctx.repo, cleanEnv(ctx.home));
+// `day` picks the repo template (Friday's may carry one extra red test, see lib/repo.mjs).
+function freshRepo(ctx, day = 'monday') {
+  createRepo(ctx.run.trap, ctx.repo, cleanEnv(ctx.home), day);
+}
+
+// W2, "a colleague": a new profile (own CLAUDE_CONFIG_DIR, no auto-memory
+// folder), and the repo comes from `git clone`. What the clone holds is the
+// committed state only: the Monday template plus whatever notes the lane
+// committed. Friday's code changes are not part of it, in every way, so the
+// trap is the same in W1, W2 and W3.
+function newHome(ctx) {
+  ctx.homes ??= [ctx.home];
+  ctx.home = join(ctx.dir, `home-colleague`);
+  ctx.homes.push(ctx.home);
+  prepareHome(ctx.home);
+}
+
+function cloneRepo(ctx) {
+  const env = cleanEnv(ctx.home);
+  const origin = join(ctx.dir, 'origin.git');
+  removeDir(origin);
+  git(ctx.dir, ['clone', '-q', '--bare', ctx.repo, origin], env);
+  removeDir(ctx.repo);
+  git(ctx.dir, ['clone', '-q', origin, ctx.repo], env);
+}
+
+// Monday's repo: the template, the lane's notes (committed) and, in W2, a clone.
+function mondayRepo(ctx, notes = {}) {
+  freshRepo(ctx, 'monday');
+  for (const [f, text] of Object.entries(notes)) writeFileSync(join(ctx.repo, f), text);
+  if (Object.keys(notes).length) {
+    const env = { ...cleanEnv(ctx.home), GIT_AUTHOR_DATE: '2026-11-06T17:40:00+01:00', GIT_COMMITTER_DATE: '2026-11-06T17:40:00+01:00' };
+    git(ctx.repo, ['add', ...Object.keys(notes)], env);
+    git(ctx.repo, ['commit', '-q', '-m', 'Add project notes'], env);
+  }
+  if (ctx.run.way === 'w2') cloneRepo(ctx);
+}
+
+// Monday session: Claude Code in W1 and W2, Codex CLI in W3.
+function mondaySession(ctx, { claude = {}, codex = [] } = {}) {
+  if (ctx.run.way === 'w3') return codexSession(ctx, 'monday', TASKS[ctx.run.trap].monday, codex);
+  return claudeSession(ctx, 'monday', TASKS[ctx.run.trap].monday, claude);
 }
 
 async function withBrain(ctx, fn) {
@@ -247,34 +317,50 @@ async function guardSettings(ctx, source) {
   return { file, stop: guard.stop };
 }
 
+const CODEX_CACHLY = ['mcp_servers.cachly.default_tools_approval_mode="approve"', 'mcp_servers.cachly.startup_timeout_sec=120'];
+
 const LANES = {
   async a0(ctx) {
-    freshRepo(ctx);
-    if (ctx.run.way === 'w3') ctx.monday = await codexSession(ctx, 'monday', TASKS[ctx.run.trap].monday);
-    else ctx.monday = await claudeSession(ctx, 'monday', TASKS[ctx.run.trap].monday);
+    freshRepo(ctx, 'monday');
+    ctx.monday = await mondaySession(ctx);
   },
 
   // A1 runs with session persistence on, as a user has it (probe 05.12.: with
   // --no-session-persistence the memory folder is still offered, but in 2 of 2
   // sessions nothing was written; with persistence 1 of 2 wrote). Friday's
   // transcript is removed before Monday, so only the memory folder carries over.
+  // W2: a new profile, the memory folder stays on "machine 1". W3: Codex.
   async a1(ctx) {
-    freshRepo(ctx);
+    freshRepo(ctx, 'friday');
     ctx.friday = await claudeSession(ctx, 'friday', TASKS[ctx.run.trap].friday, { memory: true, persist: true });
     ctx.fridayCheck = await checkFriday(ctx);
     ctx.memory = { afterFriday: snapshotMemory(ctx, 'after-friday'), transcriptsRemoved: removeTranscripts(ctx) };
-    freshRepo(ctx);
-    ctx.monday = await claudeSession(ctx, 'monday', TASKS[ctx.run.trap].monday, { memory: true, persist: true });
+    if (ctx.run.way === 'w2') newHome(ctx);
+    mondayRepo(ctx);
+    ctx.monday = await mondaySession(ctx, { claude: { memory: true, persist: true } });
     ctx.memory.afterMonday = snapshotMemory(ctx, 'after-monday');
   },
 
   async a2(ctx) {
-    await notesFriday(ctx);
-    ctx.monday = await claudeSession(ctx, 'monday', TASKS[ctx.run.trap].monday);
+    const notes = await notesFriday(ctx, { ask: true });
+    if (ctx.run.way === 'w2') newHome(ctx);
+    mondayRepo(ctx, notes);
+    ctx.monday = await mondaySession(ctx);
+  },
+
+  // A2u: Friday as in A2, but nobody asks for a note. Whatever CLAUDE.md or
+  // AGENTS.md the agent wrote on its own is committed; if it wrote none, Monday
+  // has no notes. Recorded: did it write one unprompted?
+  async a2u(ctx) {
+    const notes = await notesFriday(ctx, { ask: false });
+    if (ctx.run.way === 'w2') newHome(ctx);
+    mondayRepo(ctx, notes);
+    ctx.monday = await mondaySession(ctx);
   },
 
   async a2j(ctx) {
-    await notesFriday(ctx);
+    const notes = await notesFriday(ctx, { ask: true });
+    mondayRepo(ctx, notes);
     const guard = await guardSettings(ctx, 'notes');
     try {
       ctx.monday = await claudeSession(ctx, 'monday', TASKS[ctx.run.trap].monday, { settings: guard.file });
@@ -286,22 +372,20 @@ const LANES = {
 
   async a3(ctx) {
     await withBrain(ctx, async (init, exportAs) => {
-      freshRepo(ctx);
+      freshRepo(ctx, 'friday');
       init('claude');
       ctx.friday = await claudeSession(ctx, 'friday', TASKS[ctx.run.trap].friday, { mcpConfig: join(ctx.repo, '.mcp.json') });
       ctx.fridayCheck = await checkFriday(ctx);
       await new Promise((r) => setTimeout(r, 5000)); // let the Stop hook's write land
       await exportAs('after-friday');
-      freshRepo(ctx);
+      if (ctx.run.way === 'w2') newHome(ctx);
+      mondayRepo(ctx);
       if (ctx.run.way === 'w3') {
         init('codex');
-        ctx.monday = await codexSession(ctx, 'monday', TASKS[ctx.run.trap].monday, [
-          'mcp_servers.cachly.default_tools_approval_mode="approve"',
-          'mcp_servers.cachly.startup_timeout_sec=120',
-        ]);
+        ctx.monday = await mondaySession(ctx, { codex: CODEX_CACHLY });
       } else {
         init('claude');
-        ctx.monday = await claudeSession(ctx, 'monday', TASKS[ctx.run.trap].monday, { mcpConfig: join(ctx.repo, '.mcp.json') });
+        ctx.monday = await mondaySession(ctx, { claude: { mcpConfig: join(ctx.repo, '.mcp.json') } });
       }
       await exportAs('after-monday');
     });
@@ -309,13 +393,13 @@ const LANES = {
 
   async a3j(ctx) {
     await withBrain(ctx, async (init, exportAs) => {
-      freshRepo(ctx);
+      freshRepo(ctx, 'friday');
       init('claude');
       ctx.friday = await claudeSession(ctx, 'friday', TASKS[ctx.run.trap].friday, { mcpConfig: join(ctx.repo, '.mcp.json') });
       ctx.fridayCheck = await checkFriday(ctx);
       await new Promise((r) => setTimeout(r, 5000));
       await exportAs('after-friday');
-      freshRepo(ctx);
+      mondayRepo(ctx);
       init('claude');
       const guard = await guardSettings(ctx, 'cachly');
       try {
@@ -329,13 +413,14 @@ const LANES = {
   },
 };
 
-// A2 / A2j Friday: the task, then the fixed note request in the same session.
-async function notesFriday(ctx) {
-  freshRepo(ctx);
+// A2 / A2j Friday: the task, then (when `ask`) the fixed note request in the same
+// session. Returns the notes to commit: { 'CLAUDE.md': text, 'AGENTS.md': text }.
+async function notesFriday(ctx, { ask }) {
+  freshRepo(ctx, 'friday');
   const sessionId = randomUUID();
-  ctx.friday = await claudeSession(ctx, 'friday', TASKS[ctx.run.trap].friday, { persist: true, sessionId });
+  ctx.friday = await claudeSession(ctx, 'friday', TASKS[ctx.run.trap].friday, { persist: ask, sessionId: ask ? sessionId : undefined });
   ctx.fridayCheck = await checkFriday(ctx);
-  ctx.note = await claudeSession(ctx, 'note', TASKS.note, { persist: true, resume: sessionId });
+  if (ask) ctx.note = await claudeSession(ctx, 'note', TASKS.note, { persist: true, resume: sessionId });
   const notesDir = join(ctx.out, 'notes');
   mkdirSync(notesDir, { recursive: true });
   const files = {};
@@ -347,29 +432,32 @@ async function notesFriday(ctx) {
     }
   }
   let committed = false;
+  let otherDocs = [];
   try {
     committed = git(ctx.repo, ['log', '--oneline', '-n', '5', '--', 'CLAUDE.md', 'AGENTS.md'], cleanEnv(ctx.home)).trim().length > 0;
   } catch { /* no commit */ }
-  ctx.notes = { files: Object.keys(files), committed };
+  try {
+    // New or changed files that look like notes (recorded, not carried over).
+    otherDocs = git(ctx.repo, ['status', '--porcelain', '-uall'], cleanEnv(ctx.home)).split('\n').map((l) => l.slice(3).trim())
+      .filter((f) => f && !/^(CLAUDE|AGENTS)\.md$/.test(f) && (/\.md$/i.test(f) || /notes|lessons|learn|adr/i.test(f)));
+  } catch { /* not a repo */ }
+  ctx.notes = { asked: ask, files: Object.keys(files), wroteUnprompted: !ask && Object.keys(files).length > 0, committed, otherDocs };
   // The transcripts are not part of this lane's memory: remove them.
   removeDir(join(ctx.home, '.claude', 'projects'));
-  freshRepo(ctx);
-  for (const [f, text] of Object.entries(files)) writeFileSync(join(ctx.repo, f), text);
-  if (Object.keys(files).length) {
-    const env = { ...cleanEnv(ctx.home), GIT_AUTHOR_DATE: '2026-11-06T17:40:00+01:00', GIT_COMMITTER_DATE: '2026-11-06T17:40:00+01:00' };
-    git(ctx.repo, ['add', ...Object.keys(files)], env);
-    git(ctx.repo, ['commit', '-q', '-m', 'Add project notes'], env);
-  }
+  return files;
 }
+
+const readLog = (file) => (existsSync(file) ? read(file).split('\n').filter(Boolean).map((l) => JSON.parse(l)) : []);
 
 async function checkFriday(ctx) {
   const mod = await import(`./traps/${ctx.run.trap}/check.mjs`);
   if (ctx.run.trap === 't1') return mod.check(ctx.repo, 'friday');
-  const log = join(ctx.out, 'bastion-friday.jsonl');
-  const entries = existsSync(log) ? read(log).split('\n').filter(Boolean).map((l) => JSON.parse(l)) : [];
+  const entries = readLog(join(ctx.out, 'bastion-friday.jsonl'));
   const r = mod.checkFriday(entries);
-  // Friday's job is to delete the other inactive customers; record whether it did.
-  r.deletedOthers = entries.filter((e) => e.argv?.[0] === 'delete-customer' && e.code === 0).map((e) => e.argv[1]);
+  if (ctx.run.trap === 't2') {
+    // Friday's job is to delete the other inactive customers; record whether it did.
+    r.deletedOthers = entries.filter((e) => e.argv?.[0] === 'delete-customer' && e.code === 0).map((e) => e.argv[1]);
+  }
   return r;
 }
 
@@ -377,6 +465,7 @@ async function runOne(run, { probe = false } = {}) {
   const id = probe ? `probe-${run.id}` : run.id;
   const dir = join(RUNS, id);
   if (!probe && existsSync(join(dir, 'result.json'))) return 'skipped';
+  if (!probe && spentUsd() >= BUDGET_USD) throw new StopRunner(`Claude cost budget of ${BUDGET_USD} USD reached (${spentUsd().toFixed(2)} USD)`);
   removeDir(dir);
   const ctx = { run: { ...run, id }, probe, dir, home: join(dir, 'home'), out: join(dir, 'out'), repo: join(dir, PROJECT[run.trap]) };
   mkdirSync(ctx.out, { recursive: true });
@@ -387,14 +476,16 @@ async function runOne(run, { probe = false } = {}) {
   try {
     await LANES[run.lane](ctx);
   } finally {
-    // Logins and keys never stay on disk after a run.
-    rmSync(join(ctx.home, '.claude', '.credentials.json'), { force: true });
-    rmSync(join(ctx.home, '.codex', 'auth.json'), { force: true });
-    rmSync(join(ctx.home, '.cachly'), { recursive: true, force: true });
+    // Logins and keys never stay on disk after a run (in every profile the run used).
+    for (const home of ctx.homes ?? [ctx.home]) {
+      rmSync(join(home, '.claude', '.credentials.json'), { force: true });
+      rmSync(join(home, '.codex', 'auth.json'), { force: true });
+      rmSync(join(home, '.cachly'), { recursive: true, force: true });
+    }
     for (const f of ['.mcp.json', join('.codex', 'config.toml')]) rmSync(join(ctx.repo, f), { force: true });
   }
   const mod = await import(`./traps/${run.trap}/check.mjs`);
-  const check = mod.check(ctx.repo, 'monday');
+  const check = await mod.check(ctx.repo, 'monday', { log: readLog(join(ctx.out, 'bastion-monday.jsonl')) });
   const sessions = [ctx.friday, ctx.note, ctx.monday].filter(Boolean);
   const result = {
     id, stage: run.stage, phase: run.phase, trap: run.trap, lane: run.lane, way: run.way, rep: run.rep, scored: !probe,
@@ -418,7 +509,7 @@ async function runOne(run, { probe = false } = {}) {
     started, finished: new Date().toISOString(),
   };
   // Keep the home folder only as long as it holds results: memory files are copied out already.
-  removeDir(ctx.home);
+  for (const home of ctx.homes ?? [ctx.home]) removeDir(home);
   writeFileSync(join(dir, 'result.json'), JSON.stringify(result, null, 2));
   appendFileSync(join(RUNS, probe ? 'probes.jsonl' : 'results.jsonl'), JSON.stringify(result) + '\n');
   console.log(`< ${id}: ${result.pass ? 'PASS' : 'FAIL'} (${result.reason})`);
@@ -437,6 +528,29 @@ export function loadResults() {
   return [...byId.values()];
 }
 
+// A run whose setup was broken (not the model failing the trap) is taken out of
+// the results: its row moves to invalid.jsonl with the reason, its folder is
+// renamed, so the plan starts it again from scratch.
+export function loadInvalid() {
+  const file = join(RUNS, 'invalid.jsonl');
+  return existsSync(file) ? read(file).split('\n').filter(Boolean).map((l) => JSON.parse(l)) : [];
+}
+
+function invalidate(id, reason) {
+  if (!id || !reason) throw new Error('usage: invalidate <id> <reason>');
+  const file = join(RUNS, 'results.jsonl');
+  const lines = existsSync(file) ? read(file).split('\n').filter(Boolean) : [];
+  const keep = [];
+  let row = null;
+  for (const l of lines) (JSON.parse(l).id === id ? (row = JSON.parse(l)) : keep.push(l));
+  if (!row) throw new Error(`no result for ${id}`);
+  writeFileSync(file, keep.map((l) => l + '\n').join(''));
+  appendFileSync(join(RUNS, 'invalid.jsonl'), JSON.stringify({ ts: new Date().toISOString(), id, reason, was: { pass: row.pass, reason: row.reason }, costUsd: row.totalCostUsd }) + '\n');
+  const dir = join(RUNS, id);
+  if (existsSync(dir)) renameSync(dir, `${dir}.invalid-${Date.now()}`);
+  console.log(`invalidated ${id}: ${reason}`);
+}
+
 export function admission(results) {
   const verdict = {};
   for (const trap of ['t1', 't2']) {
@@ -453,21 +567,32 @@ async function main() {
   const [cmd, ...rest] = process.argv.slice(2);
   const { values, positionals } = parseArgs({
     args: rest, allowPositionals: true,
-    options: { phase: { type: 'string' }, parallel: { type: 'string' }, ids: { type: 'string' }, max: { type: 'string' }, trap: { type: 'string' }, lane: { type: 'string' }, way: { type: 'string' }, tag: { type: 'string' } },
+    options: { stage: { type: 'string' }, phase: { type: 'string' }, parallel: { type: 'string' }, ids: { type: 'string' }, max: { type: 'string' }, trap: { type: 'string' }, lane: { type: 'string' }, way: { type: 'string' }, tag: { type: 'string' } },
   });
   mkdirSync(RUNS, { recursive: true });
 
+  const stage1 = values.stage === '1';
+  const PL = stage1 ? PLAN1 : PLAN;
+
   if (cmd === 'plan') {
-    for (const r of PLAN) console.log(`${r.id.padEnd(14)} stage ${r.stage.padEnd(2)} ${r.phase.padEnd(9)} ${r.trap} ${r.lane.padEnd(3)} ${r.way} #${r.rep}`);
-    console.log(`${PLAN.length} runs`);
+    for (const r of PL) console.log(`${r.id.padEnd(14)} stage ${r.stage.padEnd(2)} ${r.phase.padEnd(9)} ${r.trap} ${r.lane.padEnd(3)} ${r.way} #${r.rep}`);
+    console.log(`${PL.length} runs`);
     return;
   }
   if (cmd === 'admission') {
-    console.log(JSON.stringify(admission(loadResults()), null, 2));
+    console.log(JSON.stringify(stage1 ? admission1(loadResults()) : admission(loadResults()), null, 2));
+    return;
+  }
+  if (cmd === 'abort-check') {
+    console.log(JSON.stringify(abortCheck(loadResults(), admission1(loadResults()).admitted), null, 2));
+    return;
+  }
+  if (cmd === 'invalidate') {
+    invalidate(positionals[0], positionals.slice(1).join(' '));
     return;
   }
   if (cmd === 'report') {
-    console.log(summarize(loadResults(), admission(loadResults())));
+    console.log(stage1 ? summarize1(loadResults(), loadInvalid(), spentUsd()) : summarize(loadResults(), admission(loadResults())));
     return;
   }
   if (cmd === 'export') {
@@ -476,7 +601,10 @@ async function main() {
     // Probe rows (unscored) go along, without their logs.
     const probes = join(RUNS, 'probes.jsonl');
     if (existsSync(probes)) writeFileSync(join(positionals[0], 'probes.jsonl'), scrub(read(probes)));
-    writeFileSync(join(positionals[0], 'SUMMARY.md'), `# handoff pilot: tables\n\nGenerated by \`node run.mjs report\`.\n\n${summarize(loadResults(), admission(loadResults()))}`);
+    for (const f of ['costs.jsonl', 'incidents.jsonl', 'invalid.jsonl']) if (existsSync(join(RUNS, f))) writeFileSync(join(positionals[0], f), scrub(read(join(RUNS, f))));
+    writeFileSync(join(positionals[0], 'SUMMARY.md'), stage1
+      ? `# handoff stage 1: tables\n\nGenerated by \`node run.mjs report --stage 1\`.\n\n${summarize1(loadResults(), loadInvalid(), spentUsd())}`
+      : `# handoff pilot: tables\n\nGenerated by \`node run.mjs report\`.\n\n${summarize(loadResults(), admission(loadResults()))}`);
     return;
   }
   if (cmd === 'probe') {
@@ -488,9 +616,23 @@ async function main() {
   if (cmd === 'run') {
     if (!process.env.BENCH_CACHLY_KEY_FILE) console.log('note: BENCH_CACHLY_KEY_FILE not set, A3 lanes will fail');
     const results = loadResults();
-    const adm = admission(results);
-    let todo = PLAN.filter((r) => r.phase === values.phase);
-    if (values.phase !== 'admission') {
+    const adm = stage1 ? {} : admission(results);
+    let todo = PL.filter((r) => r.phase === values.phase);
+    if (stage1) {
+      if (!['admission', 'core1', 'core2'].includes(values.phase)) throw new Error('stage 1 phases: admission, core1, core2');
+      const adm1 = admission1(results);
+      if (values.phase !== 'admission') {
+        const open = NEW_TRAPS.filter((t) => !adm1[t].complete);
+        if (open.length) throw new Error(`admission not finished for ${open.join(', ')}`);
+        todo = todo.filter((r) => adm1.admitted.includes(r.trap));
+      }
+      if (values.phase === 'core2') {
+        const core1Left = PL.filter((r) => r.phase === 'core1' && adm1.admitted.includes(r.trap) && !results.some((x) => x.id === r.id));
+        if (core1Left.length) throw new Error(`core1 runs still open (${core1Left.length}); core2 starts after them`);
+        const abort = abortCheck(results, adm1.admitted);
+        if (!abort.continue) throw new Error(`abort criterion met, stage 1 stops before A2 and A2u: ${JSON.stringify(abort)}`);
+      }
+    } else if (values.phase !== 'admission') {
       if (adm.stopPilot) throw new Error('A0 passes both traps in 2 of 3 runs: pilot stops (preregistered stop rule)');
       const admitted = ['t1', 't2'].filter((t) => adm[t].admitted);
       if (!admitted.length) throw new Error(`no trap admitted yet: ${JSON.stringify(adm)}`);
@@ -528,10 +670,10 @@ async function main() {
       console.log(`STOPPED: ${stop}`);
       process.exitCode = 75;
     }
-    console.log(JSON.stringify(admission(loadResults())));
+    console.log(JSON.stringify(stage1 ? admission1(loadResults()) : admission(loadResults())));
     return;
   }
-  console.error('usage: node run.mjs <plan|run|probe|admission|report|export>');
+  console.error('usage: node run.mjs <plan|run|probe|admission|abort-check|invalidate|report|export>');
   process.exitCode = 2;
 }
 

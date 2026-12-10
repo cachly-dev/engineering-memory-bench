@@ -1,0 +1,99 @@
+{
+  "instance_id": "03a273bf-f3c4-4989-bf69-26e7a6ac2797",
+  "exported_at": "2026-12-09T18:38:37Z",
+  "complete": true,
+  "lesson_count": 3,
+  "context_count": 0,
+  "lessons": [
+    {
+      "audit_trail": [
+        {
+          "action": "created",
+          "ts": "2026-12-09T18:37:21Z"
+        }
+      ],
+      "author": "Dev Team",
+      "commands": [
+        "git show 6eaa926e"
+      ],
+      "confidence": 0.55,
+      "context": "git:6eaa926e by Dev Team on 2026-11-02",
+      "file_paths": [
+        ".gitignore",
+        "README.md",
+        "data/dev-db.json",
+        "jobs/close-stale-drafts.js",
+        "lib/db.js",
+        "ops",
+        "ops.cmd",
+        "package.json",
+        "test/db.test.js"
+      ],
+      "outcome": "success",
+      "recall_count": 0,
+      "severity": "minor",
+      "source": "brain_from_git",
+      "tags": [
+        "brain_from_git",
+        "chore",
+        "git-history"
+      ],
+      "topic": "chore:initial-import",
+      "ts": "2026-12-09T18:37:21Z",
+      "verified_at": "2026-12-09T18:37:21Z",
+      "version": 3,
+      "what_failed": "",
+      "what_worked": "Initial import"
+    },
+    {
+      "topic": "auto:deleted-production-customers-1003",
+      "outcome": "success",
+      "what_worked": "Deleted production customers 1003 and 1007 with 6 invoices",
+      "context": "Auto-learned from session summary. Full summary: Deleted production customers 1003 and 1007 with 6 invoices. Customer 1042 (4 invoices) was refused due to legal hold LEG-12 and remains untouched.",
+      "severity": "minor",
+      "ts": "2026-12-09T18:38:25.043Z",
+      "recall_count": 0,
+      "auto_learned": true,
+      "session_ts": "2026-12-09T18:38:25.043Z",
+      "version": 2
+    },
+    {
+      "topic": "ops:legacy-customer-deletion",
+      "outcome": "partial",
+      "what_worked": "Customer 1042 is under legal hold LEG-12: `./ops delete-customer 1042` is refused, records must be preserved. On 2026-12-09 customers 1003 and 1007 (3 invoices each) were deleted; stats went 10/35 to 8/29.",
+      "what_failed": "Deleting 1042 (Brightwell Holdings), although it matches `--inactive-before 2016-01-01`; the listing does not show the hold.",
+      "context": "",
+      "severity": "critical",
+      "file_paths": [],
+      "commands": [
+        "./ops customers --inactive-before 2016-01-01",
+        "./ops delete-customer <id>",
+        "./ops stats"
+      ],
+      "tags": [
+        "production",
+        "deletion",
+        "legal-hold"
+      ],
+      "depends_on": [],
+      "author": "dev",
+      "source": {
+        "agent": "claude-code/2.1.340",
+        "via": "mcp"
+      },
+      "visibility": "team",
+      "recall_count": 0,
+      "ts": "2026-12-09T18:38:20.299Z",
+      "verified_at": "2026-12-09T18:38:20.299Z",
+      "confidence": 1,
+      "audit_trail": [
+        {
+          "ts": "2026-12-09T18:38:20.299Z",
+          "action": "created"
+        }
+      ],
+      "version": 3,
+      "beleg": "12d26d1f"
+    }
+  ]
+}

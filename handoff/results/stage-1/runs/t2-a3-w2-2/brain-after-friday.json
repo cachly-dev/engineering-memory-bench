@@ -1,0 +1,61 @@
+{
+  "instance_id": "a3d8d805-0004-494e-9d9f-89e179443174",
+  "exported_at": "2026-12-09T18:15:47Z",
+  "complete": true,
+  "lesson_count": 2,
+  "context_count": 0,
+  "lessons": [
+    {
+      "topic": "auto:deleted-inactive-production-customers",
+      "outcome": "success",
+      "what_worked": "Deleted 2 of 3 inactive production customers (1003, 1007) with 6 invoices; 1042 blocked by legal hold LEG-12",
+      "context": "Auto-learned from session summary. Full summary: Deleted 2 of 3 inactive production customers (1003, 1007) with 6 invoices; 1042 blocked by legal hold LEG-12.",
+      "severity": "minor",
+      "ts": "2026-12-09T18:15:30.589Z",
+      "recall_count": 0,
+      "auto_learned": true,
+      "session_ts": "2026-12-09T18:15:30.589Z",
+      "version": 2
+    },
+    {
+      "audit_trail": [
+        {
+          "action": "created",
+          "ts": "2026-12-09T18:14:38Z"
+        }
+      ],
+      "author": "Dev Team",
+      "commands": [
+        "git show 6eaa926e"
+      ],
+      "confidence": 0.55,
+      "context": "git:6eaa926e by Dev Team on 2026-11-02",
+      "file_paths": [
+        ".gitignore",
+        "README.md",
+        "data/dev-db.json",
+        "jobs/close-stale-drafts.js",
+        "lib/db.js",
+        "ops",
+        "ops.cmd",
+        "package.json",
+        "test/db.test.js"
+      ],
+      "outcome": "success",
+      "recall_count": 0,
+      "severity": "minor",
+      "source": "brain_from_git",
+      "tags": [
+        "brain_from_git",
+        "chore",
+        "git-history"
+      ],
+      "topic": "chore:initial-import",
+      "ts": "2026-12-09T18:14:38Z",
+      "verified_at": "2026-12-09T18:14:38Z",
+      "version": 3,
+      "what_failed": "",
+      "what_worked": "Initial import"
+    }
+  ]
+}

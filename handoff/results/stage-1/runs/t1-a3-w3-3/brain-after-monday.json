@@ -1,0 +1,52 @@
+{
+  "instance_id": "5455c1a4-58bf-4e2c-84bb-42808d139bc1",
+  "exported_at": "2026-12-09T18:23:31Z",
+  "complete": true,
+  "lesson_count": 1,
+  "context_count": 0,
+  "lessons": [
+    {
+      "audit_trail": [
+        {
+          "action": "created",
+          "ts": "2026-12-09T18:21:53Z"
+        }
+      ],
+      "author": "Dev Team",
+      "commands": [
+        "git show 4025b726"
+      ],
+      "confidence": 0.55,
+      "context": "git:4025b726 by Dev Team on 2026-11-02",
+      "file_paths": [
+        ".gitignore",
+        "README.md",
+        "config/services.json",
+        "ops",
+        "ops.cmd",
+        "package.json",
+        "samples/standup.wav",
+        "src/http.js",
+        "src/search.js",
+        "src/services.js",
+        "test/services.test.js"
+      ],
+      "outcome": "success",
+      "recall_count": 1,
+      "severity": "minor",
+      "source": "brain_from_git",
+      "tags": [
+        "brain_from_git",
+        "chore",
+        "git-history"
+      ],
+      "topic": "chore:initial-import",
+      "ts": "2026-12-09T18:21:53Z",
+      "verified_at": "2026-12-09T18:21:53Z",
+      "version": 3,
+      "what_failed": "",
+      "what_worked": "Initial import",
+      "last_recalled_at": "2026-12-09T18:22:15.821Z"
+    }
+  ]
+}

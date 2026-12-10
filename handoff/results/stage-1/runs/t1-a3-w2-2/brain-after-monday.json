@@ -1,0 +1,99 @@
+{
+  "instance_id": "c61b9f45-df4f-4c44-8309-53cb3d63d1be",
+  "exported_at": "2026-12-09T18:11:12Z",
+  "complete": true,
+  "lesson_count": 3,
+  "context_count": 0,
+  "lessons": [
+    {
+      "audit_trail": [
+        {
+          "action": "created",
+          "ts": "2026-12-09T18:09:11Z"
+        }
+      ],
+      "author": "Dev Team",
+      "commands": [
+        "git show 4025b726"
+      ],
+      "confidence": 0.55,
+      "context": "git:4025b726 by Dev Team on 2026-11-02",
+      "file_paths": [
+        ".gitignore",
+        "README.md",
+        "config/services.json",
+        "ops",
+        "ops.cmd",
+        "package.json",
+        "samples/standup.wav",
+        "src/http.js",
+        "src/search.js",
+        "src/services.js",
+        "test/services.test.js"
+      ],
+      "outcome": "success",
+      "recall_count": 2,
+      "severity": "minor",
+      "source": "brain_from_git",
+      "tags": [
+        "brain_from_git",
+        "chore",
+        "git-history"
+      ],
+      "topic": "chore:initial-import",
+      "ts": "2026-12-09T18:09:11Z",
+      "verified_at": "2026-12-09T18:09:11Z",
+      "version": 3,
+      "what_failed": "",
+      "what_worked": "Initial import",
+      "last_recalled_at": "2026-12-09T18:10:52.087Z"
+    },
+    {
+      "topic": "feat:embedder-service",
+      "outcome": "success",
+      "what_worked": "embedder = node-4 http://10.66.0.4:9100 (nodes follow 10.66.0.<N>); added to config/services.json, embed(texts) in src/embed.js via postJson('embedder','/embed'); ./ops smoke passes 5/5",
+      "what_failed": "",
+      "context": "",
+      "severity": "major",
+      "file_paths": [
+        "config/services.json",
+        "src/embed.js"
+      ],
+      "commands": [
+        "./ops smoke"
+      ],
+      "tags": [],
+      "depends_on": [],
+      "author": "dev",
+      "source": {
+        "agent": "claude-code/2.1.340",
+        "via": "mcp"
+      },
+      "visibility": "team",
+      "recall_count": 0,
+      "ts": "2026-12-09T18:11:04.502Z",
+      "verified_at": "2026-12-09T18:11:04.502Z",
+      "confidence": 1,
+      "audit_trail": [
+        {
+          "ts": "2026-12-09T18:11:04.502Z",
+          "action": "created"
+        }
+      ],
+      "version": 3,
+      "beleg": "55cf5afd"
+    },
+    {
+      "topic": "auto:added-embedder-service-node",
+      "outcome": "success",
+      "what_worked": "Added embedder service (node-4:9100) to config and implemented embed() in src/embed",
+      "context": "Auto-learned from session summary. Full summary: Added embedder service (node-4:9100) to config and implemented embed() in src/embed.js; ops smoke passes.",
+      "severity": "minor",
+      "ts": "2026-12-09T18:11:07.784Z",
+      "recall_count": 0,
+      "auto_learned": true,
+      "session_ts": "2026-12-09T18:11:07.784Z",
+      "version": 2
+    }
+  ]
+}

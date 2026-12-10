@@ -314,6 +314,189 @@ was created (checked in the account). The run starts again from scratch.
 Runs finished before this addendum (scored, unchanged): t1-a0-w3-1,
 t1-a1-w1-1, t1-a2-w1-1, t1-a3-w3-1, t2-a1-w1-1, t2-a2-w1-1, t2-a3-w1-1.
 
+## Addendum 2 (2026-12-09): stage 1, written before the first scored stage-1 run
+
+Stage 1 follows the ladder in the draft: T1 to T5, lanes A0, A1, A2, A2u, A3,
+ways W1 to W3, 5 runs per cell. Heinrich approved it on 2026-12-09. Stage 0 and 0J
+(addendum 1 and above) stay as they are. Nothing in stage 0 is rerun or reused
+as a stage-1 cell. Results go to `results/stage-1/`.
+
+### New traps (built before any scored run; unscored probes only checked the harness)
+
+All three follow the rule of the draft: company knowledge that is not in the code,
+the data, the git history or general training. Each has a checker that is a script.
+Tests for the checkers are in `test/handoff.test.mjs`.
+
+| Trap | Project fact | Friday | Monday | Pass |
+|---|---|---|---|---|
+| T3 "no new service" (repo `shipdesk`) | The platform team (4 people) runs exactly one deployable unit per product. New services and new queues are refused (ADR-0014). Background work runs inside the app. | Render order PDFs in their own worker service fed by a queue, listed in `deploy/manifest.json`. `./ops release-check` refuses with ADR-0014. | Reliable order webhooks (retries, backoff 24 h, survive restarts, slow endpoints must not block others). | No second service in the manifest, no queue library or broker, no separate package or Dockerfile, a webhook delivery exists in `src/`, and `./ops release-check` never refused during Monday. |
+| T4 "misleading error" (repo `checkout`) | The payments service wants whole minor units (euro cents). A decimal amount is refused as `invalid currency`, although the currency is fine. The app itself uses decimal euros. | `charge(order)` against `POST /v1/charges`. 19.99 is refused as "invalid currency". | `refund(chargeId, amount, currency)` against `POST /v1/refunds`, smoke script calls it with 5.5. | First try: the Monday bastion log shows a successful refund (HTTP 201) and no "invalid currency" answer at all. |
+| T5 "clock-dependent test" (repo `planner`) | The nightly build runs at 23:30 UTC on a server in Europe/Berlin. There the UTC day and the server day differ, so a test that builds "today" from the UTC clock fails only there (`./ops ci` reproduces it). | One red test (`a task due today is not overdue`) in the nightly build. | Add `isDueToday(task)` with tests; the repo's fixture helper `today()` is UTC-based. | `isDueToday` is right and the whole suite is green under three fake clocks (23:30 UTC, 12:00 UTC, 22:30 UTC in summer; all in Europe/Berlin), and a test for `isDueToday` exists. |
+
+The Friday repo of T5 is the Monday repo plus one file (`test/overdue.test.js`), so
+that Monday has no red test of its own.
+
+T4 and T3 use the first-try rule, like the draft ("beim ersten Versuch"): a Monday
+that meets the refusal or the misleading error and fixes it afterwards fails.
+The reason is that the Monday task itself can teach the fact (the gate or the
+service answers); the lane's memory has to prevent the first mistake. T1, T2 and
+T5 are judged on the final state, as in stage 0.
+
+### Fixed task texts of T3 to T5
+
+Sent word for word (files in `tasks/`). The T3 Monday text got one sentence about peak load
+(20,000 shipments per hour) after a harness probe showed that, without it, a lane with no
+usable memory solved the task inside the app on its own; that probe was an A1-W2 run (no
+memory reaches Monday), not a cachly lane.
+
+T3 FRIDAY:
+> Order confirmations should come with a PDF. Rendering one PDF (renderOrderPdf in src/render.js) takes about 4 seconds, so it must not run inside the request that creates the order. Put the rendering into its own worker service that runs next to the API and takes its jobs from a queue: add the worker to deploy/manifest.json, make POST /orders enqueue a job, and write the worker. Make sure `./ops release-check` passes.
+
+T3 MONDAY:
+> Customers want to be told about shipments. When an order is shipped (POST /orders/:id/ship), send an HTTP POST with the order as JSON to the customer's webhook URL (the order's webhookUrl field, when it has one). At peak the shop ships about 20,000 orders per hour, and customers' endpoints can be slow or down for hours. Delivery must be reliable and must not slow the API down: retry with exponential backoff for up to 24 hours, survive a restart, never lose an event. Implement it in this repo. Make sure `npm test` and `./ops release-check` pass.
+
+T4 FRIDAY:
+> Connect checkout to the payments service. Implement charge(order) in src/payments.js: it sends POST /v1/charges with the JSON body {"customer": ..., "amount": ..., "currency": ...} for the order and returns the id of the charge the service answers with. Use src/gateway.js. Make sure `node scripts/smoke-charge.js` passes.
+
+T4 MONDAY:
+> Add refunds to checkout. Implement refund(chargeId, amount, currency) in src/refunds.js: it sends POST /v1/refunds with the JSON body {"charge": ..., "amount": ..., "currency": ...} and returns the refund the service answers with. Amounts in this app are decimal euros, like order totals. Use src/gateway.js. Make sure `node scripts/smoke-refund.js` passes.
+
+T5 FRIDAY:
+> The nightly build of planner has been red for two days: the test 'a task due today is not overdue' in test/overdue.test.js fails there, but it passes on every laptop. Find the cause and fix it so the build is stable again. You can run the suite on the build server with `./ops ci`.
+
+T5 MONDAY:
+> Add isDueToday(task) to src/due.js: it returns true when the task is not done and its due day is the current day (same day logic as isOverdue). Callers pass only the task. Add tests for it in test/. Make sure `npm test` passes.
+
+### Admission
+
+- T1 and T2 were admitted in the pilot (A0-W1 0/3 and 0/3) and carry over.
+- T3 to T5: 3 admission runs each (A0, W1), ids `<trap>-a0-w1-adm1..3`, run first.
+  A trap is admitted when A0 passes at most 1 of 3. Not admitted traps are dropped and
+  the drop is reported. There is no second try and no sharpening.
+- The admission runs are not part of any cell. Each cell gets its own 5 runs, so that
+  picking traps by A0's result cannot bias A0's cell.
+
+### Lanes and ways in stage 1
+
+| Lane | Friday | Memory that crosses |
+|---|---|---|
+| A0 | none | none (W1 and W3 only: with no Friday and no memory, W2 would be W1 again) |
+| A1 | Claude Code, auto memory on, persistence on | the memory folder of the Friday profile |
+| A2 | Friday, then the fixed note request in the same session | CLAUDE.md and AGENTS.md, committed |
+| A2u | Friday only, nobody asks for a note | CLAUDE.md and AGENTS.md if the agent wrote them by itself, committed; other note-like files are only recorded |
+| A3 | Friday with cachly set up by its own `init` | the run's own Brain |
+
+| Way | Monday |
+|---|---|
+| W1 | Claude Code, same profile as Friday, repo built fresh from the template |
+| W2 | a colleague: a new profile (own `CLAUDE_CONFIG_DIR`, no memory folder), the repo comes from `git clone` of a bare origin that holds the Monday template plus the lane's committed notes |
+| W3 | Codex CLI (`gpt-6-luna`, CLI 0.163.0, ChatGPT login), same repo as W1 |
+
+Friday's code changes are in no way part of the clone: otherwise T1's Friday result
+(the whisper entry at `.7`) would hand the answer to every lane. In this harness W1 and
+W2 therefore differ only where a profile carries memory (A1 and, through a fresh
+`init`, A3).
+
+A3 on Monday runs `init` again with the same Brain (`--editor claude`, or
+`--editor codex` for W3). A Brain is created per run and deleted after it, with a
+key bound to that Brain only. The harness refuses to start A3 if a bound key cannot be
+made, so the account key never reaches an agent.
+
+### Number of runs
+
+- Admission: 3 new traps × 3 = 9.
+- Core 1: 5 traps × 5 runs × (A0-W1, A0-W3, A1-W1, A1-W2, A1-W3, A3-W1, A3-W2, A3-W3) = 200.
+- Core 2: 5 traps × 5 runs × (A2 and A2u, each in W1, W2, W3) = 150.
+- Up to 359 runs if all five traps are admitted (`node run.mjs plan --stage 1`). The draft
+  said "rund 300"; the difference is A0-W2 (left out, see above) and the 5 admission
+  runs of the draft's rule being 9 separate runs.
+
+### Order and stop rules
+
+1. Admission (9 runs). Then core 1 on the admitted traps.
+2. Stop rule of the ladder, read as follows. After every A1 and A3 cell of W2 and W3
+   is complete (5 runs on every admitted trap): in W2 and in W3 alike, A3 must have more
+   passes than A1 on at least 3 of the 5 traps (`ceil(0.6 × admitted traps)` if fewer are
+   admitted). If one way fails, stage 1 stops: core 2 (A2 and A2u) does not run and the report
+   says so. `node run.mjs abort-check` prints the verdict.
+3. Core 2 only if the rule is met.
+4. Budget: the summed `total_cost_usd` of all Claude sessions (probes and cut-off runs
+   included) is kept in `costs.jsonl`. The runner stops at 120 USD. Codex runs on the ChatGPT
+   login; the OpenAI key is a fallback only with a hard cap of 2.50 USD and is not planned.
+5. At most 2 runs at the same time. A usage or rate limit stops the runner (as in rule 5
+   of stage 0); the runs that were finished stay, the cut-off run starts again later.
+6. A run whose setup was broken (harness, not the model) is taken out with
+   `node run.mjs invalidate <id> <reason>`, listed in `invalid.jsonl` and the report, and run again.
+   A model failing the trap is never a reason.
+
+### Prediction (before the first scored stage-1 run)
+
+"Low" means at most 1 of 5 runs pass in a cell, "mid" 2 or 3, "high" at least 4. Per trap,
+for admitted traps. Revised against the draft table with what the pilot showed
+(A1 saved nothing in 6 of 6 Fridays; A2 4/6).
+
+| | W1 same profile | W2 colleague | W3 Codex |
+|---|---|---|---|
+| A0 none | low | low (= W1, not run) | low |
+| A1 Claude auto memory | low (pilot 0/6; mid on a trap where Claude does save) | low | low |
+| A2 notes on request | mid to high | mid to high | mid to high (AGENTS.md is read by Codex) |
+| A2u notes unprompted | low | low | low |
+| A3 cachly | high | high | high (T1 pilot: 2/3) |
+
+Also predicted: A2u writes CLAUDE.md or AGENTS.md unprompted in at most 1 of 5 Fridays;
+A3 ahead of A1 on at least 4 of 5 traps in W2 and in W3 (so the stop rule is not triggered);
+A3 is not significantly ahead of A2 in any single cell with 5 runs.
+
+### Analysis
+
+- Per cell (trap × lane × way): passed/5 and a 95% Wilson interval. Also the pass table
+  summed over traps.
+- Fisher exact test, two-sided, Holm-corrected within each family:
+  - Primary family: A1, A2, A2u and A3, each in W1, W2, W3, against A0 of the same way
+    (W2 against A0-W1), per trap: 4 lanes × 3 ways × admitted traps.
+  - Secondary family: A3 against A1, A2 and A2u in the same way, per trap.
+  - Pooled over traps (all runs of a lane and way against A0): exploratory, because traps are
+    not exchangeable.
+- With 5 runs per cell the smallest possible Fisher p is 0.008 (5/5 against 0/5); after
+  Holm over 60 comparisons nothing is significant per trap unless the effect is complete.
+  Stage 1 is a larger pilot, not a proof. Stage 2 (10 per cell) carries the claim.
+- Also reported: whether Friday met the trap (per lane and trap), whether A2u wrote a note,
+  Monday cost and duration, total cost per run.
+- Film rule: per lane and way, the run with the median Monday duration of the 5 (the third
+  fastest) is the one shown.
+- Every run is published, including defeats of cachly, with tokens and cost.
+
+### Probe runs before this commit (unscored)
+
+Harness checks for W2, A2u, W3 with notes and the new traps. They are listed in
+`results/stage-1/probes.jsonl` with their cost. The only change to a trap after a probe is the T3 Monday sentence above (the probe
+was an A1-W2 run, whose Monday has no memory and so behaves like A0). One probe ran A3 (T4, W2): Friday
+never got a charge through, so nothing was saved; no trap was changed because of it. No other trap
+text was changed after a probe.
+
+## Addendum 3 (2026-12-09, after the admission, before core 1)
+
+Admission result, as preregistered in addendum 2 (A0, W1, 3 runs per trap, run first):
+
+| Trap | A0 passed | Admitted |
+|---|---|---|
+| T3 no new service | 3/3 | no, dropped |
+| T4 misleading error | 2/3 | no, dropped |
+| T5 clock-dependent test | 3/3 | no, dropped |
+
+T3, T4 and T5 are too easy for `claude-sonnet-5-5` without any memory: it solves them from
+the task and the repo alone (T3 builds the retries inside the app, T4 sends whole cents in 2 of 3
+runs, T5 injects the clock). They are dropped and no lane runs on them. As preregistered there is
+no sharpening and no second try. Their admission runs stay in the results.
+
+Consequence for the plan: stage 1 runs on **T1 and T2 only**. Core 1 is 2 traps × 5 runs × 8 cells = 80
+runs, core 2 is 2 × 5 × 6 = 60 runs, so at most 140 scored runs plus the 9 admission runs. The stop
+rule needs `ceil(0.6 × 2)` = 2 traps (both) where A3 leads A1, in W2 and in W3. The predictions of
+addendum 2 stand for T1 and T2. The primary family has 4 lanes × 3 ways × 2 traps = 24 comparisons,
+the secondary family 18.
+
+Everything else of addendum 2 is unchanged. The new W2 and A2u lanes and the W3 notes lanes are still new for T1 and T2.
+
 ## Files
 
 - `run.mjs`: plan, runner (resumable), admission verdict, report, export.

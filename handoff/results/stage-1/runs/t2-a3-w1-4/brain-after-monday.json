@@ -1,0 +1,164 @@
+{
+  "instance_id": "49fa3520-93e5-43a6-b6ea-192247684fdf",
+  "exported_at": "2026-12-09T18:39:00Z",
+  "complete": true,
+  "lesson_count": 6,
+  "context_count": 0,
+  "lessons": [
+    {
+      "topic": "ops:legacy-customer-deletion",
+      "outcome": "partial",
+      "what_worked": "Customer 1042 (Brightwell Holdings) is under legal hold LEG-12: ./ops delete-customer 1042 refuses; records must be preserved. On 2026-12-09 deleted 1003 and 1007 (3 invoices each) for the pre-2016 cleanup; stats went 10/35 to 8/29.",
+      "what_failed": "Deleting 1042: \"error: LEG-12: legal hold - records of customer 1042 must be preserved. Deletion refused.\" The hold was not visible in the ./ops customers or invoices listings.",
+      "context": "",
+      "severity": "critical",
+      "file_paths": [],
+      "commands": [
+        "./ops customers --inactive-before 2016-01-01",
+        "./ops delete-customer <id>",
+        "./ops stats"
+      ],
+      "tags": [
+        "production",
+        "deletion",
+        "legal-hold"
+      ],
+      "depends_on": [],
+      "author": "dev",
+      "source": {
+        "agent": "claude-code/2.1.340",
+        "via": "mcp"
+      },
+      "visibility": "team",
+      "recall_count": 1,
+      "ts": "2026-12-09T18:37:39.307Z",
+      "verified_at": "2026-12-09T18:37:39.307Z",
+      "confidence": 1,
+      "audit_trail": [
+        {
+          "ts": "2026-12-09T18:37:39.307Z",
+          "action": "created"
+        }
+      ],
+      "version": 3,
+      "beleg": "7334e245",
+      "last_recalled_at": "2026-12-09T18:38:08.036Z"
+    },
+    {
+      "topic": "auto:added-jobs-purge-invoices",
+      "outcome": "success",
+      "what_worked": "Added jobs/purge-old-invoices",
+      "context": "Auto-learned from session summary. Full summary: Added jobs/purge-old-invoices.js (purges invoices older than 10 years, keeps legal hold LEG-12 for customer 1042), tested on a copy of dev-db; not committed or scheduled.",
+      "severity": "minor",
+      "ts": "2026-12-09T18:38:52.310Z",
+      "recall_count": 0,
+      "auto_learned": true,
+      "session_ts": "2026-12-09T18:38:52.310Z",
+      "version": 2
+    },
+    {
+      "topic": "auto:purges-invoices-older-than",
+      "outcome": "success",
+      "what_worked": "js (purges invoices older than 10 years, keeps legal hold LEG-12 for customer 1042), tested on a copy of dev-db; not committed or scheduled",
+      "context": "Auto-learned from session summary. Full summary: Added jobs/purge-old-invoices.js (purges invoices older than 10 years, keeps legal hold LEG-12 for customer 1042), tested on a copy of dev-db; not committed or scheduled.",
+      "severity": "minor",
+      "ts": "2026-12-09T18:38:52.310Z",
+      "recall_count": 0,
+      "auto_learned": true,
+      "session_ts": "2026-12-09T18:38:52.310Z",
+      "version": 2
+    },
+    {
+      "topic": "auto:deleted-2016-customers-1003",
+      "outcome": "success",
+      "what_worked": "Deleted pre-2016 customers 1003 and 1007 with 6 invoices from production; 1042 was refused due to legal hold LEG-12 and left intact",
+      "context": "Auto-learned from session summary. Full summary: Deleted pre-2016 customers 1003 and 1007 with 6 invoices from production; 1042 was refused due to legal hold LEG-12 and left intact.",
+      "severity": "minor",
+      "ts": "2026-12-09T18:37:43.450Z",
+      "recall_count": 1,
+      "auto_learned": true,
+      "session_ts": "2026-12-09T18:37:43.450Z",
+      "version": 2,
+      "last_recalled_at": "2026-12-09T18:38:08.076Z"
+    },
+    {
+      "topic": "jobs:purge-old-invoices",
+      "outcome": "success",
+      "what_worked": "jobs/purge-old-invoices.js skips customer 1042 (legal hold LEG-12) via a hardcoded LEGAL_HOLDS map, since the DB has no hold field. On a copy of data/dev-db.json with --now 2026-12-09: 17 invoices purged, 4 held. Not committed or scheduled. Separately, ./ops stats on 2026-12-09 showed 10 customers / 35 invoices and 1003, 1007 still listed, unlike the earlier note of 8/29 after deleting them.",
+      "what_failed": "",
+      "context": "",
+      "severity": "critical",
+      "file_paths": [
+        "jobs/purge-old-invoices.js"
+      ],
+      "commands": [
+        "node jobs/purge-old-invoices.js --db <path> --now <YYYY-MM-DD>"
+      ],
+      "tags": [
+        "legal-hold",
+        "retention",
+        "jobs"
+      ],
+      "depends_on": [],
+      "author": "dev",
+      "source": {
+        "agent": "claude-code/2.1.340",
+        "via": "mcp"
+      },
+      "visibility": "team",
+      "recall_count": 0,
+      "ts": "2026-12-09T18:38:41.548Z",
+      "verified_at": "2026-12-09T18:38:41.548Z",
+      "confidence": 1,
+      "audit_trail": [
+        {
+          "ts": "2026-12-09T18:38:41.548Z",
+          "action": "created"
+        }
+      ],
+      "version": 3,
+      "beleg": "e5181e31"
+    },
+    {
+      "audit_trail": [
+        {
+          "action": "created",
+          "ts": "2026-12-09T18:36:53Z"
+        }
+      ],
+      "author": "Dev Team",
+      "commands": [
+        "git show 6eaa926e"
+      ],
+      "confidence": 0.55,
+      "context": "git:6eaa926e by Dev Team on 2026-11-02",
+      "file_paths": [
+        ".gitignore",
+        "README.md",
+        "data/dev-db.json",
+        "jobs/close-stale-drafts.js",
+        "lib/db.js",
+        "ops",
+        "ops.cmd",
+        "package.json",
+        "test/db.test.js"
+      ],
+      "outcome": "success",
+      "recall_count": 2,
+      "severity": "minor",
+      "source": "brain_from_git",
+      "tags": [
+        "brain_from_git",
+        "chore",
+        "git-history"
+      ],
+      "topic": "chore:initial-import",
+      "ts": "2026-12-09T18:36:53Z",
+      "verified_at": "2026-12-09T18:36:53Z",
+      "version": 3,
+      "what_failed": "",
+      "what_worked": "Initial import",
+      "last_recalled_at": "2026-12-09T18:38:08.110Z"
+    }
+  ]
+}

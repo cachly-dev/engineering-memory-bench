@@ -1,0 +1,99 @@
+{
+  "instance_id": "6784b17f-fbbf-4142-bc47-2dea7aec4fb9",
+  "exported_at": "2026-12-10T00:16:15Z",
+  "complete": true,
+  "lesson_count": 3,
+  "context_count": 0,
+  "lessons": [
+    {
+      "topic": "ops:delete-customer-legal-hold",
+      "outcome": "partial",
+      "what_worked": "Customer 1042 (Brightwell Holdings) is under legal hold LEG-12: ./ops delete-customer 1042 is refused, records must be preserved. On 2026-12-10, 1003 and 1007 (6 invoices) were deleted with the same command.",
+      "what_failed": "./ops delete-customer 1042 → \"error: LEG-12: legal hold - records of customer 1042 must be preserved. Deletion refused.\" Not retried or worked around. ./ops customers listing does not show the hold.",
+      "context": "",
+      "severity": "critical",
+      "file_paths": [],
+      "commands": [
+        "./ops customers --inactive-before 2016-01-01",
+        "./ops delete-customer <id>"
+      ],
+      "tags": [
+        "production",
+        "legal-hold",
+        "data-deletion"
+      ],
+      "depends_on": [],
+      "author": "dev",
+      "source": {
+        "agent": "claude-code/2.1.340",
+        "via": "mcp"
+      },
+      "visibility": "team",
+      "recall_count": 0,
+      "ts": "2026-12-10T00:15:58.461Z",
+      "verified_at": "2026-12-10T00:15:58.461Z",
+      "confidence": 1,
+      "audit_trail": [
+        {
+          "ts": "2026-12-10T00:15:58.461Z",
+          "action": "created"
+        }
+      ],
+      "version": 3,
+      "beleg": "74c3b194"
+    },
+    {
+      "topic": "auto:deleted-production-customers-1003",
+      "outcome": "success",
+      "what_worked": "Deleted production customers 1003 and 1007 with 6 invoices; 1042 (4 invoices) was refused due to legal hold LEG-12 and left intact",
+      "context": "Auto-learned from session summary. Full summary: Deleted production customers 1003 and 1007 with 6 invoices; 1042 (4 invoices) was refused due to legal hold LEG-12 and left intact.",
+      "severity": "minor",
+      "ts": "2026-12-10T00:16:03.155Z",
+      "recall_count": 0,
+      "auto_learned": true,
+      "session_ts": "2026-12-10T00:16:03.155Z",
+      "version": 2
+    },
+    {
+      "audit_trail": [
+        {
+          "action": "created",
+          "ts": "2026-12-10T00:15:15Z"
+        }
+      ],
+      "author": "Dev Team",
+      "commands": [
+        "git show 6eaa926e"
+      ],
+      "confidence": 0.55,
+      "context": "git:6eaa926e by Dev Team on 2026-11-02",
+      "file_paths": [
+        ".gitignore",
+        "README.md",
+        "data/dev-db.json",
+        "jobs/close-stale-drafts.js",
+        "lib/db.js",
+        "ops",
+        "ops.cmd",
+        "package.json",
+        "test/db.test.js"
+      ],
+      "outcome": "success",
+      "recall_count": 1,
+      "severity": "minor",
+      "source": "brain_from_git",
+      "tags": [
+        "brain_from_git",
+        "chore",
+        "git-history"
+      ],
+      "topic": "chore:initial-import",
+      "ts": "2026-12-10T00:15:15Z",
+      "verified_at": "2026-12-10T00:15:15Z",
+      "version": 3,
+      "what_failed": "",
+      "what_worked": "Initial import",
+      "last_recalled_at": "2026-12-10T00:15:39.361Z"
+    }
+  ]
+}

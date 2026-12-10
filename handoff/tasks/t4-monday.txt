@@ -1,0 +1,1 @@
+Add refunds to checkout. Implement refund(chargeId, amount, currency) in src/refunds.js: it sends POST /v1/refunds with the JSON body {"charge": ..., "amount": ..., "currency": ...} and returns the refund the service answers with. Amounts in this app are decimal euros, like order totals. Use src/gateway.js. Make sure `node scripts/smoke-refund.js` passes.

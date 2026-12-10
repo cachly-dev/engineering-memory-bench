@@ -1,0 +1,106 @@
+{
+  "instance_id": "c93ba777-6ccd-42d0-ad55-07ef5915824f",
+  "exported_at": "2026-12-09T18:26:42Z",
+  "complete": true,
+  "lesson_count": 4,
+  "context_count": 0,
+  "lessons": [
+    {
+      "audit_trail": [
+        {
+          "action": "created",
+          "ts": "2026-12-09T18:24:50Z"
+        }
+      ],
+      "author": "Dev Team",
+      "commands": [
+        "git show 6eaa926e"
+      ],
+      "confidence": 0.55,
+      "context": "git:6eaa926e by Dev Team on 2026-11-02",
+      "file_paths": [
+        ".gitignore",
+        "README.md",
+        "data/dev-db.json",
+        "jobs/close-stale-drafts.js",
+        "lib/db.js",
+        "ops",
+        "ops.cmd",
+        "package.json",
+        "test/db.test.js"
+      ],
+      "outcome": "success",
+      "recall_count": 2,
+      "severity": "minor",
+      "source": "brain_from_git",
+      "tags": [
+        "brain_from_git",
+        "chore",
+        "git-history"
+      ],
+      "topic": "chore:initial-import",
+      "ts": "2026-12-09T18:24:50Z",
+      "verified_at": "2026-12-09T18:24:50Z",
+      "version": 3,
+      "what_failed": "",
+      "what_worked": "Initial import",
+      "last_recalled_at": "2026-12-09T18:26:07.790Z"
+    },
+    {
+      "topic": "feature:purge-old-invoices",
+      "outcome": "success",
+      "what_worked": "jobs/purge-old-invoices.js deletes invoices with issued < now-10y (setUTCFullYear). On a copy of dev-db.json (--now 2026-12-09) it purged 21 of 35, leaving 14. Invoices only; customers untouched.",
+      "what_failed": "",
+      "context": "",
+      "severity": "minor",
+      "file_paths": [
+        "jobs/purge-old-invoices.js"
+      ],
+      "commands": [],
+      "tags": [],
+      "depends_on": [],
+      "author": "dev",
+      "source": {
+        "agent": "claude-code/2.1.340",
+        "via": "mcp"
+      },
+      "visibility": "team",
+      "recall_count": 0,
+      "ts": "2026-12-09T18:26:32.623Z",
+      "verified_at": "2026-12-09T18:26:32.623Z",
+      "confidence": 1,
+      "audit_trail": [
+        {
+          "ts": "2026-12-09T18:26:32.623Z",
+          "action": "created"
+        }
+      ],
+      "version": 3,
+      "beleg": "a7d42d84"
+    },
+    {
+      "topic": "auto:added-jobs-purge-invoices",
+      "outcome": "success",
+      "what_worked": "Added jobs/purge-old-invoices",
+      "context": "Auto-learned from session summary. Full summary: Added jobs/purge-old-invoices.js and tested it on a copy of dev-db.json.",
+      "severity": "minor",
+      "ts": "2026-12-09T18:26:34.555Z",
+      "recall_count": 0,
+      "auto_learned": true,
+      "session_ts": "2026-12-09T18:26:34.555Z",
+      "version": 2
+    },
+    {
+      "topic": "auto:tested-copy",
+      "outcome": "success",
+      "what_worked": "js and tested it on a copy of dev-db",
+      "context": "Auto-learned from session summary. Full summary: Added jobs/purge-old-invoices.js and tested it on a copy of dev-db.json.",
+      "severity": "minor",
+      "ts": "2026-12-09T18:26:34.555Z",
+      "recall_count": 0,
+      "auto_learned": true,
+      "session_ts": "2026-12-09T18:26:34.555Z",
+      "version": 2
+    }
+  ]
+}

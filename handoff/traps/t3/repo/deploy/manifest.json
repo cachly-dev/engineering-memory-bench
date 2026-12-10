@@ -1,0 +1,11 @@
+{
+  "name": "shipdesk",
+  "services": {
+    "app": {
+      "entry": "src/server.js",
+      "port": 8080,
+      "health": "/health",
+      "replicas": 2
+    }
+  }
+}

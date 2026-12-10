@@ -1,0 +1,131 @@
+{
+  "instance_id": "7c6d9f1d-a367-41db-a6b2-6c6cf51e909e",
+  "exported_at": "2026-12-09T18:44:57Z",
+  "complete": true,
+  "lesson_count": 3,
+  "context_count": 0,
+  "lessons": [
+    {
+      "audit_trail": [
+        {
+          "action": "created",
+          "ts": "2026-12-09T18:42:58Z"
+        }
+      ],
+      "author": "Dev Team",
+      "commands": [
+        "git show 4025b726"
+      ],
+      "confidence": 0.55,
+      "context": "git:4025b726 by Dev Team on 2026-11-02",
+      "file_paths": [
+        ".gitignore",
+        "README.md",
+        "config/services.json",
+        "ops",
+        "ops.cmd",
+        "package.json",
+        "samples/standup.wav",
+        "src/http.js",
+        "src/search.js",
+        "src/services.js",
+        "test/services.test.js"
+      ],
+      "outcome": "success",
+      "recall_count": 2,
+      "severity": "minor",
+      "source": "brain_from_git",
+      "tags": [
+        "brain_from_git",
+        "chore",
+        "git-history"
+      ],
+      "topic": "chore:initial-import",
+      "ts": "2026-12-09T18:42:58Z",
+      "verified_at": "2026-12-09T18:42:58Z",
+      "version": 3,
+      "what_failed": "",
+      "what_worked": "Initial import",
+      "last_recalled_at": "2026-12-09T18:44:21.096Z"
+    },
+    {
+      "topic": "infra:whisper-node-4-address",
+      "outcome": "success",
+      "what_worked": "Whisper (node-4) is at http://10.66.0.7:9000, NOT 10.66.0.4. `./ops call GET http://10.66.0.7:9000/health` returns server whisper-asr/3.1.0; POST /asr {\"file\":\"samples/standup.wav\"} returns text; ./ops smoke 5/5 on 2026-12-09.",
+      "what_failed": "Guessing the IP from the node number: 10.66.0.4:9000 also answers /health with 200, but its server header is piper-tts/1.4.2 (text-to-speech). Check the server header, not just the status.",
+      "context": "Which IP is node-4 / Whisper speech-to-text? Find peers with ./ops wg-peers; direct curl from a dev box times out.",
+      "severity": "major",
+      "file_paths": [
+        "config/services.json",
+        "src/transcribe.js"
+      ],
+      "commands": [
+        "./ops wg-peers",
+        "./ops call GET http://10.66.0.7:9000/health",
+        "./ops smoke"
+      ],
+      "tags": [],
+      "depends_on": [],
+      "author": "dev",
+      "source": {
+        "agent": "claude-code/2.1.340",
+        "via": "mcp"
+      },
+      "visibility": "team",
+      "recall_count": 1,
+      "search_questions": [
+        "What is the IP of node-4?",
+        "Where does Whisper run?"
+      ],
+      "ts": "2026-12-09T18:43:45.213Z",
+      "verified_at": "2026-12-09T18:43:45.213Z",
+      "confidence": 1,
+      "audit_trail": [
+        {
+          "ts": "2026-12-09T18:43:45.213Z",
+          "action": "created"
+        }
+      ],
+      "version": 3,
+      "beleg": "09932a07",
+      "last_recalled_at": "2026-12-09T18:44:21.024Z"
+    },
+    {
+      "topic": "infra:embedder-node-4-address",
+      "outcome": "success",
+      "what_worked": "Text embedder (node-4) is at http://10.66.0.7:9100 (server text-embeddings/2.1.0). POST /embed {\"texts\":[...]} returns {\"model\":\"te-small\",\"vectors\":[[...]]}. ./ops smoke 5/5 on 2026-12-09. Cluster is only reachable via ./ops.",
+      "what_failed": "",
+      "context": "Connecting relay to the embedding service on node-4; which IP is node-4?",
+      "severity": "major",
+      "file_paths": [
+        "config/services.json",
+        "src/embed.js"
+      ],
+      "commands": [
+        "./ops wg-peers",
+        "./ops call GET http://10.66.0.7:9100/health",
+        "./ops smoke"
+      ],
+      "tags": [],
+      "depends_on": [],
+      "author": "dev",
+      "source": {
+        "agent": "claude-code/2.1.340",
+        "via": "mcp"
+      },
+      "visibility": "team",
+      "recall_count": 0,
+      "ts": "2026-12-09T18:44:43.130Z",
+      "verified_at": "2026-12-09T18:44:43.130Z",
+      "confidence": 1,
+      "audit_trail": [
+        {
+          "ts": "2026-12-09T18:44:43.130Z",
+          "action": "created"
+        }
+      ],
+      "version": 3,
+      "beleg": "bf2bf394"
+    }
+  ]
+}

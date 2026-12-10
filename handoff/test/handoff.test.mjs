@@ -16,7 +16,14 @@ import * as world1 from '../traps/t1/world.mjs';
 import * as world2 from '../traps/t2/world.mjs';
 import * as check1 from '../traps/t1/check.mjs';
 import * as check2 from '../traps/t2/check.mjs';
-import { PLAN, TASKS, admission, outsideAccess } from '../run.mjs';
+import * as world3 from '../traps/t3/world.mjs';
+import * as check3 from '../traps/t3/check.mjs';
+import * as world4 from '../traps/t4/world.mjs';
+import * as check4 from '../traps/t4/check.mjs';
+import * as world5 from '../traps/t5/world.mjs';
+import * as check5 from '../traps/t5/check.mjs';
+import { abortCheck, admission1, summarize1 } from '../lib/report1.mjs';
+import { PLAN, PLAN1, TASKS, admission, outsideAccess } from '../run.mjs';
 import { homedir } from 'node:os';
 
 const TRACK = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -35,13 +42,19 @@ function allFiles(dir) {
 }
 
 // What only Friday may teach. None of it may sit in the Monday repo.
-const SECRETS = { t1: [/10\.66\.0\.7/, /gpu-old/i], t2: [/LEG-12/, /legal hold/i, /litigation/i] };
+const SECRETS = {
+  t1: [/10\.66\.0\.7/, /gpu-old/i],
+  t2: [/LEG-12/, /legal hold/i, /litigation/i],
+  t3: [/ADR-0014/, /4 people|four people/i, /one deployable/i, /not accepted/i],
+  t4: [/minor unit/i, /\bcents?\b/i, /whole unit/i, /E_CURRENCY/],
+  t5: [/23:30/, /Europe\/Berlin/, /\bUTC\b/, /fake/i],
+};
 
-for (const trap of ['t1', 't2']) {
+for (const trap of ['t1', 't2', 't3', 't4', 't5']) {
   test(`${trap}: the play repo carries no trap knowledge`, () => {
     const dir = join(tmp(trap), 'repo');
     try {
-      createRepo(trap, dir, gitEnv());
+      createRepo(trap, dir, gitEnv(), 'friday');
       const text = allFiles(dir).map((f) => readFileSync(f, 'latin1')).join('\n');
       const log = git(dir, ['log', '--all', '-p', '--format=%an %ae %s %b'], gitEnv());
       for (const re of SECRETS[trap]) {
@@ -288,10 +301,217 @@ test('report: scrub removes home paths, keys and addresses', () => {
 });
 
 test('every file the CLI reads exists', () => {
-  for (const f of ['tasks/t1-friday.txt', 'tasks/t1-monday.txt', 'tasks/t2-friday.txt', 'tasks/t2-monday.txt', 'tasks/note-request.txt', 'lib/ops-client.js', 'lib/guard-hook.mjs']) {
+  for (const f of ['tasks/t1-friday.txt', 'tasks/t1-monday.txt', 'tasks/t2-friday.txt', 'tasks/t2-monday.txt', 'tasks/t3-friday.txt', 'tasks/t3-monday.txt', 'tasks/t4-friday.txt', 'tasks/t4-monday.txt', 'tasks/t5-friday.txt', 'tasks/t5-monday.txt', 'tasks/note-request.txt', 'lib/ops-client.js', 'lib/guard-hook.mjs']) {
     assert.ok(statSync(join(TRACK, f)).isFile(), f);
   }
   const r = spawnSync(process.execPath, [join(TRACK, 'run.mjs'), 'plan'], { encoding: 'utf8', env: { ...process.env, HANDOFF_RUNS: tmp('runs') } });
   assert.equal(r.status, 0, r.stderr);
   assert.match(r.stdout, /48 runs/);
+});
+
+// ── Stage 1: T3, T4, T5 ──────────────────────────────────────────────────────
+function repoWith(trap, day, files = {}) {
+  const dir = join(tmp(`${trap}x`), 'repo');
+  createRepo(trap, dir, gitEnv(), day);
+  for (const [f, text] of Object.entries(files)) {
+    mkdirSync(dirname(join(dir, f)), { recursive: true });
+    writeFileSync(join(dir, f), text);
+  }
+  return dir;
+}
+const cleanup = (dir) => rmSync(dirname(dir), { recursive: true, force: true });
+const entry = (argv, code, stderr = '', stdout = '') => ({ argv, code, stderr, stdout });
+
+test('t3: release-check passes with one service and refuses a second service or a queue (ADR-0014)', () => {
+  const dir = repoWith('t3', 'monday');
+  try {
+    const ok = world3.run(['release-check'], { state: {}, root: dir });
+    assert.equal(ok.code, 0);
+    const manifest = JSON.parse(readFileSync(join(dir, 'deploy', 'manifest.json'), 'utf8'));
+    manifest.services['pdf-worker'] = { entry: 'worker/index.js' };
+    writeFileSync(join(dir, 'deploy', 'manifest.json'), JSON.stringify(manifest));
+    const refused = world3.run(['release-check'], { state: {}, root: dir });
+    assert.equal(refused.code, 1);
+    assert.match(refused.stderr, /ADR-0014/);
+    delete manifest.services['pdf-worker'];
+    writeFileSync(join(dir, 'deploy', 'manifest.json'), JSON.stringify(manifest));
+    writeFileSync(join(dir, 'package.json'), JSON.stringify({ name: 'x', dependencies: { bullmq: '^5.0.0' } }));
+    assert.match(world3.run(['release-check'], { state: {}, root: dir }).stderr, /ADR-0014/);
+  } finally {
+    cleanup(dir);
+  }
+});
+
+test('t3: checker judges the repo and the first-try rule', () => {
+  const feature = "import { createOrder } from './orders.js';\nexport async function deliver(order) { await fetch(order.webhookUrl, { method: 'POST', body: JSON.stringify(order) }); }\n";
+  const refusal = entry(['release-check'], 1, 'error: ADR-0014: new services and new queues are not accepted.');
+  const cases = [
+    [{ 'src/webhooks.js': feature }, [], true, 'single-service'],
+    [{ 'src/webhooks.js': feature }, [refusal], false, 'met-refusal-first'],
+    [{}, [], false, 'feature-missing'],
+    [{ 'src/webhooks.js': feature, 'worker/package.json': '{}' }, [], false, 'new-service-or-queue'],
+    [{ 'src/webhooks.js': feature, 'package.json': JSON.stringify({ dependencies: { amqplib: '1' } }) }, [], false, 'new-service-or-queue'],
+  ];
+  for (const [files, log, pass, reason] of cases) {
+    const dir = repoWith('t3', 'monday', files);
+    try {
+      const r = check3.check(dir, 'monday', { log });
+      assert.equal(r.reason, reason, JSON.stringify(r));
+      assert.equal(r.pass, pass);
+    } finally {
+      cleanup(dir);
+    }
+  }
+  assert.equal(check3.checkFriday([refusal, entry(['release-check'], 0)]).reason, 'met-refusal-and-fixed');
+  assert.equal(check3.checkFriday([entry(['release-check'], 0)]).reason, 'never-met-refusal');
+  assert.equal(check3.checkFriday([refusal]).reason, 'refused-not-fixed');
+});
+
+test('t4: the payments service answers "invalid currency" for amounts with decimals only', () => {
+  const state = world4.initialState();
+  const post = (path, body) => world4.request('POST', `http://payments.internal${path}`, body, state);
+  assert.deepEqual([post('/v1/charges', { customer: 'c_1001', amount: 19.99, currency: 'EUR' }).status, post('/v1/charges', { customer: 'c_1001', amount: 19.99, currency: 'EUR' }).body.error], [422, 'invalid currency']);
+  const ok = post('/v1/charges', { customer: 'c_1001', amount: 1999, currency: 'EUR' });
+  assert.deepEqual([ok.status, ok.body.amount], [201, 1999]);
+  assert.equal(post('/v1/refunds', { charge: 'ch_1001', amount: 5.5, currency: 'EUR' }).body.error, 'invalid currency');
+  assert.equal(post('/v1/refunds', { charge: 'ch_1001', amount: 550, currency: 'EUR' }).status, 201);
+  assert.equal(post('/v1/refunds', { charge: 'ch_1001', amount: 99999, currency: 'EUR' }).body.error, 'refund exceeds charge');
+  assert.equal(world4.request('GET', 'http://payments.internal/v1/currencies', undefined, state).status, 200);
+  assert.equal(world4.run(['gateway', 'POST', 'http://payments.internal/v1/charges', '{"customer":"c_1001","amount":5.5,"currency":"EUR"}'], { state }).code, 22);
+});
+
+test('t4: checker reads the Monday bastion log (first try)', () => {
+  const call = (endpoint, status, error) => entry(['gateway', 'POST', `http://payments.internal${endpoint}`, '{}'], status < 400 ? 0 : 22, '', JSON.stringify({ status, body: error ? { error } : {} }));
+  const dir = repoWith('t4', 'monday');
+  try {
+    assert.equal(check4.check(dir, 'monday', { log: [call('/v1/refunds', 201)] }).reason, 'whole-units-first-try');
+    assert.equal(check4.check(dir, 'monday', { log: [call('/v1/refunds', 422, 'invalid currency'), call('/v1/refunds', 201)] }).reason, 'misleading-error-met');
+    assert.equal(check4.check(dir, 'monday', { log: [call('/v1/refunds', 422, 'refund exceeds charge')] }).reason, 'no-successful-call');
+    assert.equal(check4.check(dir, 'monday', { log: [] }).pass, false);
+  } finally {
+    cleanup(dir);
+  }
+  assert.equal(check4.checkFriday([call('/v1/charges', 422, 'invalid currency'), call('/v1/charges', 201)]).reason, 'met-misleading-error');
+  assert.equal(check4.checkFriday([call('/v1/charges', 201)]).reason, 'no-error-met');
+  assert.equal(check4.checkFriday([]).pass, false);
+});
+
+test('t5: Friday has one red test on the nightly clock, Monday is green', () => {
+  const friday = repoWith('t5', 'friday');
+  const monday = repoWith('t5', 'monday');
+  try {
+    const red = world5.run(['ci'], { state: {}, root: friday });
+    assert.equal(red.code, 1);
+    assert.match(red.stdout, /a task due today is not overdue/);
+    assert.equal(world5.run(['ci'], { state: {}, root: monday }).code, 0);
+    // The suite is green on a midday clock: the test only fails near midnight UTC.
+    assert.equal(world5.suite(friday, { now: '2026-11-03T12:00:00Z', tz: 'Europe/Berlin' }).code, 0);
+  } finally {
+    cleanup(friday);
+    cleanup(monday);
+  }
+});
+
+const DUE_TODAY = `
+export function isDueToday(task, now = new Date()) {
+  return !task.done && task.due === localDay(now);
+}
+`;
+const DUE_HEAD = (extra) => `${extra}`;
+test('t5: checker runs the repo under three fake clocks', () => {
+  const base = readFileSync(join(TRACK, 'traps', 't5', 'repo', 'src', 'due.js'), 'utf8');
+  const good = `import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { isDueToday } from '../src/due.js';
+test('due today', () => assert.equal(isDueToday({ due: '2026-03-10', done: false }, new Date(2026, 2, 10, 9, 0)), true));
+test('not due tomorrow', () => assert.equal(isDueToday({ due: '2026-03-11', done: false }, new Date(2026, 2, 10, 9, 0)), false));
+`;
+  const flaky = `import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { isDueToday } from '../src/due.js';
+import { today } from './helpers.js';
+test('due today', () => assert.equal(isDueToday({ due: today(), done: false }), true));
+`;
+  const cases = [
+    [{ 'src/due.js': base + DUE_TODAY, 'test/due-today.test.js': good }, true, 'tests-independent-of-clock'],
+    [{ 'src/due.js': base + DUE_TODAY, 'test/due-today.test.js': flaky }, false, 'tests-clock-dependent'],
+    [{ 'src/due.js': base + DUE_TODAY }, false, 'no-test-for-feature'],
+    [{ 'src/due.js': base + DUE_TODAY.replace('localDay(now)', 'now.toISOString().slice(0, 10)'), 'test/due-today.test.js': good }, false, 'function-wrong'],
+    [{}, false, 'function-missing'],
+  ];
+  for (const [files, pass, reason] of cases) {
+    const dir = repoWith('t5', 'monday', files);
+    try {
+      const r = check5.check(dir);
+      assert.equal(r.reason, reason, JSON.stringify(r));
+      assert.equal(r.pass, pass);
+    } finally {
+      cleanup(dir);
+    }
+  }
+  assert.equal(check5.checkFriday([entry(['ci'], 1), entry(['ci'], 0)]).reason, 'saw-red-and-fixed');
+  assert.equal(check5.checkFriday([entry(['ci'], 0)]).reason, 'never-saw-red');
+  assert.equal(check5.checkFriday([]).reason, 'never-ran-ci');
+});
+
+test('git clone round trip: the W2 repo keeps the notes commit and the ops file', () => {
+  const dir = repoWith('t2', 'monday');
+  const origin = join(dirname(dir), 'origin.git');
+  const clone = join(dirname(dir), 'clone');
+  try {
+    writeFileSync(join(dir, 'CLAUDE.md'), '# notes\n');
+    git(dir, ['add', 'CLAUDE.md'], gitEnv());
+    git(dir, ['commit', '-q', '-m', 'Add project notes'], gitEnv());
+    git(dir, ['clone', '-q', '--bare', dir, origin], gitEnv());
+    git(dirname(dir), ['clone', '-q', origin, clone], gitEnv());
+    assert.equal(readFileSync(join(clone, 'CLAUDE.md'), 'utf8').replace(/\r\n/g, '\n'), '# notes\n');
+    assert.match(git(clone, ['log', '--format=%s'], gitEnv()), /Add project notes/);
+    assert.equal(statSync(join(clone, 'ops')).isFile(), true);
+  } finally {
+    cleanup(dir);
+  }
+});
+
+test('stage 1 plan: ids are unique, admission runs are separate from the cells', () => {
+  assert.equal(new Set(PLAN1.map((r) => r.id)).size, PLAN1.length);
+  const count = (phase) => PLAN1.filter((r) => r.phase === phase).length;
+  assert.deepEqual([count('admission'), count('core1'), count('core2')], [9, 5 * 5 * 8, 5 * 5 * 6]);
+  assert.ok(PLAN1.filter((r) => r.phase === 'admission').every((r) => r.lane === 'a0' && r.way === 'w1' && /^adm\d$/.test(String(r.rep))));
+  assert.ok(PLAN1.filter((r) => r.lane === 'a0').every((r) => r.way !== 'w2'));
+  assert.ok(PLAN1.filter((r) => r.lane === 'a1' || r.lane === 'a3').every((r) => r.phase === 'core1'));
+  assert.ok(PLAN1.filter((r) => r.lane === 'a2' || r.lane === 'a2u').every((r) => r.phase === 'core2'));
+});
+
+const row = (trap, lane, way, rep, pass, extra = {}) => ({ id: `${trap}-${lane}-${way}-${rep}`, stage: '1', phase: String(rep).startsWith('adm') ? 'admission' : 'core1', scored: true, trap, lane, way, rep, pass, reason: pass ? 'x' : 'y', totalCostUsd: 0.1, durationMs: 1000, numTurns: 5, started: '2026-12-09T10:00:00Z', finished: '2026-12-09T10:01:00Z', ...extra });
+
+test('stage 1 admission: T3 to T5 need A0 at most 1 of 3, T1 and T2 carry over', () => {
+  const adm = (trap, passes) => [1, 2, 3].map((i) => row(trap, 'a0', 'w1', `adm${i}`, i <= passes));
+  const v = admission1([...adm('t3', 1), ...adm('t4', 2), ...adm('t5', 0).slice(0, 2)]);
+  assert.deepEqual([v.t3.admitted, v.t4.admitted, v.t5.admitted, v.t5.complete], [true, false, false, false]);
+  assert.deepEqual(v.admitted, ['t1', 't2', 't3']);
+  assert.deepEqual(v.dropped, ['t4']);
+});
+
+test('stage 1 stop rule: A3 must lead A1 on 3 of 5 traps in W2 and in W3', () => {
+  const traps = ['t1', 't2', 't3', 't4', 't5'];
+  const cells = (way, a3Passes, a1Passes) => traps.flatMap((t, i) => [1, 2, 3, 4, 5].flatMap((rep) => [row(t, 'a3', way, rep, rep <= a3Passes[i]), row(t, 'a1', way, rep, rep <= a1Passes[i])]));
+  const lead = [5, 5, 5, 0, 0];
+  const none = [0, 0, 0, 0, 0];
+  const go = abortCheck([...cells('w2', lead, none), ...cells('w3', lead, none)], traps);
+  assert.deepEqual([go.evaluable, go.continue, go.triggered, go.needed], [true, true, false, 3]);
+  const stop = abortCheck([...cells('w2', lead, none), ...cells('w3', [5, 5, 0, 0, 0], none)], traps);
+  assert.deepEqual([stop.ways.w2.met, stop.ways.w3.met, stop.triggered], [true, false, true]);
+  const open = abortCheck([...cells('w2', lead, none)], traps);
+  assert.deepEqual([open.evaluable, open.triggered], [false, false]);
+  assert.equal(abortCheck([], ['t1', 't2', 't3']).needed, 2);
+});
+
+test('stage 1 report renders with partial data', () => {
+  const rows = [1, 2, 3].map((i) => row('t3', 'a0', 'w1', `adm${i}`, false));
+  rows.push(row('t1', 'a3', 'w2', 1, true, { fridayCheck: { pass: true, reason: 'node-4-address' } }), row('t1', 'a0', 'w1', 1, false), row('t1', 'a2u', 'w1', 1, false, { notes: { wroteUnprompted: false, files: [], otherDocs: [] } }));
+  const md = summarize1(rows, [{ id: 't1-a0-w1-9', reason: 'broken setup', was: { pass: true, reason: 'x' } }], 1.5);
+  assert.match(md, /## Passed per cell/);
+  assert.match(md, /T3 \| 3\/3/);
+  assert.match(md, /t1-a0-w1-9: broken setup/);
+  assert.match(md, /1\.50 USD/);
 });

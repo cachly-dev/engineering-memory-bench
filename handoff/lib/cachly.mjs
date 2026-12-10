@@ -91,9 +91,13 @@ export async function deleteBrain(instanceId) {
   return (await api('DELETE', `/api/v1/instances/${guard(instanceId)}`, accountKey())).status;
 }
 
-// The key a run uses: a bound key when the account allows it, else the account key.
+// The key a run uses: a bound key (limited to the run's own test Brain). The account
+// key only with HANDOFF_ALLOW_ACCOUNT_KEY=1.
 export function runKey(bound) {
-  return bound?.ok ? bound.key : accountKey();
+  if (bound?.ok) return bound.key;
+  // The account key can reach the operator's own Brains. An agent must never hold it.
+  if (process.env.HANDOFF_ALLOW_ACCOUNT_KEY !== '1') throw new Error(`no bound key (HTTP ${bound?.status}); refusing to give the account key to a run`);
+  return accountKey();
 }
 
 // `npx @cachly-dev/mcp-server@<v> init --editor <claude|codex>` in the play repo,

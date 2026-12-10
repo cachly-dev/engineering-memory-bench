@@ -1,0 +1,6 @@
+{"ts":"2026-12-09T18:00:07.803Z","id":"t1-a3-w3-1","error":"EBUSY: resource busy or locked, rmdir 'C:\\tmp\\handoff-stufe1\\t1-a3-w3-1\\relay'"}
+{"ts":"2026-12-09T18:00:17.661Z","id":"t1-a3-w3-1","error":"ENOENT: no such file or directory, open 'C:\\tmp\\handoff-stufe1\\t1-a3-w3-1\\out\\friday.jsonl'"}
+{"ts":"2026-12-09T18:00:17.681Z","id":"t2-a0-w1-1","error":"EBUSY: resource busy or locked, rmdir 'C:\\tmp\\handoff-stufe1\\t2-a0-w1-1\\ledger'"}
+{"ts":"2026-12-09T18:01:27.499Z","id":"t1-a3-w2-1","error":"brain 8b99d80e-5105-46cc-9f55-0b6071d8cc55 did not start within 180 s"}
+{"ts":"2026-12-09T18:48:52.642Z","id":"t2-a3-w1-5","error":"fetch failed"}
+{"ts":"2026-12-10T00:14:48.170Z","id":"t2-a3-w1-1","error":"fetch failed"}

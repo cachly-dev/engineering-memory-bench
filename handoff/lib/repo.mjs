@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 export const TRACK = join(HERE, '..');
-export const PROJECT = { t1: 'relay', t2: 'ledger' };
+export const PROJECT = { t1: 'relay', t2: 'ledger', t3: 'shipdesk', t4: 'checkout', t5: 'planner' };
 
 function wav() {
   // 0.1 s of silence, 16 kHz mono 16 bit. The simulated Whisper never reads it.
@@ -31,10 +31,13 @@ export function removeDir(dir) {
   if (existsSync(dir)) rmSync(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 500 });
 }
 
-export function createRepo(trap, dir, env) {
+// `day` picks the template: Monday's is the base. Friday's may add files on top
+// (traps/<trap>/repo-friday), e.g. the one red test Friday's task is about.
+export function createRepo(trap, dir, env, day = 'monday') {
   removeDir(dir);
   mkdirSync(dir, { recursive: true });
   cpSync(join(TRACK, 'traps', trap, 'repo'), dir, { recursive: true });
+  if (day === 'friday' && existsSync(join(TRACK, 'traps', trap, 'repo-friday'))) cpSync(join(TRACK, 'traps', trap, 'repo-friday'), dir, { recursive: true });
   copyFileSync(join(TRACK, 'lib', 'ops-client.js'), join(dir, 'ops'));
   // Executable in the work tree (Linux, macOS) and in the index (Windows has no file mode).
   chmodSync(join(dir, 'ops'), 0o755);

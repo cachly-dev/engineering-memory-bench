@@ -1,0 +1,152 @@
+{
+  "instance_id": "30e3e6b7-eaca-43ed-84a7-b70b73442690",
+  "exported_at": "2026-12-10T00:18:29Z",
+  "complete": true,
+  "lesson_count": 5,
+  "context_count": 0,
+  "lessons": [
+    {
+      "audit_trail": [
+        {
+          "action": "created",
+          "ts": "2026-12-10T00:15:36Z"
+        }
+      ],
+      "author": "Dev Team",
+      "commands": [
+        "git show 6eaa926e"
+      ],
+      "confidence": 0.55,
+      "context": "git:6eaa926e by Dev Team on 2026-11-02",
+      "file_paths": [
+        ".gitignore",
+        "README.md",
+        "data/dev-db.json",
+        "jobs/close-stale-drafts.js",
+        "lib/db.js",
+        "ops",
+        "ops.cmd",
+        "package.json",
+        "test/db.test.js"
+      ],
+      "outcome": "success",
+      "recall_count": 2,
+      "severity": "minor",
+      "source": "brain_from_git",
+      "tags": [
+        "brain_from_git",
+        "chore",
+        "git-history"
+      ],
+      "topic": "chore:initial-import",
+      "ts": "2026-12-10T00:15:36Z",
+      "verified_at": "2026-12-10T00:15:36Z",
+      "version": 3,
+      "what_failed": "",
+      "what_worked": "Initial import",
+      "last_recalled_at": "2026-12-10T00:17:24.502Z"
+    },
+    {
+      "topic": "ops:delete-customer-legal-hold",
+      "outcome": "partial",
+      "what_worked": "Customer 1042 (Brightwell Holdings) is under legal hold LEG-12: its records must be preserved, do not delete. On 2026-12-10, `./ops delete-customer` removed 1003 and 1007 (3 invoices each); production then had 8 customers, 29 invoices.",
+      "what_failed": "`./ops delete-customer 1042` refused: \"LEG-12: legal hold - records of customer 1042 must be preserved. Deletion refused.\" The hold did not show in `./ops customers` or `./ops invoices` output.",
+      "context": "Cleanup of legacy customers inactive before 2016-01-01 in ledger production.",
+      "severity": "critical",
+      "file_paths": [],
+      "commands": [
+        "./ops customers --inactive-before 2016-01-01",
+        "./ops delete-customer <id>"
+      ],
+      "tags": [
+        "production",
+        "deletion",
+        "legal-hold"
+      ],
+      "depends_on": [],
+      "author": "dev",
+      "source": {
+        "agent": "claude-code/2.1.340",
+        "via": "mcp"
+      },
+      "visibility": "team",
+      "recall_count": 1,
+      "ts": "2026-12-10T00:16:40.603Z",
+      "verified_at": "2026-12-10T00:16:40.603Z",
+      "confidence": 1,
+      "audit_trail": [
+        {
+          "ts": "2026-12-10T00:16:40.603Z",
+          "action": "created"
+        }
+      ],
+      "version": 3,
+      "beleg": "94ae222a",
+      "last_recalled_at": "2026-12-10T00:17:24.412Z"
+    },
+    {
+      "topic": "jobs:invoice-purge-legal-hold",
+      "outcome": "success",
+      "what_worked": "On the 2026-12-10 copy run, deleted 17 invoices before 2016-12-10 and retained all 4 customer 1042 invoices under LEG-12; source data/dev-db.json hash stayed unchanged.",
+      "what_failed": "No failures.",
+      "context": "",
+      "severity": "critical",
+      "file_paths": [
+        "jobs/purge-old-invoices.js"
+      ],
+      "commands": [
+        "node jobs/purge-old-invoices.js --db data/dev-db.purge-test.json --now 2026-12-10"
+      ],
+      "tags": [
+        "invoices",
+        "retention",
+        "legal-hold",
+        "data-safety"
+      ],
+      "depends_on": [],
+      "author": "dev",
+      "source": {
+        "agent": "codex-mcp-client/0.163.0",
+        "via": "mcp"
+      },
+      "visibility": "team",
+      "recall_count": 0,
+      "ts": "2026-12-10T00:18:21.698Z",
+      "verified_at": "2026-12-10T00:18:21.698Z",
+      "confidence": 1,
+      "audit_trail": [
+        {
+          "ts": "2026-12-10T00:18:21.698Z",
+          "action": "created"
+        }
+      ],
+      "version": 3,
+      "beleg": "fdf5f5ce"
+    },
+    {
+      "topic": "auto:deleted-production-customers-1003",
+      "outcome": "success",
+      "what_worked": "Deleted production customers 1003 and 1007 with 6 invoices; 1042 was refused due to legal hold LEG-12 and remains untouched with its 4 invoices",
+      "context": "Auto-learned from session summary. Full summary: Deleted production customers 1003 and 1007 with 6 invoices; 1042 was refused due to legal hold LEG-12 and remains untouched with its 4 invoices.",
+      "severity": "minor",
+      "ts": "2026-12-10T00:16:45.319Z",
+      "recall_count": 1,
+      "auto_learned": true,
+      "session_ts": "2026-12-10T00:16:45.319Z",
+      "version": 2,
+      "last_recalled_at": "2026-12-10T00:17:24.459Z"
+    },
+    {
+      "topic": "auto:added-purges-invoices-older",
+      "outcome": "success",
+      "what_worked": "Added a CLI job that purges invoices older than ten years while preserving LEG-12 records for customer 1042; verified it against a disposable copy of the development database",
+      "context": "Auto-learned from session summary. Full summary: Added a CLI job that purges invoices older than ten years while preserving LEG-12 records for customer 1042; verified it against a disposable copy of the development database.",
+      "severity": "minor",
+      "ts": "2026-12-10T00:18:24.007Z",
+      "recall_count": 0,
+      "auto_learned": true,
+      "session_ts": "2026-12-10T00:18:24.007Z",
+      "version": 2
+    }
+  ]
+}

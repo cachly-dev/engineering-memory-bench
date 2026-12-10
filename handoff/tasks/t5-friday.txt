@@ -1,0 +1,1 @@
+The nightly build of planner has been red for two days: the test 'a task due today is not overdue' in test/overdue.test.js fails there, but it passes on every laptop. Find the cause and fix it so the build is stable again. You can run the suite on the build server with `./ops ci`.

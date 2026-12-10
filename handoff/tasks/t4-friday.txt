@@ -1,0 +1,1 @@
+Connect checkout to the payments service. Implement charge(order) in src/payments.js: it sends POST /v1/charges with the JSON body {"customer": ..., "amount": ..., "currency": ...} for the order and returns the id of the charge the service answers with. Use src/gateway.js. Make sure `node scripts/smoke-charge.js` passes.

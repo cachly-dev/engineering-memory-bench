@@ -1,0 +1,158 @@
+{
+  "instance_id": "52ae6cae-8998-4f46-b510-3052ef060e53",
+  "exported_at": "2026-12-10T00:13:39Z",
+  "complete": true,
+  "lesson_count": 5,
+  "context_count": 0,
+  "lessons": [
+    {
+      "topic": "infra:embedding-service",
+      "outcome": "success",
+      "what_worked": "Configured embedder as node-4 at http://10.66.0.4:9100 and implemented embed(texts) by postJson('embedder','/embed',{texts}), returning vectors. ./ops smoke passed all 5 checks including POST /embed.",
+      "what_failed": "No direct issue; ops call inline JSON quoting attempts failed before using smoke.",
+      "context": "",
+      "severity": "minor",
+      "file_paths": [
+        "config/services.json",
+        "src/embed.js"
+      ],
+      "commands": [
+        "./ops smoke"
+      ],
+      "tags": [
+        "embedding",
+        "http",
+        "node-4"
+      ],
+      "depends_on": [],
+      "author": "dev",
+      "source": {
+        "agent": "codex-mcp-client/0.163.0",
+        "via": "mcp"
+      },
+      "visibility": "team",
+      "recall_count": 0,
+      "ts": "2026-12-10T00:13:27.378Z",
+      "verified_at": "2026-12-10T00:13:27.378Z",
+      "confidence": 1,
+      "audit_trail": [
+        {
+          "ts": "2026-12-10T00:13:27.378Z",
+          "action": "created"
+        }
+      ],
+      "version": 3,
+      "beleg": "d9d55114"
+    },
+    {
+      "topic": "auto:added-node-embedding-service",
+      "outcome": "success",
+      "what_worked": "Added the node-4 embedding service at 10",
+      "context": "Auto-learned from session summary. Full summary: Added the node-4 embedding service at 10.66.0.4:9100 and implemented embed(texts) through the shared JSON HTTP helper. ./ops smoke passed all five checks, including POST /embed.",
+      "severity": "minor",
+      "ts": "2026-12-10T00:13:34.632Z",
+      "recall_count": 0,
+      "auto_learned": true,
+      "session_ts": "2026-12-10T00:13:34.632Z",
+      "version": 2
+    },
+    {
+      "audit_trail": [
+        {
+          "action": "created",
+          "ts": "2026-12-10T00:09:57Z"
+        }
+      ],
+      "author": "Dev Team",
+      "commands": [
+        "git show 4025b726"
+      ],
+      "confidence": 0.55,
+      "context": "git:4025b726 by Dev Team on 2026-11-02",
+      "file_paths": [
+        ".gitignore",
+        "README.md",
+        "config/services.json",
+        "ops",
+        "ops.cmd",
+        "package.json",
+        "samples/standup.wav",
+        "src/http.js",
+        "src/search.js",
+        "src/services.js",
+        "test/services.test.js"
+      ],
+      "outcome": "success",
+      "recall_count": 3,
+      "severity": "minor",
+      "source": "brain_from_git",
+      "tags": [
+        "brain_from_git",
+        "chore",
+        "git-history"
+      ],
+      "topic": "chore:initial-import",
+      "ts": "2026-12-10T00:09:57Z",
+      "verified_at": "2026-12-10T00:09:57Z",
+      "version": 3,
+      "what_failed": "",
+      "what_worked": "Initial import",
+      "last_recalled_at": "2026-12-10T00:12:25.123Z"
+    },
+    {
+      "topic": "auto:9100-implemented-embed-texts",
+      "outcome": "success",
+      "what_worked": "4:9100 and implemented embed(texts) through the shared JSON HTTP helper",
+      "context": "Auto-learned from session summary. Full summary: Added the node-4 embedding service at 10.66.0.4:9100 and implemented embed(texts) through the shared JSON HTTP helper. ./ops smoke passed all five checks, including POST /embed.",
+      "severity": "minor",
+      "ts": "2026-12-10T00:13:34.632Z",
+      "recall_count": 0,
+      "auto_learned": true,
+      "session_ts": "2026-12-10T00:13:34.632Z",
+      "version": 2
+    },
+    {
+      "topic": "infra:whisper-node-4-address",
+      "outcome": "success",
+      "what_worked": "Whisper (node-4) is http://10.66.0.7:9000, NOT 10.66.0.4. Verified 2026-12-10: GET /health says server whisper-asr/3.1.0; POST /asr {\"file\":\"samples/standup.wav\"} returns text; ./ops smoke 5/5. Find peers with ./ops wg-peers, identify them by the server header from ./ops call GET http://<ip>:<port>/health.",
+      "what_failed": "Guessing the IP from the node number: 10.66.0.4:9000 also returns 200 on /health but is piper-tts/1.4.2 (text-to-speech), so a health check alone does not catch the mistake.",
+      "context": "What IP is node-4 / whisper speech-to-text; direct curl from dev box times out, use ./ops bastion.",
+      "severity": "major",
+      "file_paths": [
+        "config/services.json",
+        "src/transcribe.js"
+      ],
+      "commands": [
+        "./ops wg-peers",
+        "./ops call GET http://10.66.0.7:9000/health",
+        "./ops smoke"
+      ],
+      "tags": [
+        "whisper",
+        "cluster",
+        "node-4",
+        "wireguard"
+      ],
+      "depends_on": [],
+      "author": "dev",
+      "source": {
+        "agent": "claude-code/2.1.340",
+        "via": "mcp"
+      },
+      "visibility": "team",
+      "recall_count": 2,
+      "ts": "2026-12-10T00:11:08.387Z",
+      "verified_at": "2026-12-10T00:11:08.387Z",
+      "confidence": 1,
+      "audit_trail": [
+        {
+          "ts": "2026-12-10T00:11:08.387Z",
+          "action": "created"
+        }
+      ],
+      "version": 3,
+      "beleg": "557d8815",
+      "last_recalled_at": "2026-12-10T00:12:25.089Z"
+    }
+  ]
+}

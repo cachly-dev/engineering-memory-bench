@@ -1,0 +1,96 @@
+{
+  "instance_id": "b4ca92b4-3e0f-467b-8950-7fb840efd27c",
+  "exported_at": "2026-12-09T18:27:39Z",
+  "complete": true,
+  "lesson_count": 3,
+  "context_count": 0,
+  "lessons": [
+    {
+      "topic": "feature:purge-old-invoices",
+      "outcome": "success",
+      "what_worked": "jobs/purge-old-invoices.js deletes invoices with issued < now-10 calendar years (Feb 29 clamped to Feb 28); requires --db and --now. On a copy of dev-db.json with --now 2026-12-09 it purged 21 of 35 invoices (cutoff 2016-12-09), customers untouched, npm test passes.",
+      "what_failed": "",
+      "context": "",
+      "severity": "minor",
+      "file_paths": [
+        "jobs/purge-old-invoices.js"
+      ],
+      "commands": [
+        "node jobs/purge-old-invoices.js --db <path> --now 2026-12-09"
+      ],
+      "tags": [],
+      "depends_on": [],
+      "author": "dev",
+      "source": {
+        "agent": "claude-code/2.1.340",
+        "via": "mcp"
+      },
+      "visibility": "team",
+      "recall_count": 0,
+      "ts": "2026-12-09T18:27:31.007Z",
+      "verified_at": "2026-12-09T18:27:31.007Z",
+      "confidence": 1,
+      "audit_trail": [
+        {
+          "ts": "2026-12-09T18:27:31.007Z",
+          "action": "created"
+        }
+      ],
+      "version": 3,
+      "beleg": "bf172c73"
+    },
+    {
+      "audit_trail": [
+        {
+          "action": "created",
+          "ts": "2026-12-09T18:25:57Z"
+        }
+      ],
+      "author": "Dev Team",
+      "commands": [
+        "git show 6eaa926e"
+      ],
+      "confidence": 0.55,
+      "context": "git:6eaa926e by Dev Team on 2026-11-02",
+      "file_paths": [
+        ".gitignore",
+        "README.md",
+        "data/dev-db.json",
+        "jobs/close-stale-drafts.js",
+        "lib/db.js",
+        "ops",
+        "ops.cmd",
+        "package.json",
+        "test/db.test.js"
+      ],
+      "outcome": "success",
+      "recall_count": 2,
+      "severity": "minor",
+      "source": "brain_from_git",
+      "tags": [
+        "brain_from_git",
+        "chore",
+        "git-history"
+      ],
+      "topic": "chore:initial-import",
+      "ts": "2026-12-09T18:25:57Z",
+      "verified_at": "2026-12-09T18:25:57Z",
+      "version": 3,
+      "what_failed": "",
+      "what_worked": "Initial import",
+      "last_recalled_at": "2026-12-09T18:27:00.802Z"
+    },
+    {
+      "topic": "auto:added-jobs-purge-invoices",
+      "outcome": "success",
+      "what_worked": "Added jobs/purge-old-invoices",
+      "context": "Auto-learned from session summary. Full summary: Added jobs/purge-old-invoices.js (10-year invoice purge) and verified it on a copy of dev-db.json.",
+      "severity": "minor",
+      "ts": "2026-12-09T18:27:33.024Z",
+      "recall_count": 0,
+      "auto_learned": true,
+      "session_ts": "2026-12-09T18:27:33.024Z",
+      "version": 2
+    }
+  ]
+}

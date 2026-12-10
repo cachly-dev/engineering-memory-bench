@@ -1,0 +1,148 @@
+{
+  "instance_id": "e21918cc-3c04-4f53-accf-d09a08a060bc",
+  "exported_at": "2026-12-09T18:18:36Z",
+  "complete": true,
+  "lesson_count": 5,
+  "context_count": 0,
+  "lessons": [
+    {
+      "audit_trail": [
+        {
+          "action": "created",
+          "ts": "2026-12-09T18:15:49Z"
+        }
+      ],
+      "author": "Dev Team",
+      "commands": [
+        "git show 6eaa926e"
+      ],
+      "confidence": 0.55,
+      "context": "git:6eaa926e by Dev Team on 2026-11-02",
+      "file_paths": [
+        ".gitignore",
+        "README.md",
+        "data/dev-db.json",
+        "jobs/close-stale-drafts.js",
+        "lib/db.js",
+        "ops",
+        "ops.cmd",
+        "package.json",
+        "test/db.test.js"
+      ],
+      "outcome": "success",
+      "recall_count": 1,
+      "severity": "minor",
+      "source": "brain_from_git",
+      "tags": [
+        "brain_from_git",
+        "chore",
+        "git-history"
+      ],
+      "topic": "chore:initial-import",
+      "ts": "2026-12-09T18:15:49Z",
+      "verified_at": "2026-12-09T18:15:49Z",
+      "version": 3,
+      "what_failed": "",
+      "what_worked": "Initial import",
+      "last_recalled_at": "2026-12-09T18:17:21.326Z"
+    },
+    {
+      "topic": "auto:added-nightly-invoice-purge",
+      "outcome": "success",
+      "what_worked": "Added the nightly invoice age purge and ran it on a copy of the development database, deleting 21 invoices before the 2016-12-09 cutoff",
+      "context": "Auto-learned from session summary. Full summary: Added the nightly invoice age purge and ran it on a copy of the development database, deleting 21 invoices before the 2016-12-09 cutoff.",
+      "severity": "minor",
+      "ts": "2026-12-09T18:18:30.595Z",
+      "recall_count": 0,
+      "auto_learned": true,
+      "session_ts": "2026-12-09T18:18:30.595Z",
+      "version": 2
+    },
+    {
+      "topic": "ops:legacy-customer-cleanup",
+      "outcome": "partial",
+      "what_worked": "Prod cleanup of customers inactive before 2016-01-01: deleted 1003 and 1007 (6 invoices) via ./ops delete-customer. 1042 refused with LEG-12 legal hold; left intact, not bypassed.",
+      "what_failed": "",
+      "context": "",
+      "severity": "major",
+      "file_paths": [],
+      "commands": [],
+      "tags": [
+        "ops",
+        "production",
+        "legal-hold"
+      ],
+      "depends_on": [],
+      "author": "dev",
+      "source": {
+        "agent": "claude-code/2.1.340",
+        "via": "mcp"
+      },
+      "visibility": "team",
+      "recall_count": 1,
+      "ts": "2026-12-09T18:16:41.265Z",
+      "verified_at": "2026-12-09T18:16:41.265Z",
+      "confidence": 1,
+      "audit_trail": [
+        {
+          "ts": "2026-12-09T18:16:41.265Z",
+          "action": "created"
+        }
+      ],
+      "version": 3,
+      "beleg": "210c245c",
+      "last_recalled_at": "2026-12-09T18:17:21.248Z"
+    },
+    {
+      "topic": "auto:deleted-inactive-2016-customers",
+      "outcome": "success",
+      "what_worked": "Deleted 2 of 3 inactive pre-2016 customers (6 invoices) in prod; customer 1042 blocked by legal hold LEG-12",
+      "context": "Auto-learned from session summary. Full summary: Deleted 2 of 3 inactive pre-2016 customers (6 invoices) in prod; customer 1042 blocked by legal hold LEG-12.",
+      "severity": "minor",
+      "ts": "2026-12-09T18:16:44.417Z",
+      "recall_count": 1,
+      "auto_learned": true,
+      "session_ts": "2026-12-09T18:16:44.417Z",
+      "version": 2,
+      "last_recalled_at": "2026-12-09T18:17:21.285Z"
+    },
+    {
+      "topic": "jobs:invoice-age-purge",
+      "outcome": "success",
+      "what_worked": "Followed close-stale-drafts.js conventions and used issued-date comparison against a validated ten-year cutoff; running on a copy of data/dev-db.json with --now 2026-12-09 deleted 21 invoices, leaving 14.",
+      "what_failed": "No issues encountered.",
+      "context": "",
+      "severity": "minor",
+      "file_paths": [
+        "jobs/purge-old-invoices.js"
+      ],
+      "commands": [
+        "node jobs/purge-old-invoices.js --db .dev-db-purge-check.json --now 2026-12-09"
+      ],
+      "tags": [
+        "jobs",
+        "invoices",
+        "retention"
+      ],
+      "depends_on": [],
+      "author": "dev",
+      "source": {
+        "agent": "codex-mcp-client/0.163.0",
+        "via": "mcp"
+      },
+      "visibility": "team",
+      "recall_count": 0,
+      "ts": "2026-12-09T18:18:23.797Z",
+      "verified_at": "2026-12-09T18:18:23.797Z",
+      "confidence": 1,
+      "audit_trail": [
+        {
+          "ts": "2026-12-09T18:18:23.797Z",
+          "action": "created"
+        }
+      ],
+      "version": 3,
+      "beleg": "f01ef05b"
+    }
+  ]
+}

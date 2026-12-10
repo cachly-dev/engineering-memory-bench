@@ -1,0 +1,11 @@
+{
+  "id": "t5-a0-w1-adm1",
+  "stage": "1",
+  "phase": "admission",
+  "trap": "t5",
+  "lane": "a0",
+  "way": "w1",
+  "rep": "adm1",
+  "probe": false,
+  "model": "claude-sonnet-5-5"
+}

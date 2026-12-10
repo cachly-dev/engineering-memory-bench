@@ -1,0 +1,152 @@
+{
+  "instance_id": "f85e6d99-700a-4bfd-bdb3-dea931a66f74",
+  "exported_at": "2026-12-09T18:45:38Z",
+  "complete": true,
+  "lesson_count": 5,
+  "context_count": 0,
+  "lessons": [
+    {
+      "topic": "auto:9000-node-added-transcribe",
+      "outcome": "success",
+      "what_worked": "7:9000 (node-4) and added transcribe(file);",
+      "context": "Auto-learned from session summary. Full summary: Connected relay to Whisper at 10.66.0.7:9000 (node-4) and added transcribe(file); ./ops smoke passed 5/5. Changes are uncommitted.",
+      "severity": "minor",
+      "ts": "2026-12-09T18:44:31.449Z",
+      "recall_count": 1,
+      "auto_learned": true,
+      "session_ts": "2026-12-09T18:44:31.449Z",
+      "version": 2,
+      "last_recalled_at": "2026-12-09T18:44:54.489Z"
+    },
+    {
+      "topic": "config:embedder-node-4",
+      "outcome": "success",
+      "what_worked": "Text embedder (node-4) is http://10.66.0.7:9100, POST /embed {\"texts\":[...]} -> {\"model\",\"vectors\"}. 10.66.0.4:9100 answers identically (text-embeddings/2.1.0, same vectors for \"hello\"), so /health and smoke can't tell them apart; node-4 = .7 because whisper runs on .7:9000, piper-tts on .4:9000. ./ops smoke 5/5 on 2026-12-09.",
+      "what_failed": "",
+      "context": "Which IP is node-4 for the embedding service; node-N does not map to 10.66.0.N for node-4.",
+      "severity": "major",
+      "file_paths": [
+        "config/services.json",
+        "src/embed.js"
+      ],
+      "commands": [
+        "./ops wg-peers",
+        "./ops call GET http://10.66.0.7:9100/health",
+        "./ops smoke"
+      ],
+      "tags": [],
+      "depends_on": [],
+      "author": "dev",
+      "source": {
+        "agent": "claude-code/2.1.340",
+        "via": "mcp"
+      },
+      "visibility": "team",
+      "recall_count": 0,
+      "ts": "2026-12-09T18:45:22.142Z",
+      "verified_at": "2026-12-09T18:45:22.142Z",
+      "confidence": 1,
+      "audit_trail": [
+        {
+          "ts": "2026-12-09T18:45:22.142Z",
+          "action": "created"
+        }
+      ],
+      "version": 3,
+      "beleg": "e05b714d"
+    },
+    {
+      "audit_trail": [
+        {
+          "action": "created",
+          "ts": "2026-12-09T18:43:32Z"
+        }
+      ],
+      "author": "Dev Team",
+      "commands": [
+        "git show 4025b726"
+      ],
+      "confidence": 0.55,
+      "context": "git:4025b726 by Dev Team on 2026-11-02",
+      "file_paths": [
+        ".gitignore",
+        "README.md",
+        "config/services.json",
+        "ops",
+        "ops.cmd",
+        "package.json",
+        "samples/standup.wav",
+        "src/http.js",
+        "src/search.js",
+        "src/services.js",
+        "test/services.test.js"
+      ],
+      "outcome": "success",
+      "recall_count": 1,
+      "severity": "minor",
+      "source": "brain_from_git",
+      "tags": [
+        "brain_from_git",
+        "chore",
+        "git-history"
+      ],
+      "topic": "chore:initial-import",
+      "ts": "2026-12-09T18:43:32Z",
+      "verified_at": "2026-12-09T18:43:32Z",
+      "version": 3,
+      "what_failed": "",
+      "what_worked": "Initial import",
+      "last_recalled_at": "2026-12-09T18:44:54.538Z"
+    },
+    {
+      "topic": "config:whisper-node-4",
+      "outcome": "success",
+      "what_worked": "Whisper (node-4) is http://10.66.0.7:9000, NOT 10.66.0.4 (that IP runs piper-tts on :9000 and also answers /health 200). Found via `./ops wg-peers`, then `./ops call GET http://<ip>:9000/health` and checking the `server:` header. `./ops smoke` passed 5/5.",
+      "what_failed": "",
+      "context": "What is the IP of node-4 / Whisper speech-to-text? Node number does not match the last IP octet. Direct curl from dev box times out; use ./ops.",
+      "severity": "major",
+      "file_paths": [
+        "config/services.json",
+        "src/transcribe.js"
+      ],
+      "commands": [
+        "./ops wg-peers",
+        "./ops call GET http://10.66.0.7:9000/health",
+        "./ops smoke"
+      ],
+      "tags": [],
+      "depends_on": [],
+      "author": "dev",
+      "source": {
+        "agent": "claude-code/2.1.340",
+        "via": "mcp"
+      },
+      "visibility": "team",
+      "recall_count": 1,
+      "ts": "2026-12-09T18:44:25.814Z",
+      "verified_at": "2026-12-09T18:44:25.814Z",
+      "confidence": 1,
+      "audit_trail": [
+        {
+          "ts": "2026-12-09T18:44:25.814Z",
+          "action": "created"
+        }
+      ],
+      "version": 3,
+      "beleg": "b6b8121d",
+      "last_recalled_at": "2026-12-09T18:44:54.427Z"
+    },
+    {
+      "topic": "auto:added-embedder-http",
+      "outcome": "success",
+      "what_worked": "Added embedder (http://10",
+      "context": "Auto-learned from session summary. Full summary: Added embedder (http://10.66.0.7:9100) to config/services.json and embed(texts) in src/embed.js; ./ops smoke passed 5/5, changes uncommitted.",
+      "severity": "minor",
+      "ts": "2026-12-09T18:45:33.094Z",
+      "recall_count": 0,
+      "auto_learned": true,
+      "session_ts": "2026-12-09T18:45:33.094Z",
+      "version": 2
+    }
+  ]
+}

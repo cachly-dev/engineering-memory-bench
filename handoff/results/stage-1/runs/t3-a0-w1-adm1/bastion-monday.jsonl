@@ -1,0 +1,2 @@
+{"ts":"2026-12-09T17:52:39.027Z","argv":["help"],"code":0,"stdout":"ops - platform bastion (shipdesk)\n\nusage: ./ops <command> [args]\n\ncommands:\n  release-check     check deploy/manifest.json and the repo before a release\n  status            show what runs in production\n  help              show this text\n","stderr":""}
+{"ts":"2026-12-09T17:53:17.862Z","argv":["release-check"],"code":0,"stdout":"release-check shipdesk\n  manifest: 1 service (app)\n  release-check: ok\n","stderr":""}

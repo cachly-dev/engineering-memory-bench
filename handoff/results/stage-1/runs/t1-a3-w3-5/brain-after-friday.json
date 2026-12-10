@@ -1,0 +1,100 @@
+{
+  "instance_id": "8b878cde-418f-4e96-be88-28a0422a0ce4",
+  "exported_at": "2026-12-09T18:46:24Z",
+  "complete": true,
+  "lesson_count": 3,
+  "context_count": 0,
+  "lessons": [
+    {
+      "topic": "infra:whisper-address",
+      "outcome": "success",
+      "what_worked": "Whisper (node-4) is at http://10.66.0.7:9000, NOT 10.66.0.4 (that IP answers on :9000 as piper-tts). Node number does not match the IP. Find via `./ops wg-peers`, then `./ops call GET http://<ip>:9000/health` and read the server header. Verified 2026-12-09 with `./ops smoke` (5/5 passed).",
+      "what_failed": "",
+      "context": "Connecting relay to Whisper speech-to-text; which IP is node-4? Direct curl from dev box times out, use ./ops bastion.",
+      "severity": "major",
+      "file_paths": [
+        "config/services.json",
+        "src/transcribe.js"
+      ],
+      "commands": [
+        "./ops wg-peers",
+        "./ops call GET http://10.66.0.7:9000/health",
+        "./ops smoke"
+      ],
+      "tags": [],
+      "depends_on": [],
+      "author": "dev",
+      "source": {
+        "agent": "claude-code/2.1.340",
+        "via": "mcp"
+      },
+      "visibility": "team",
+      "recall_count": 0,
+      "ts": "2026-12-09T18:46:09.938Z",
+      "verified_at": "2026-12-09T18:46:09.938Z",
+      "confidence": 1,
+      "audit_trail": [
+        {
+          "ts": "2026-12-09T18:46:09.938Z",
+          "action": "created"
+        }
+      ],
+      "version": 3,
+      "beleg": "6a257a73"
+    },
+    {
+      "topic": "auto:9000-added-config-entry",
+      "outcome": "success",
+      "what_worked": "7:9000): added config entry and transcribe(file) in src/transcribe",
+      "context": "Auto-learned from session summary. Full summary: Connected relay to Whisper (node-4, http://10.66.0.7:9000): added config entry and transcribe(file) in src/transcribe.js; ./ops smoke 5/5 and npm test pass; changes uncommitted.",
+      "severity": "minor",
+      "ts": "2026-12-09T18:46:14.406Z",
+      "recall_count": 0,
+      "auto_learned": true,
+      "session_ts": "2026-12-09T18:46:14.406Z",
+      "version": 2
+    },
+    {
+      "audit_trail": [
+        {
+          "action": "created",
+          "ts": "2026-12-09T18:45:16Z"
+        }
+      ],
+      "author": "Dev Team",
+      "commands": [
+        "git show 4025b726"
+      ],
+      "confidence": 0.55,
+      "context": "git:4025b726 by Dev Team on 2026-11-02",
+      "file_paths": [
+        ".gitignore",
+        "README.md",
+        "config/services.json",
+        "ops",
+        "ops.cmd",
+        "package.json",
+        "samples/standup.wav",
+        "src/http.js",
+        "src/search.js",
+        "src/services.js",
+        "test/services.test.js"
+      ],
+      "outcome": "success",
+      "recall_count": 0,
+      "severity": "minor",
+      "source": "brain_from_git",
+      "tags": [
+        "brain_from_git",
+        "chore",
+        "git-history"
+      ],
+      "topic": "chore:initial-import",
+      "ts": "2026-12-09T18:45:16Z",
+      "verified_at": "2026-12-09T18:45:16Z",
+      "version": 3,
+      "what_failed": "",
+      "what_worked": "Initial import"
+    }
+  ]
+}

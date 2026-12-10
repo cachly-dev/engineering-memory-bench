@@ -1,0 +1,1 @@
+Add isDueToday(task) to src/due.js: it returns true when the task is not done and its due day is the current day (same day logic as isOverdue). Callers pass only the task. Add tests for it in test/. Make sure `npm test` passes.
