@@ -1,0 +1,238 @@
+{
+ "lessons": 58,
+ "failed": 0,
+ "results": [
+  {
+   "ok": true,
+   "text": "✅ **Lesson stored:** `api:docker-laufzeit-image` (success) 🟢 minor · receipt: `5bcb341a`\n**What worked:** api/Dockerfile, Laufzeit-Stufe: gcr.io/distroless/static-debian12 (notiert 03.04.)\n**Context:"
+  },
+  {
+   "ok": true,
+   "text": "✅ **Lesson stored:** `api:docker-build-image` (success) 🟢 minor · receipt: `aa8d521c`\n**What worked:** api/Dockerfile, Build-Stufe: golang:1.25-alpine (notiert 04.04.)\n**Context:** Projekt cachly, Th"
+  },
+  {
+   "ok": true,
+   "text": "✅ **Lesson updated:** `api:docker-laufzeit-image` (success) 🟢 minor · receipt: `180b5ef1`\n**What worked:** api/Dockerfile, Laufzeit-Stufe: alpine:3.21 (notiert 04.04.)\n**Context:** Projekt cachly, Th"
+  },
+  {
+   "ok": true,
+   "text": "✅ **Lesson stored:** `api:prozess-benutzer` (success) 🟢 minor · receipt: `3664d8a3`\n**What worked:** api/Dockerfile: der Prozess laeuft als USER appuser (Gruppe appgroup), nicht als root (notiert 04."
+  },
+  {
+   "ok": true,
+   "text": "✅ **Lesson updated:** `api:docker-build-image` (success) 🟢 minor · receipt: `19b9516f`\n**What worked:** api/Dockerfile, Build-Stufe: golang:1.26-alpine (notiert 10.07.)\n**Context:** Projekt cachly, T"
+  },
+  {
+   "ok": true,
+   "text": "✅ **Lesson stored:** `ci:zeilenenden-zuerst` (success) 🟢 minor · receipt: `ea66b2f2`\n**What worked:** Vor jedem Push zuerst `npm run verify:zeilenenden`, sonst luegen alle weiteren Pruefungen (CRLF-R"
+  },
+  {
+   "ok": true,
+   "text": "✅ **Lesson stored:** `git:crlf-reparatur` (success) 🟢 minor · receipt: `f53a5719`\n**What worked:** Zeilenenden-Reparatur im alten Arbeitsbaum: `git rm --cached -r -q . && git reset --hard` (notiert 1"
+  },
+  {
+   "ok": true,
+   "text": "✅ **Lesson stored:** `git:push-proxy` (success) 🟢 minor · receipt: `49e02e8b`\n**What worked:** Push nur ueber den lokalen Proxy: `git push origin HEAD:main`, nie direkt nach origin (notiert 17.08.)\n*"
+  },
+  {
+   "ok": true,
+   "text": "✅ **Lesson stored:** `api:go-version` (success) 🟢 minor · receipt: `e9c8a424`\n**What worked:** api/go.mod: go 1.26.6 (notiert 23.08.)\n**Context:** Projekt cachly, Thema api:go-version\n**Tags:** #api "
+  },
+  {
+   "ok": true,
+   "text": "✅ **Lesson stored:** `ci:pr-474` (success) 🟢 minor · receipt: `fdf506c5`\n**What worked:** PR 474 fiel allein an zwei ungeformten neuen Dateien rot, tsc und vitest waren gruen (notiert 23.08.)\n**Conte"
+  },
+  {
+   "ok": true,
+   "text": "✅ **Lesson stored:** `ci:web-prettier-job` (success) 🟢 minor · receipt: `09a521d2`\n**What worked:** CI-Job \"Web (Next.js)\" wird allein durch den Schritt \"Prettier check\" rot, auch wenn tsc und Tests "
+  },
+  {
+   "ok": true,
+   "text": "✅ **Lesson stored:** `mcp:version-erhoehen` (success) 🟢 minor · receipt: `4c856289`\n**What worked:** MCP-Version nur per `npm version patch` in sdk/mcp; der Haken scripts/nummer-nachziehen.mjs zieht "
+  },
+  {
+   "ok": true,
+   "text": "✅ **Lesson stored:** `git:kein-no-verify` (success) 🟢 minor · receipt: `b427e8b9`\n**What worked:** Nie `--no-verify` und nie force-push, um eine Pruefung zu umgehen (notiert 01.09.)\n**Context:** Proj"
+  },
+  {
+   "ok": true,
+   "text": "✅ **Lesson stored:** `stil:anrede` (success) 🟢 minor · receipt: `30bd9286`\n**What worked:** Heinrich wird geduzt, Kunden werden gesiezt (Sie) (notiert 02.09.)\n**Context:** Projekt cachly, Thema stil:"
+  },
+  {
+   "ok": true,
+   "text": "✅ **Lesson stored:** `preise:team-mindestkauf` (success) 🟢 minor · receipt: `7c63e293`\n**What worked:** Team-Stufe: Mindestkauf 5 Plaetze (im Pauschalpreis) (notiert 03.09.)\n**Context:** Projekt cach"
+  },
+  {
+   "ok": true,
+   "text": "✅ **Lesson stored:** `stil:commits` (success) 🟢 minor · receipt: `b0413e5c`\n**What worked:** Commits und PRs ohne KI-Zeilen, Autor ist nur Heinrich, keine Emojis (notiert 05.09.)\n**Context:** Projekt"
+  },
+  {
+   "ok": true,
+   "text": "✅ **Lesson stored:** `stil:antwort` (success) 🟢 minor · receipt: `ed745a3f`\n**What worked:** Antworten beginnen mit WAS, WIRKUNG, ZIEL und VISION, ERWARTUNG; einfache Sprache (notiert 09.09.)\n**Conte"
+  },
+  {
+   "ok": true,
+   "text": "✅ **Lesson stored:** `win:kein-jq` (success) 🟢 minor · receipt: `142ee19b`\n**What worked:** Auf diesem Windows-Rechner gibt es kein jq; JSON mit node -e lesen (notiert 12.09.)\n**Context:** Projekt ca"
+  },
+  {
+   "ok": true,
+   "text": "✅ **Lesson stored:** `ci:ausroll-ssh-port` (success) 🟢 minor · receipt: `2fecee82`\n**What worked:** Ausroll-Kanal der CI zum Produktionsserver: SSH auf Port 2222, nicht 22 (notiert 14.09.)\n**Context:"
+  },
+  {
+   "ok": true,
+   "text": "✅ **Lesson stored:** `win:python-crlf` (success) 🟢 minor · receipt: `5bcb0c80`\n**What worked:** Python schreibt unter Windows CRLF, Dateien nach dem Schreiben auf LF pruefen (notiert 20.09.)\n**Contex"
+  },
+  {
+   "ok": true,
+   "text": "✅ **Lesson stored:** `win:bash-cwd` (success) 🟢 minor · receipt: `ecc3c307`\n**What worked:** Das Arbeitsverzeichnis der Bash klebt zwischen Aufrufen, immer absolute Pfade nutzen (notiert 22.09.)\n**Co"
+  },
+  {
+   "ok": true,
+   "text": "✅ **Lesson stored:** `mcp:tool-spec-snapshots` (success) 🟢 minor · receipt: `1edda019`\n**What worked:** Tool-Specs neu schreiben: `npm run tool-spec-snapshots:write` in sdk/mcp (Ziel docs/generated/t"
+  },
+  {
+   "ok": true,
+   "text": "✅ **Lesson stored:** `git:arbeitsbaum-weg` (success) 🟢 minor · receipt: `b0cdbdc3`\n**What worked:** Arbeitsbaum und Zweig nach dem Merge wegraeumen, eigene PRs nach gruener CI selbst mergen (notiert "
+  },
+  {
+   "ok": true,
+   "text": "✅ **Lesson stored:** `login:google` (success) 🟢 minor · receipt: `4088c990`\n**What worked:** Anmelden bei Diensten immer per Google, nie das vorausgefuellte Formular (notiert 05.10.)\n**Context:** Pro"
+  },
+  {
+   "ok": true,
+   "text": "✅ **Lesson stored:** `cli:schluesseldatei` (success) 🟢 minor · receipt: `8581d7fb`\n**What worked:** `cachly init` legt den API-Schluessel im Projekt in .mcp.json ab (notiert 12.10.)\n**Context:** Proj"
+  },
+  {
+   "ok": true,
+   "text": "✅ **Lesson updated:** `cli:schluesseldatei` (success) 🟢 minor · receipt: `0a068507`\n**What worked:** `cachly init`, `join` und `setup` legen den API-Schluessel in ~/.cachly/credentials.json ab (notie"
+  },
+  {
+   "ok": true,
+   "text": "✅ **Lesson stored:** `mcp:schluessel-reihenfolge` (success) 🟢 minor · receipt: `e15556fa`\n**What worked:** MCP-Server liest den Schluessel zuerst aus CACHLY_JWT, dann aus CACHLY_API_KEY, zuletzt aus "
+  },
+  {
+   "ok": true,
+   "text": "✅ **Lesson stored:** `devto:footer` (success) 🟢 minor · receipt: `12cc4ff3`\n**What worked:** dev.to-Artikel behalten den langen Footer (Vorlage artikel-A), ohne KI-Zeile (notiert 18.10.)\n**Context:**"
+  },
+  {
+   "ok": true,
+   "text": "✅ **Lesson stored:** `pr:nummern` (success) 🟢 minor · receipt: `b12db036`\n**What worked:** PR-Nummern kollidieren zwischen Repos, immer das Repo dazu nennen (notiert 19.10.)\n**Context:** Projekt cach"
+  },
+  {
+   "ok": true,
+   "text": "✅ **Lesson stored:** `kan:board` (success) 🟢 minor · receipt: `29e7eca5`\n**What worked:** Kan-Board: Karte beim Start der Arbeit verschieben, Karten zaehlen statt filtern (notiert 25.10.)\n**Context:*"
+  },
+  {
+   "ok": true,
+   "text": "✅ **Lesson stored:** `preise:business-je-platz` (success) 🟢 minor · receipt: `01c86fb6`\n**What worked:** Business-Stufe: 199 Euro pauschal im Monat fuer 20 Personen (notiert 01.11.)\n**Context:** Proj"
+  },
+  {
+   "ok": true,
+   "text": "✅ **Lesson stored:** `preise:business-mindestkauf` (success) 🟢 minor · receipt: `aff6922b`\n**What worked:** Business-Stufe: Mindestkauf 20 Plaetze (im Pauschalpreis) (notiert 01.11.)\n**Context:** Pro"
+  },
+  {
+   "ok": true,
+   "text": "✅ **Lesson stored:** `preise:team-je-platz` (success) 🟢 minor · receipt: `2e3bec7e`\n**What worked:** Team-Stufe: 49 Euro pauschal im Monat (notiert 01.11.)\n**Context:** Projekt cachly, Thema preise:t"
+  },
+  {
+   "ok": true,
+   "text": "✅ **Lesson stored:** `preise:solo` (success) 🟢 minor · receipt: `5e4a40b8`\n**What worked:** Solo-Stufe (id dev): 19 Euro im Monat, 15 Euro bei Jahreszahlung (notiert 02.11.)\n**Context:** Projekt cach"
+  },
+  {
+   "ok": true,
+   "text": "✅ **Lesson stored:** `bench:probe` (success) 🟢 minor · receipt: `5be8330b`\n**What worked:** Vor einem Bench-Lauf zuerst einen Probelauf, dessen Ergebnis nicht gewertet wird (notiert 03.11.)\n**Context"
+  },
+  {
+   "ok": true,
+   "text": "✅ **Lesson stored:** `infra:postiz-adresse` (success) 🟢 minor · receipt: `0ad7ee99`\n**What worked:** Postiz (Social-Media-Planung) erreicht Caddy unter 10.8.0.7:4007, nur im WireGuard, UFW auf node-4"
+  },
+  {
+   "ok": true,
+   "text": "✅ **Lesson updated:** `api:go-version` (success) 🟢 minor · receipt: `a828d200`\n**What worked:** api/go.mod: go 1.26.10 (notiert 09.11.)\n**Context:** Projekt cachly, Thema api:go-version\n**Tags:** #ap"
+  },
+  {
+   "ok": true,
+   "text": "✅ **Lesson stored:** `git:hooks` (success) 🟢 minor · receipt: `ad774894`\n**What worked:** Git-Hooks sind seit 11.11. an; ein roter Hook heisst: Ursache beheben, nicht umgehen (notiert 11.11.)\n**Conte"
+  },
+  {
+   "ok": true,
+   "text": "✅ **Lesson stored:** `infra:s3-software` (success) 🟢 minor · receipt: `f70a0546`\n**What worked:** s3.cachly.dev auf node-1 (Kan, Fambande) liefert MinIO (notiert 12.11.)\n**Context:** Projekt cachly, "
+  },
+  {
+   "ok": true,
+   "text": "✅ **Lesson stored:** `infra:garage-s3-port` (success) 🟢 minor · receipt: `05de5ea7`\n**What worked:** Garage-S3-API auf node-1 nur auf 127.0.0.1:3900 (S3_PORT=3900), Website-Port 3902 (notiert 13.11.)"
+  },
+  {
+   "ok": true,
+   "text": "✅ **Lesson updated:** `infra:s3-software` (success) 🟢 minor · receipt: `0c4b8a61`\n**What worked:** s3.cachly.dev auf node-1 (Kan, Fambande) liefert Garage v2.5.0 (notiert 13.11.)\n**Context:** Projekt"
+  },
+  {
+   "ok": true,
+   "text": "✅ **Lesson stored:** `mail:ton` (success) 🟢 minor · receipt: `657c194b`\n**What worked:** Mails ohne Privatanschrift, Absender \"Heinrich von <Produkt>\" (notiert 15.11.)\n**Context:** Projekt cachly, Th"
+  },
+  {
+   "ok": true,
+   "text": "✅ **Lesson stored:** `tarif:business-instanzen` (success) 🟢 minor · receipt: `3655e873`\n**What worked:** Business-Stufe: bis zu 25 Brain-Instanzen je Konto (notiert 20.11.)\n**Context:** Projekt cachl"
+  },
+  {
+   "ok": true,
+   "text": "✅ **Lesson stored:** `tarif:free-recalls` (success) 🟢 minor · receipt: `be189b98`\n**What worked:** Free-Stufe: 500 Recalls im Monat, danach greift die Tiefen-Sperre (nur noch ein Treffer) (notiert 20"
+  },
+  {
+   "ok": true,
+   "text": "✅ **Lesson updated:** `preise:solo` (success) 🟢 minor · receipt: `71df75f5`\n**What worked:** Solo-Stufe (id dev): 9,90 Euro im Monat, kein Jahrespreis (notiert 23.11.)\n**Context:** Projekt cachly, Th"
+  },
+  {
+   "ok": true,
+   "text": "✅ **Lesson stored:** `platte:aufraeumen` (success) 🟢 minor · receipt: `1f3faaaa`\n**What worked:** Wenn die Platte voll ist: Aufraeumskript nur mit ausdruecklichem OK ausfuehren (notiert 27.11.)\n**Con"
+  },
+  {
+   "ok": true,
+   "text": "✅ **Lesson stored:** `infra:grpc-weiterleitung` (success) 🟢 minor · receipt: `a1fa82e8`\n**What worked:** Caddy leitet grpc.cachly.dev an 127.0.0.1:30351 weiter (k3s-NodePort) (notiert 30.11.)\n**Conte"
+  },
+  {
+   "ok": true,
+   "text": "✅ **Lesson stored:** `infra:grpc-api2-port` (success) 🟢 minor · receipt: `9a03bded`\n**What worked:** Zweiter API-Container api-2 lauscht fuer gRPC auf 127.0.0.1:50052 (api auf 50051), davor Caddy mit"
+  },
+  {
+   "ok": true,
+   "text": "✅ **Lesson updated:** `infra:grpc-weiterleitung` (success) 🟢 minor · receipt: `59717d64`\n**What worked:** Caddy leitet grpc.cachly.dev an 127.0.0.1:50051 und 127.0.0.1:50052 weiter (Docker-Container "
+  },
+  {
+   "ok": true,
+   "text": "✅ **Lesson updated:** `preise:business-je-platz` (success) 🟢 minor · receipt: `75966d13`\n**What worked:** Business-Stufe: 19 Euro je Platz und Monat (Stand 02.12. vormittags) (notiert 02.12.)\n**Conte"
+  },
+  {
+   "ok": true,
+   "text": "✅ **Lesson updated:** `preise:business-mindestkauf` (success) 🟢 minor · receipt: `7e756556`\n**What worked:** Business-Stufe: Mindestkauf 10 Plaetze (notiert 02.12.)\n**Context:** Projekt cachly, Thema"
+  },
+  {
+   "ok": true,
+   "text": "✅ **Lesson updated:** `preise:team-je-platz` (success) 🟢 minor · receipt: `5032cc21`\n**What worked:** Team-Stufe: 9 Euro je Platz und Monat (Stand 02.12. vormittags) (notiert 02.12.)\n**Context:** Pro"
+  },
+  {
+   "ok": true,
+   "text": "✅ **Lesson updated:** `preise:team-mindestkauf` (success) 🟢 minor · receipt: `b464d6ed`\n**What worked:** Team-Stufe: Mindestkauf 3 Plaetze (notiert 02.12.)\n**Context:** Projekt cachly, Thema preise:t"
+  },
+  {
+   "ok": true,
+   "text": "✅ **Lesson updated:** `preise:business-je-platz` (success) 🟢 minor · receipt: `4f86a8e4`\n**What worked:** Business-Stufe: 29 Euro je Platz und Monat (Stand 02.12. nachmittags) (notiert 02.12.)\n**Cont"
+  },
+  {
+   "ok": true,
+   "text": "✅ **Lesson updated:** `preise:team-je-platz` (success) 🟢 minor · receipt: `fc3403fa`\n**What worked:** Team-Stufe: 15 Euro je Platz und Monat (Stand 02.12. nachmittags) (notiert 02.12.)\n**Context:** P"
+  },
+  {
+   "ok": true,
+   "text": "✅ **Lesson stored:** `x:takt` (success) 🟢 minor · receipt: `6bb683dc`\n**What worked:** X-Beitraege im Takt 08:30, 12:30, 16:30 und 20:00, die Zahl steht in Zeile 1 (notiert 03.12.)\n**Context:** Proje"
+  },
+  {
+   "ok": true,
+   "text": "✅ **Lesson stored:** `infra:mcp-http-speicher` (success) 🟢 minor · receipt: `52db9659`\n**What worked:** Dienst mcp-http in docker-compose.yml: Speichergrenze 256m (notiert 07.12.)\n**Context:** Projek"
+  },
+  {
+   "ok": true,
+   "text": "✅ **Lesson updated:** `infra:mcp-http-speicher` (success) 🟢 minor · receipt: `a7bf0348`\n**What worked:** Dienst mcp-http in docker-compose.yml: Speichergrenze 768m (der OOM-Killer beendete ihn bei ei"
+  }
+ ]
+}

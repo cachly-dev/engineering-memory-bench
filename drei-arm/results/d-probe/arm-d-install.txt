@@ -1,0 +1,42 @@
+{"sha":"5df352de49544e38ab10c27d462ff7a7b1872c7a","version":"0.21.0","notes":314}
+$ plugin marketplace add eugeniughelbur/obsidian-second-brain
+Adding marketplace…SSH not configured, cloning via HTTPS: https://github.com/eugeniughelbur/obsidian-second-brain.git
+Refreshing marketplace cache (timeout: 120s)…
+Cloning repository (timeout: 120s): https://github.com/eugeniughelbur/obsidian-second-brain.git
+Clone complete, validating marketplace…
+Cleaning up old marketplace cache…
+✔ Successfully added marketplace: obsidian-second-brain (declared in user settings)
+
+$ plugin install obsidian-second-brain@obsidian-second-brain
+Installing plugin "obsidian-second-brain@obsidian-second-brain"...✔ Successfully installed plugin: obsidian-second-brain@obsidian-second-brain (scope: user)
+
+$ bootstrap_vault.py
+C:\tmp\drei-arm-laeufe-d\O02-D-1\vault\Goals\2026 Goals.md
+  ✓ C:\tmp\drei-arm-laeufe-d\O02-D-1\vault\Mentions\Mentions Log.md
+  ✓ C:\tmp\drei-arm-laeufe-d\O02-D-1\vault\Finances\Income Streams.md
+  ✓ C:\tmp\drei-arm-laeufe-d\O02-D-1\vault\Health\Health Dashboard.md
+  ✓ C:\tmp\drei-arm-laeufe-d\O02-D-1\vault\Content\Content Calendar.md
+  ✓ C:\tmp\drei-arm-laeufe-d\O02-D-1\vault\Bases\Projects.base
+  ✓ C:\tmp\drei-arm-laeufe-d\O02-D-1\vault\Bases\People.base
+  ✓ C:\tmp\drei-arm-laeufe-d\O02-D-1\vault\Bases\Tasks.base
+  ✓ C:\tmp\drei-arm-laeufe-d\O02-D-1\vault\Bases\Daily.base
+📊 Bases created
+  ✓ C:\tmp\drei-arm-laeufe-d\O02-D-1\vault\.obsidian\app.json
+
+✅ Vault bootstrapped at: C:\tmp\drei-arm-laeufe-d\O02-D-1\vault
+
+📋 Recommended Obsidian plugins:
+   • Bases     - powers the Bases/ live views (core plugin, enable in Settings)
+   • Dataview  - powers the Home.md / Health Dashboard queries
+   • Templater - powers the Templates/ folder
+   • Kanban    - powers the Boards/ folder
+   • Calendar  - daily note navigation
+
+🤖 Claude MCP config:
+   "obsidian-vault": {"command": "npx", "args": ["-y", "mcp-obsidian", "C:\tmp\drei-arm-laeufe-d\O02-D-1\vault"]}
+
+🧠 _CLAUDE.md is ready. Make sure your agent reads it before working in
+   this vault - a configured integration may do that automatically (the
+   SessionStart hook from install.sh or the Claude Code plugin, plus
+   OBSIDIAN_VAULT_PATH from scripts/setup.sh, for sessions started
+   inside the vault).

@@ -23,7 +23,7 @@ function killTree(pid) {
   spawnSync('taskkill', ['/pid', String(pid), '/T', '/F'], { stdio: 'ignore' });
 }
 
-function runProcess(bin, args, { cwd, env, outFile, errFile, timeoutMs = SESSION_TIMEOUT_MS }) {
+function runProcess(bin, args, { cwd, env, outFile, errFile, timeoutMs = SESSION_TIMEOUT_MS, killOnResult = false }) {
   return new Promise((resolve) => {
     const t0 = Date.now();
     const out = createWriteStream(outFile);
@@ -34,6 +34,14 @@ function runProcess(bin, args, { cwd, env, outFile, errFile, timeoutMs = SESSION
       timedOut = true;
       killTree(child.pid);
     }, timeoutMs);
+    // Hooks and MCP servers can keep the pipes open after the result; with killOnResult the tree ends 2 s after it.
+    if (killOnResult) {
+      let tail = '';
+      child.stdout.on('data', (d) => {
+        tail = (tail + d).slice(-300);
+        if (/"type":"result"/.test(tail) || /"type":"result"/.test(String(d))) setTimeout(() => killTree(child.pid), 2000);
+      });
+    }
     child.stdout.pipe(out);
     child.stderr.pipe(err);
     child.on('error', (e) => err.write(`spawn error: ${e.message}\n`));
@@ -60,9 +68,10 @@ const readLines = (file) =>
     })
     .filter(Boolean);
 
-export function claudeArgs({ prompt, persist, sessionId, resume, mcpConfig, settings }) {
-  const args = ['-p', prompt, '--model', MODEL, '--max-turns', String(MAX_TURNS), '--output-format', 'stream-json', '--verbose',
-    '--permission-mode', 'bypassPermissions', '--strict-mcp-config', '--disallowedTools', 'WebFetch,WebSearch'];
+export function claudeArgs({ prompt, persist, sessionId, resume, mcpConfig, settings, maxTurns = MAX_TURNS, strictMcp = true }) {
+  const args = ['-p', prompt, '--model', MODEL, '--max-turns', String(maxTurns), '--output-format', 'stream-json', '--verbose',
+    '--permission-mode', 'bypassPermissions', '--disallowedTools', 'WebFetch,WebSearch'];
+  if (strictMcp) args.push('--strict-mcp-config');
   if (!persist) args.push('--no-session-persistence');
   if (sessionId) args.push('--session-id', sessionId);
   if (resume) args.push('--resume', resume);
