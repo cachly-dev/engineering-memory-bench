@@ -309,8 +309,9 @@ async function withBrain(ctx, fn) {
     ctx.brain.ready = await cachly.waitReachable(brain.id);
     console.log(`  ${ctx.run.id}: brain reachable after ${ctx.brain.ready.ms === null ? 'NEVER' : `${Math.round(ctx.brain.ready.ms / 1000)} s`}`);
   }
+  let bound = null;
   try {
-    const bound = await cachly.createBoundKey(brain.id, `handoff-${ctx.run.id}`);
+    bound = await cachly.createBoundKey(brain.id, `handoff-${ctx.run.id}`);
     ctx.brain.boundKey = bound.ok;
     const init = (editor) => {
       const out = cachly.initProject({ repo: ctx.repo, env: cleanEnv(ctx.home), editor, instanceId: brain.id, key: cachly.runKey(bound), version: ctx.mcpVersion });
@@ -341,6 +342,9 @@ async function withBrain(ctx, fn) {
       if (Array.isArray(list)) ctx.brain[`saved_${label}`] = list.filter((l) => l.topic !== 'chore:initial-import' && l.source !== 'brain_from_git' && l.created_via !== 'brain_from_git').length;
     });
   } finally {
+    // Schluessel zuerst: bis 11.12.2026 blieb er nach dem Brain stehen (API
+    // widerrief gebundene Schluessel nicht, #1633) - 280 Laeufe, 280 Waisen.
+    if (bound?.ok) ctx.brain.keyDeleted = await cachly.deleteKey(bound.id).catch((e) => `error ${e.message}`);
     ctx.brain.deleted = await cachly.deleteBrain(brain.id).catch((e) => `error ${e.message}`);
   }
 }

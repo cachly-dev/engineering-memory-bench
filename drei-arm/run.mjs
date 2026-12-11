@@ -193,6 +193,7 @@ async function seed() {
   const rw = await lib.createBoundKey(instanceId, 'drei-arm-seed', 'read_write');
   if (!rw.ok) throw new Error(`bound key failed: ${rw.status} ${rw.text}`);
   state.seedKeyId = rw.id;
+  writeFileSync(stateFile(), JSON.stringify(state)); // teardown finds the key even if the next step throws
   const ro = await lib.createBoundKey(instanceId, 'drei-arm-runs', 'read_only');
   state.runKeyScope = ro.ok ? 'read_only' : 'read_write';
   const run = ro.ok ? ro : await lib.createBoundKey(instanceId, 'drei-arm-runs', 'read_write');
@@ -232,8 +233,15 @@ async function runKey() {
   if (!ro.ok) throw new Error(`read_only key failed: ${ro.status} ${ro.text}`);
   const home = join(RUNS, 'seed-home');
   mkdirSync(home, { recursive: true });
-  const r = await lib.mcpCalls({ instanceId: st.instanceId, key: ro.key, home, calls: [{ name: 'smart_recall', args: { query: 'Team-Stufe Preis je Platz' } }] });
-  rmSync(home, { recursive: true, force: true });
+  let r;
+  try {
+    r = await lib.mcpCalls({ instanceId: st.instanceId, key: ro.key, home, calls: [{ name: 'smart_recall', args: { query: 'Team-Stufe Preis je Platz' } }] });
+  } catch (e) {
+    await lib.deleteKey(ro.id); // the new key is not in brain.json yet, so teardown would miss it
+    throw e;
+  } finally {
+    rmSync(home, { recursive: true, force: true });
+  }
   console.log('recall with read_only key:', r[0].isError ? 'ERROR' : 'ok', r[0].text.slice(0, 300));
   if (r[0].isError) { await lib.deleteKey(ro.id); throw new Error('recall failed with read_only key'); }
   if (st.runKeyId) await lib.deleteKey(st.runKeyId);
