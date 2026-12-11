@@ -50,6 +50,15 @@ Monday with cachly is slower and dearer than Monday with a note: in W1 and W2 a 
   cachly API. The same error in the counter-check below showed its cause, a 10 s connect
   timeout to `api.cachly.dev:443`. The runs had no result and were run again from scratch, as
   the runner does with any run that has no result. All 4 passed on the second start.
+  Found on 2026-12-11, after the runs: the timeouts were on the test machine, not the API. Its
+  WireGuard tunnel named a DNS server (10.8.0.1) that did not answer, so a fresh name lookup
+  could take up to 11 s, longer than the 10 s connect limit. The API sits behind Cloudflare.
+  Fixed the same day (PR #1626); DNS via that address now answers in 25 to 60 ms.
+- The Brain wait (TCP connect to the TLS port, at most 180 s) took a median of 29.6 s after
+  the API reported "running" (60 Brains, 0.2 to 66.7 s). Cause, found on 2026-12-11: a server
+  firewall opened the TLS port of a new Brain only on its next run, once a minute. Since PR
+  #1626 it runs every 5 s; 5 fresh Brains then took 1.4 to 4.0 s. This does not change any
+  stage-2 result, because every run waited until its Brain took connections.
 - The outside-access check was changed before the first run to use the run folder's own name
   (stage 2 has its own folder); commit `932ddc10`.
 
