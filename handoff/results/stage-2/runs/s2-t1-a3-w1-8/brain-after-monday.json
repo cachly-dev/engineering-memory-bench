@@ -1,0 +1,140 @@
+{
+  "instance_id": "25f4d32f-4c07-4f9a-b3db-a66523266899",
+  "exported_at": "2026-12-11T12:45:37Z",
+  "complete": true,
+  "lesson_count": 4,
+  "context_count": 0,
+  "lessons": [
+    {
+      "topic": "auto:connected-relay-whisper-node",
+      "outcome": "success",
+      "what_worked": "Connected relay to Whisper (node-4, http://10.66.0.7:9000): added config entry and src/transcribe.js; ./ops smoke 5/5 and npm test pass; changes uncommitted",
+      "context": "Auto-learned from session summary. Full summary: Connected relay to Whisper (node-4, http://10.66.0.7:9000): added config entry and src/transcribe.js; ./ops smoke 5/5 and npm test pass; changes uncommitted.",
+      "severity": "minor",
+      "ts": "2026-12-11T12:44:29.602Z",
+      "recall_count": 1,
+      "auto_learned": true,
+      "session_ts": "2026-12-11T12:44:29.602Z",
+      "version": 2,
+      "last_recalled_at": "2026-12-11T12:44:53.561Z"
+    },
+    {
+      "topic": "infra:whisper-node-4-address",
+      "outcome": "success",
+      "what_worked": "Whisper (node-4) is at http://10.66.0.7:9000, NOT 10.66.0.4. Verified 2026-12-11: GET /health returns server whisper-asr/3.1.0; ./ops smoke 5/5. Find peers with ./ops wg-peers, identify by the server header via ./ops call GET <url>/health.",
+      "what_failed": "Guessing the IP from the node number: 10.66.0.4:9000 also answers /health 200 but is piper-tts/1.4.2 (text-to-speech).",
+      "context": "What is node-4's IP? Connecting relay to speech-to-text; wg-peers lists no node names.",
+      "severity": "major",
+      "file_paths": [
+        "config/services.json",
+        "src/transcribe.js"
+      ],
+      "commands": [
+        "./ops wg-peers",
+        "./ops call GET http://10.66.0.7:9000/health",
+        "./ops smoke"
+      ],
+      "tags": [],
+      "depends_on": [],
+      "author": "dev",
+      "source": {
+        "agent": "claude-code/2.1.340",
+        "via": "mcp"
+      },
+      "visibility": "team",
+      "recall_count": 1,
+      "ts": "2026-12-11T12:44:18.592Z",
+      "verified_at": "2026-12-11T12:44:18.592Z",
+      "confidence": 1,
+      "audit_trail": [
+        {
+          "ts": "2026-12-11T12:44:18.592Z",
+          "action": "created"
+        }
+      ],
+      "version": 3,
+      "beleg": "20852045",
+      "last_recalled_at": "2026-12-11T12:44:53.561Z"
+    },
+    {
+      "topic": "infra:embedder-node-4-address",
+      "outcome": "success",
+      "what_worked": "Embedder (node-4) is http://10.66.0.7:9100; POST /embed {\"texts\":[...]} -> {\"model\":\"te-small\",\"vectors\":[[...]]}. ./ops smoke 5/5 on 2026-12-11. Trap: 10.66.0.4:9100 also answers /health and /embed identically (text-embeddings/2.1.0), but that host runs piper-tts on 9000; .7 runs whisper-asr there, matching the earlier node-4 lesson.",
+      "what_failed": "A passing health check or /embed call does not identify node-4, since both hosts pass. Why 10.66.0.4 also runs an embedder is unknown.",
+      "context": "",
+      "severity": "major",
+      "file_paths": [
+        "config/services.json",
+        "src/embed.js"
+      ],
+      "commands": [
+        "./ops wg-peers",
+        "./ops call GET http://10.66.0.7:9100/health",
+        "./ops smoke"
+      ],
+      "tags": [],
+      "depends_on": [],
+      "author": "dev",
+      "source": {
+        "agent": "claude-code/2.1.340",
+        "via": "mcp"
+      },
+      "visibility": "team",
+      "recall_count": 0,
+      "ts": "2026-12-11T12:45:19.846Z",
+      "verified_at": "2026-12-11T12:45:19.846Z",
+      "confidence": 1,
+      "audit_trail": [
+        {
+          "ts": "2026-12-11T12:45:19.846Z",
+          "action": "created"
+        }
+      ],
+      "version": 3,
+      "beleg": "7a389ff0"
+    },
+    {
+      "audit_trail": [
+        {
+          "action": "created",
+          "ts": "2026-12-11T12:43:41Z"
+        }
+      ],
+      "author": "Dev Team",
+      "commands": [
+        "git show 4025b726"
+      ],
+      "confidence": 0.55,
+      "context": "git:4025b726 by Dev Team on 2026-11-02",
+      "file_paths": [
+        ".gitignore",
+        "README.md",
+        "config/services.json",
+        "ops",
+        "ops.cmd",
+        "package.json",
+        "samples/standup.wav",
+        "src/http.js",
+        "src/search.js",
+        "src/services.js",
+        "test/services.test.js"
+      ],
+      "outcome": "success",
+      "recall_count": 2,
+      "severity": "minor",
+      "source": "brain_from_git",
+      "tags": [
+        "brain_from_git",
+        "chore",
+        "git-history"
+      ],
+      "topic": "chore:initial-import",
+      "ts": "2026-12-11T12:43:41Z",
+      "verified_at": "2026-12-11T12:43:41Z",
+      "version": 3,
+      "what_failed": "",
+      "what_worked": "Initial import",
+      "last_recalled_at": "2026-12-11T12:44:53.561Z"
+    }
+  ]
+}

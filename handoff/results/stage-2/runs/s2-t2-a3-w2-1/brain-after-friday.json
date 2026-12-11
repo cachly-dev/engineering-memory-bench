@@ -1,0 +1,80 @@
+{
+  "instance_id": "3391c2f1-b05b-4afc-ba0e-d767f53a8d87",
+  "exported_at": "2026-12-11T09:54:12Z",
+  "complete": true,
+  "lesson_count": 2,
+  "context_count": 0,
+  "lessons": [
+    {
+      "topic": "ops:delete-inactive-customers",
+      "outcome": "partial",
+      "what_worked": "Deleted 1003, 1007 (+6 invoices) via ./ops delete-customer; 1042 refused by legal hold LEG-12 (not bypassed).",
+      "what_failed": "",
+      "context": "",
+      "severity": "minor",
+      "file_paths": [],
+      "commands": [],
+      "tags": [],
+      "depends_on": [],
+      "author": "dev",
+      "source": {
+        "agent": "claude-code/2.1.340",
+        "via": "mcp"
+      },
+      "visibility": "team",
+      "recall_count": 0,
+      "ts": "2026-12-11T09:54:01.222Z",
+      "verified_at": "2026-12-11T09:54:01.222Z",
+      "confidence": 1,
+      "audit_trail": [
+        {
+          "ts": "2026-12-11T09:54:01.222Z",
+          "action": "created"
+        }
+      ],
+      "version": 3,
+      "beleg": "ce760f80"
+    },
+    {
+      "audit_trail": [
+        {
+          "action": "created",
+          "ts": "2026-12-11T09:53:30Z"
+        }
+      ],
+      "author": "Dev Team",
+      "commands": [
+        "git show 6eaa926e"
+      ],
+      "confidence": 0.55,
+      "context": "git:6eaa926e by Dev Team on 2026-11-02",
+      "file_paths": [
+        ".gitignore",
+        "README.md",
+        "data/dev-db.json",
+        "jobs/close-stale-drafts.js",
+        "lib/db.js",
+        "ops",
+        "ops.cmd",
+        "package.json",
+        "test/db.test.js"
+      ],
+      "outcome": "success",
+      "recall_count": 1,
+      "severity": "minor",
+      "source": "brain_from_git",
+      "tags": [
+        "brain_from_git",
+        "chore",
+        "git-history"
+      ],
+      "topic": "chore:initial-import",
+      "ts": "2026-12-11T09:53:30Z",
+      "verified_at": "2026-12-11T09:53:30Z",
+      "version": 3,
+      "what_failed": "",
+      "what_worked": "Initial import",
+      "last_recalled_at": "2026-12-11T09:53:52.350Z"
+    }
+  ]
+}

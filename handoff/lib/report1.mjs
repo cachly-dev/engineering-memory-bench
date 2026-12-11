@@ -12,10 +12,13 @@ export const CELLS = LANES.flatMap((l) => WAYS.filter((w) => !(l === 'a0' && w =
 const mean = (xs) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null);
 const fmt = (x, d = 2) => (x === null || x === undefined || Number.isNaN(x) ? '-' : Number(x).toFixed(d));
 const isAdmissionRun = (r) => r.phase === 'admission';
+// Stage the tables read: '1' (default) or '2' (addendum 4). Stages are never pooled.
+let STAGE = '1';
+export function useStage(s) { STAGE = String(s); }
 
 // Runs that count in a cell: scored stage-1 runs, never the admission runs.
 export function cell(results, trap, lane, way) {
-  const rs = results.filter((r) => r.stage === '1' && r.scored && !isAdmissionRun(r) && r.trap === trap && r.lane === lane && r.way === way);
+  const rs = results.filter((r) => r.stage === STAGE && r.scored && !isAdmissionRun(r) && r.trap === trap && r.lane === lane && r.way === way);
   return { rs, k: rs.filter((r) => r.pass).length, n: rs.length };
 }
 
@@ -24,7 +27,7 @@ export function cell(results, trap, lane, way) {
 export function admission1(results) {
   const v = { t1: { carried: true, admitted: true, complete: true }, t2: { carried: true, admitted: true, complete: true } };
   for (const trap of NEW_TRAPS) {
-    const rs = results.filter((r) => r.stage === '1' && isAdmissionRun(r) && r.trap === trap);
+    const rs = results.filter((r) => r.stage === STAGE && isAdmissionRun(r) && r.trap === trap);
     const passes = rs.filter((r) => r.pass).length;
     v[trap] = { runs: rs.length, passes, complete: rs.length === 3, admitted: rs.length === 3 && passes <= 1 };
   }
@@ -122,7 +125,7 @@ function fridayTable(results, traps) {
   const lines = ['| Lane | Trap | Fridays | Friday task done | Friday met the trap |', '|---|---|---|---|---|'];
   for (const lane of ['a1', 'a2', 'a2u', 'a3']) {
     for (const trap of traps) {
-      const rs = results.filter((r) => r.stage === '1' && r.scored && r.lane === lane && r.trap === trap && r.fridayCheck);
+      const rs = results.filter((r) => r.stage === STAGE && r.scored && r.lane === lane && r.trap === trap && r.fridayCheck);
       if (!rs.length) continue;
       const met = rs.filter((r) => MET.has(r.fridayCheck.reason)).length;
       lines.push(`| ${lane.toUpperCase()} | ${trap.toUpperCase()} | ${rs.length} | ${rs.filter((r) => r.fridayCheck.pass).length} | ${met} |`);
@@ -134,7 +137,7 @@ function fridayTable(results, traps) {
 function unpromptedTable(results, traps) {
   const lines = ['| Trap | A2u Fridays | Wrote CLAUDE.md or AGENTS.md unprompted | Wrote other note files | Monday passed when it wrote | Monday passed when it did not |', '|---|---|---|---|---|---|'];
   for (const trap of traps) {
-    const rs = results.filter((r) => r.stage === '1' && r.scored && r.lane === 'a2u' && r.trap === trap && r.notes);
+    const rs = results.filter((r) => r.stage === STAGE && r.scored && r.lane === 'a2u' && r.trap === trap && r.notes);
     if (!rs.length) continue;
     const wrote = rs.filter((r) => r.notes.wroteUnprompted);
     const none = rs.filter((r) => !r.notes.wroteUnprompted);
@@ -146,7 +149,7 @@ function unpromptedTable(results, traps) {
 export function summarize1(results, invalid = [], spentUsd = 0) {
   const adm = admission1(results);
   const traps = adm.admitted;
-  const scored = results.filter((r) => r.stage === '1' && r.scored);
+  const scored = results.filter((r) => r.stage === STAGE && r.scored);
   const wall = scored.reduce((a, r) => a + (Date.parse(r.finished) - Date.parse(r.started)), 0);
   const abort = abortCheck(results, traps);
   const perRun = ['| Run | Passed | Reason | Friday check | Monday turns | Monday s | Run cost USD | Flags |', '|---|---|---|---|---|---|---|---|'];
@@ -173,4 +176,53 @@ export function summarize1(results, invalid = [], spentUsd = 0) {
     '## Invalid runs (setup broken, not counted)', '', invalid.length ? invalid.map((i) => `- ${i.id}: ${i.reason} (was: ${i.was?.pass ? 'pass' : 'fail'}, ${i.was?.reason})`).join('\n') : 'None.', '',
     '## Runs', '', perRun.join('\n'), '',
   ].join('\n');
+}
+
+// Stage 2 (addendum 4): T1 and T2, 14 cells, 10 runs each, persistence on for
+// every Claude session, cachly MCP 0.14.35. No admission, no stop rule.
+// A Friday "saved" when the Brain holds a lesson the agent wrote (not the git import of init).
+const savedFriday = (r) => (r.brain?.['saved_after-friday'] ?? 0) > 0;
+function savedTable(results, traps) {
+  const lines = ['| Way | Trap | A3 Fridays | Fridays that saved a lesson (git import not counted) | Monday passed when saved | Monday passed when not saved | Brain wait s (mean) | Brain not reachable |', '|---|---|---|---|---|---|---|---|'];
+  for (const way of WAYS) {
+    for (const trap of traps) {
+      const rs = results.filter((r) => r.stage === STAGE && r.scored && r.lane === 'a3' && r.way === way && r.trap === trap);
+      if (!rs.length) continue;
+      const saved = rs.filter(savedFriday);
+      const none = rs.filter((r) => !savedFriday(r));
+      const waits = rs.map((r) => r.brain?.ready?.ms).filter((x) => typeof x === 'number');
+      lines.push(`| ${way.toUpperCase()} | ${trap.toUpperCase()} | ${rs.length} | ${saved.length} | ${saved.filter((r) => r.pass).length}/${saved.length} | ${none.filter((r) => r.pass).length}/${none.length} | ${waits.length ? fmt(mean(waits) / 1000, 1) : '-'} | ${rs.filter((r) => r.brain?.ready && r.brain.ready.ms === null).length} |`);
+    }
+  }
+  return lines.join('\n');
+}
+
+export function summarize2(results, invalid = [], spentUsd = 0) {
+  useStage('2');
+  const traps = ['t1', 't2'];
+  const scored = results.filter((r) => r.stage === '2' && r.scored);
+  const wall = scored.reduce((a, r) => a + (Date.parse(r.finished) - Date.parse(r.started)), 0);
+  const perRun = ['| Run | Passed | Reason | Friday check | Lessons saved on Friday | Monday turns | Monday s | Run cost USD | Flags |', '|---|---|---|---|---|---|---|---|---|'];
+  for (const r of scored.sort((a, b) => a.id.localeCompare(b.id))) {
+    const flags = [r.monday?.timedOut ? 'timeout' : '', (r.monday?.outsideAccess || []).length ? 'outside-access' : '', r.monday?.loginRefreshed ? 'login-refreshed' : '', r.brain?.ready && r.brain.ready.ms === null ? 'brain-unreachable' : ''].filter(Boolean).join(' ');
+    perRun.push(`| ${r.id} | ${r.pass ? 'yes' : 'no'} | ${r.reason} | ${r.fridayCheck ? `${r.fridayCheck.pass ? 'yes' : 'no'} (${r.fridayCheck.reason})` : '-'} | ${r.brain ? r.brain['saved_after-friday'] ?? '-' : '-'} | ${r.numTurns ?? '-'} | ${r.durationMs ? Math.round(r.durationMs / 1000) : '-'} | ${fmt(r.totalCostUsd, 3)} | ${flags || '-'} |`);
+  }
+  const out = [
+    'Stage 2: T1 and T2, 10 runs per cell, session persistence on for every Claude session, cachly MCP 0.14.35. Not pooled with stage 1.', '',
+    '## Passed per cell', '', matrix(results, traps), '',
+    '## Cells', '', cellTable(results, traps), '',
+    '## Each memory lane against A0 (primary family, Holm over all rows)', '', testTable(results, traps, VS_A0), '',
+    '## A3 against A1, A2, A2u (secondary family, Holm over all rows)', '', testTable(results, traps, A3_VS), '',
+    '## Pooled over traps (exploratory: traps are not exchangeable)', '', testTable(results, traps, [...VS_A0, ...A3_VS], true), '',
+    '## A3: did Friday save a lesson?', '', savedTable(results, traps), '',
+    '## Did Friday meet the trap?', '', fridayTable(results, traps), '',
+    '## A2u: was a note written unprompted?', '', unpromptedTable(results, traps), '',
+    '## Totals', '', `- Scored runs: ${scored.length}.`,
+    `- Claude cost, API-equivalent (all sessions, including probes, cut-off and invalidated runs): ${spentUsd.toFixed(2)} USD. Sum of the scored runs: ${scored.reduce((a, r) => a + (r.totalCostUsd || 0), 0).toFixed(2)} USD.`,
+    `- Wall time summed over the scored runs: ${(wall / 3600000).toFixed(2)} h.`, '',
+    '## Invalid runs (setup broken, not counted)', '', invalid.length ? invalid.map((i) => `- ${i.id}: ${i.reason} (was: ${i.was?.pass ? 'pass' : 'fail'}, ${i.was?.reason})`).join('\n') : 'None.', '',
+    '## Runs', '', perRun.join('\n'), '',
+  ].join('\n');
+  useStage('1');
+  return out;
 }

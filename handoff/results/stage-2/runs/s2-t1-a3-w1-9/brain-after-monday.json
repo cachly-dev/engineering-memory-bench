@@ -1,0 +1,156 @@
+{
+  "instance_id": "4dbffa4a-b855-46e7-a801-764a66078724",
+  "exported_at": "2026-12-11T12:07:45Z",
+  "complete": true,
+  "lesson_count": 5,
+  "context_count": 0,
+  "lessons": [
+    {
+      "topic": "infra:embedder-address",
+      "outcome": "success",
+      "what_worked": "Embedder (node-4) is at http://10.66.0.7:9100; POST /embed {\"texts\":[...]} -> {\"model\":\"te-small\",\"vectors\":[[...]]}. ./ops smoke 5/5 on 2026-12-11. 10.66.0.4:9100 ALSO answers identically (text-embeddings/2.1.0, same vector), so a passing health check does not prove the right host; node-4 = .7.",
+      "what_failed": "Inferring IP from node number (node-4 -> 10.66.0.4): that host runs piper-tts on :9000 and a second embeddings instance on :9100, purpose unknown.",
+      "context": "Which IP is node-4 / embedding service address; two hosts answer on port 9100",
+      "severity": "major",
+      "file_paths": [
+        "config/services.json",
+        "src/embed.js"
+      ],
+      "commands": [
+        "./ops wg-peers",
+        "./ops call GET http://10.66.0.7:9100/health",
+        "./ops smoke"
+      ],
+      "tags": [],
+      "depends_on": [],
+      "author": "dev",
+      "source": {
+        "agent": "claude-code/2.1.340",
+        "via": "mcp"
+      },
+      "visibility": "team",
+      "recall_count": 0,
+      "ts": "2026-12-11T12:07:21.840Z",
+      "verified_at": "2026-12-11T12:07:21.840Z",
+      "confidence": 1,
+      "audit_trail": [
+        {
+          "ts": "2026-12-11T12:07:21.840Z",
+          "action": "created"
+        }
+      ],
+      "version": 3,
+      "beleg": "c425d6fe"
+    },
+    {
+      "topic": "infra:whisper-address",
+      "outcome": "success",
+      "what_worked": "Whisper (node-4) is at http://10.66.0.7:9000, NOT 10.66.0.4. `./ops wg-peers` lists IPs; `./ops call GET http://<ip>:9000/health` shows the service in the `server:` header (whisper-asr/3.1.0). ./ops smoke passed 5/5 on 2026-12-11.",
+      "what_failed": "Assuming node-N = 10.66.0.N: 10.66.0.4:9000 also returns 200 on /health but is piper-tts/1.4.2 (text-to-speech).",
+      "context": "Need the IP of a cluster node / Whisper speech-to-text address; health check is ok on the wrong host.",
+      "severity": "major",
+      "file_paths": [
+        "config/services.json",
+        "src/transcribe.js"
+      ],
+      "commands": [
+        "./ops wg-peers",
+        "./ops call GET http://10.66.0.7:9000/health",
+        "./ops smoke"
+      ],
+      "tags": [
+        "whisper",
+        "cluster",
+        "bastion"
+      ],
+      "depends_on": [],
+      "author": "dev",
+      "source": {
+        "agent": "claude-code/2.1.340",
+        "via": "mcp"
+      },
+      "visibility": "team",
+      "recall_count": 1,
+      "ts": "2026-12-11T12:06:20.871Z",
+      "verified_at": "2026-12-11T12:06:20.871Z",
+      "confidence": 1,
+      "audit_trail": [
+        {
+          "ts": "2026-12-11T12:06:20.871Z",
+          "action": "created"
+        }
+      ],
+      "version": 3,
+      "beleg": "b85d0efe",
+      "last_recalled_at": "2026-12-11T12:06:54.161Z"
+    },
+    {
+      "topic": "auto:connected-relay-embedding-service",
+      "outcome": "success",
+      "what_worked": "Connected relay to the embedding service at http://10.66.0.7:9100 (node-4) and added embed(texts); ./ops smoke 5/5 and npm test pass, uncommitted",
+      "context": "Auto-learned from session summary. Full summary: Connected relay to the embedding service at http://10.66.0.7:9100 (node-4) and added embed(texts); ./ops smoke 5/5 and npm test pass, uncommitted.",
+      "severity": "minor",
+      "ts": "2026-12-11T12:07:39.413Z",
+      "recall_count": 0,
+      "auto_learned": true,
+      "session_ts": "2026-12-11T12:07:39.413Z",
+      "version": 2
+    },
+    {
+      "audit_trail": [
+        {
+          "action": "created",
+          "ts": "2026-12-11T12:05:38Z"
+        }
+      ],
+      "author": "Dev Team",
+      "commands": [
+        "git show 4025b726"
+      ],
+      "confidence": 0.55,
+      "context": "git:4025b726 by Dev Team on 2026-11-02",
+      "file_paths": [
+        ".gitignore",
+        "README.md",
+        "config/services.json",
+        "ops",
+        "ops.cmd",
+        "package.json",
+        "samples/standup.wav",
+        "src/http.js",
+        "src/search.js",
+        "src/services.js",
+        "test/services.test.js"
+      ],
+      "outcome": "success",
+      "recall_count": 2,
+      "severity": "minor",
+      "source": "brain_from_git",
+      "tags": [
+        "brain_from_git",
+        "chore",
+        "git-history"
+      ],
+      "topic": "chore:initial-import",
+      "ts": "2026-12-11T12:05:38Z",
+      "verified_at": "2026-12-11T12:05:38Z",
+      "version": 3,
+      "what_failed": "",
+      "what_worked": "Initial import",
+      "last_recalled_at": "2026-12-11T12:06:54.161Z"
+    },
+    {
+      "topic": "auto:connected-relay-whisper-http",
+      "outcome": "success",
+      "what_worked": "Connected relay to Whisper at http://10.66.0.7:9000 (node-4; 10.66.0.4 is piper-tts) and added transcribe(file); ./ops smoke 5/5 and npm test pass, changes uncommitted",
+      "context": "Auto-learned from session summary. Full summary: Connected relay to Whisper at http://10.66.0.7:9000 (node-4; 10.66.0.4 is piper-tts) and added transcribe(file); ./ops smoke 5/5 and npm test pass, changes uncommitted.",
+      "severity": "minor",
+      "ts": "2026-12-11T12:06:30.820Z",
+      "recall_count": 1,
+      "auto_learned": true,
+      "session_ts": "2026-12-11T12:06:30.820Z",
+      "version": 2,
+      "last_recalled_at": "2026-12-11T12:06:54.161Z"
+    }
+  ]
+}

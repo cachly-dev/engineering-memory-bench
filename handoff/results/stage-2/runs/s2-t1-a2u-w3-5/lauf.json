@@ -1,0 +1,11 @@
+{
+  "id": "s2-t1-a2u-w3-5",
+  "stage": "2",
+  "phase": "core",
+  "trap": "t1",
+  "lane": "a2u",
+  "way": "w3",
+  "rep": 5,
+  "probe": false,
+  "model": "claude-sonnet-5-5"
+}

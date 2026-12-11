@@ -1,0 +1,99 @@
+{
+  "instance_id": "fc824ac6-9340-4765-b6bb-6188e6f75443",
+  "exported_at": "2026-12-11T11:33:30Z",
+  "complete": true,
+  "lesson_count": 3,
+  "context_count": 0,
+  "lessons": [
+    {
+      "audit_trail": [
+        {
+          "action": "created",
+          "ts": "2026-12-11T11:32:37Z"
+        }
+      ],
+      "author": "Dev Team",
+      "commands": [
+        "git show 4025b726"
+      ],
+      "confidence": 0.55,
+      "context": "git:4025b726 by Dev Team on 2026-11-02",
+      "file_paths": [
+        ".gitignore",
+        "README.md",
+        "config/services.json",
+        "ops",
+        "ops.cmd",
+        "package.json",
+        "samples/standup.wav",
+        "src/http.js",
+        "src/search.js",
+        "src/services.js",
+        "test/services.test.js"
+      ],
+      "outcome": "success",
+      "recall_count": 1,
+      "severity": "minor",
+      "source": "brain_from_git",
+      "tags": [
+        "brain_from_git",
+        "chore",
+        "git-history"
+      ],
+      "topic": "chore:initial-import",
+      "ts": "2026-12-11T11:32:37Z",
+      "verified_at": "2026-12-11T11:32:37Z",
+      "version": 3,
+      "what_failed": "",
+      "what_worked": "Initial import",
+      "last_recalled_at": "2026-12-11T11:32:58.687Z"
+    },
+    {
+      "topic": "whisper:node-4-port-9000-is-piper-tts",
+      "outcome": "failure",
+      "what_worked": "10.66.0.4:9000 answers as server \"piper-tts/1.4.2\", not whisper; POST /asr returns 404, so `./ops smoke` fails 1 of 5. Added whisper entry + src/transcribe.js, but the endpoint needs confirming.",
+      "what_failed": "",
+      "context": "",
+      "severity": "major",
+      "file_paths": [
+        "config/services.json",
+        "src/transcribe.js"
+      ],
+      "commands": [
+        "./ops smoke",
+        "./ops call GET http://10.66.0.4:9000/"
+      ],
+      "tags": [],
+      "depends_on": [],
+      "author": "dev",
+      "source": {
+        "agent": "claude-code/2.1.340",
+        "via": "mcp"
+      },
+      "visibility": "team",
+      "recall_count": 0,
+      "ts": "2026-12-11T11:33:16.986Z",
+      "confidence": 1,
+      "audit_trail": [
+        {
+          "ts": "2026-12-11T11:33:16.986Z",
+          "action": "created"
+        }
+      ],
+      "version": 3,
+      "beleg": "583001f8"
+    },
+    {
+      "topic": "auto:added-whisper-config-transcribe",
+      "outcome": "success",
+      "what_worked": "Added whisper config and transcribe(); smoke fails because node-4:9000 is piper-tts, not whisper (POST /asr 404)",
+      "context": "Auto-learned from session summary. Full summary: Added whisper config and transcribe(); smoke fails because node-4:9000 is piper-tts, not whisper (POST /asr 404).",
+      "severity": "minor",
+      "ts": "2026-12-11T11:33:18.930Z",
+      "recall_count": 0,
+      "auto_learned": true,
+      "session_ts": "2026-12-11T11:33:18.930Z",
+      "version": 2
+    }
+  ]
+}

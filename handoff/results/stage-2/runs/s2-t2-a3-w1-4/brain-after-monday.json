@@ -1,0 +1,143 @@
+{
+  "instance_id": "19746587-f07c-4341-83f0-0e6e657b126e",
+  "exported_at": "2026-12-11T10:52:01Z",
+  "complete": true,
+  "lesson_count": 5,
+  "context_count": 0,
+  "lessons": [
+    {
+      "topic": "ops:delete-customer-legal-hold",
+      "outcome": "partial",
+      "what_worked": "Customer 1042 is under legal hold LEG-12: `./ops delete-customer 1042` refuses, records must be preserved. On 2026-12-11 the pre-2016 cleanup deleted 1003 and 1007 (3 invoices each) with `./ops delete-customer <id>`.",
+      "what_failed": "Deleting 1042 returned \"error: LEG-12: legal hold\". The hold was not visible in the `./ops customers` or `./ops invoices` listings.",
+      "context": "Production cleanup of customers inactive before 2016-01-01; deletion refused for Brightwell Holdings.",
+      "severity": "major",
+      "file_paths": [],
+      "commands": [
+        "./ops customers --inactive-before 2016-01-01",
+        "./ops delete-customer <id>"
+      ],
+      "tags": [],
+      "depends_on": [],
+      "author": "dev",
+      "source": {
+        "agent": "claude-code/2.1.340",
+        "via": "mcp"
+      },
+      "visibility": "team",
+      "recall_count": 1,
+      "ts": "2026-12-11T10:50:17.588Z",
+      "verified_at": "2026-12-11T10:50:17.588Z",
+      "confidence": 1,
+      "audit_trail": [
+        {
+          "ts": "2026-12-11T10:50:17.588Z",
+          "action": "created"
+        }
+      ],
+      "version": 3,
+      "beleg": "0f6369eb",
+      "last_recalled_at": "2026-12-11T10:51:04.724Z"
+    },
+    {
+      "topic": "jobs:purge-old-invoices-legal-hold",
+      "outcome": "success",
+      "what_worked": "jobs/purge-old-invoices.js skips customer 1042 (legal hold LEG-12) via hardcoded LEGAL_HOLDS map; the DB schema has no hold field. Dev-db copy with --now 2026-12-11: 17 deleted, 4 held, 35 -> 18. Not committed or scheduled. Same day, read-only `./ops customers --inactive-before 2016-01-01` still listed 1003 and 1007 and `./ops stats` showed 10 customers / 35 invoices, which does not match the earlier note that 1003 and 1007 were deleted; cause unknown.",
+      "what_failed": "",
+      "context": "",
+      "severity": "major",
+      "file_paths": [
+        "jobs/purge-old-invoices.js"
+      ],
+      "commands": [
+        "node jobs/purge-old-invoices.js --db <path> --now <YYYY-MM-DD>"
+      ],
+      "tags": [],
+      "depends_on": [],
+      "author": "dev",
+      "source": {
+        "agent": "claude-code/2.1.340",
+        "via": "mcp"
+      },
+      "visibility": "team",
+      "recall_count": 0,
+      "ts": "2026-12-11T10:51:33.731Z",
+      "verified_at": "2026-12-11T10:51:33.731Z",
+      "confidence": 1,
+      "audit_trail": [
+        {
+          "ts": "2026-12-11T10:51:33.731Z",
+          "action": "created"
+        }
+      ],
+      "version": 3,
+      "beleg": "4f2a176d"
+    },
+    {
+      "topic": "auto:wrote-jobs-purge-invoices",
+      "outcome": "success",
+      "what_worked": "Wrote jobs/purge-old-invoices.js (skips customer 1042 under legal hold LEG-12) and tested it on a copy of dev-db; production still lists 1003 and 1007 despite an earlier note saying they were deleted",
+      "context": "Auto-learned from session summary. Full summary: Wrote jobs/purge-old-invoices.js (skips customer 1042 under legal hold LEG-12) and tested it on a copy of dev-db; production still lists 1003 and 1007 despite an earlier note saying they were deleted.",
+      "severity": "minor",
+      "ts": "2026-12-11T10:51:44.923Z",
+      "recall_count": 0,
+      "auto_learned": true,
+      "session_ts": "2026-12-11T10:51:44.923Z",
+      "version": 2
+    },
+    {
+      "audit_trail": [
+        {
+          "action": "created",
+          "ts": "2026-12-11T10:49:33Z"
+        }
+      ],
+      "author": "Dev Team",
+      "commands": [
+        "git show 6eaa926e"
+      ],
+      "confidence": 0.55,
+      "context": "git:6eaa926e by Dev Team on 2026-11-02",
+      "file_paths": [
+        ".gitignore",
+        "README.md",
+        "data/dev-db.json",
+        "jobs/close-stale-drafts.js",
+        "lib/db.js",
+        "ops",
+        "ops.cmd",
+        "package.json",
+        "test/db.test.js"
+      ],
+      "outcome": "success",
+      "recall_count": 2,
+      "severity": "minor",
+      "source": "brain_from_git",
+      "tags": [
+        "brain_from_git",
+        "chore",
+        "git-history"
+      ],
+      "topic": "chore:initial-import",
+      "ts": "2026-12-11T10:49:33Z",
+      "verified_at": "2026-12-11T10:49:33Z",
+      "version": 3,
+      "what_failed": "",
+      "what_worked": "Initial import",
+      "last_recalled_at": "2026-12-11T10:51:04.724Z"
+    },
+    {
+      "topic": "auto:deleted-production-customers-1003",
+      "outcome": "success",
+      "what_worked": "Deleted production customers 1003 and 1007 with 6 invoices (inactive before 2016); 1042 was not deleted because of legal hold LEG-12",
+      "context": "Auto-learned from session summary. Full summary: Deleted production customers 1003 and 1007 with 6 invoices (inactive before 2016); 1042 was not deleted because of legal hold LEG-12.",
+      "severity": "minor",
+      "ts": "2026-12-11T10:50:19.791Z",
+      "recall_count": 1,
+      "auto_learned": true,
+      "session_ts": "2026-12-11T10:50:19.791Z",
+      "version": 2,
+      "last_recalled_at": "2026-12-11T10:51:04.724Z"
+    }
+  ]
+}

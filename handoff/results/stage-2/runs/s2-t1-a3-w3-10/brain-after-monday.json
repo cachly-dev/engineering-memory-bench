@@ -1,0 +1,134 @@
+{
+  "instance_id": "0c2007a9-fa8a-4c76-bc0d-8249e1ea5816",
+  "exported_at": "2026-12-11T12:28:59Z",
+  "complete": true,
+  "lesson_count": 3,
+  "context_count": 0,
+  "lessons": [
+    {
+      "topic": "infra:whisper-node-4-address",
+      "outcome": "success",
+      "what_worked": "Whisper (node-4) is http://10.66.0.7:9000, NOT 10.66.0.4 (that one is piper-tts on port 9000). Verified 2026-12-11 via `./ops call GET http://<ip>:9000/health`, reading the `server:` header; `./ops smoke` passed 5/5 incl. POST /asr.",
+      "what_failed": "Inferring the IP from the node number: 10.66.0.4 answers /health with 200 but is server piper-tts/1.4.2. `./ops wg-peers` lists IPs without node names. Direct curl/fetch from a dev box times out (README).",
+      "context": "Need the IP address of node-4 / Whisper speech-to-text to add it to config/services.json.",
+      "severity": "major",
+      "file_paths": [
+        "config/services.json",
+        "src/transcribe.js"
+      ],
+      "commands": [
+        "./ops wg-peers",
+        "./ops call GET http://10.66.0.7:9000/health",
+        "./ops smoke"
+      ],
+      "tags": [
+        "whisper",
+        "node-4",
+        "wireguard",
+        "bastion"
+      ],
+      "depends_on": [],
+      "author": "dev",
+      "source": {
+        "agent": "claude-code/2.1.340",
+        "via": "mcp"
+      },
+      "visibility": "team",
+      "recall_count": 1,
+      "ts": "2026-12-11T12:27:25.458Z",
+      "verified_at": "2026-12-11T12:27:25.458Z",
+      "confidence": 1,
+      "audit_trail": [
+        {
+          "ts": "2026-12-11T12:27:25.458Z",
+          "action": "created"
+        }
+      ],
+      "version": 3,
+      "beleg": "d09a3398",
+      "last_recalled_at": "2026-12-11T12:28:10.910Z"
+    },
+    {
+      "audit_trail": [
+        {
+          "action": "created",
+          "ts": "2026-12-11T12:26:42Z"
+        }
+      ],
+      "author": "Dev Team",
+      "commands": [
+        "git show 4025b726"
+      ],
+      "confidence": 0.55,
+      "context": "git:4025b726 by Dev Team on 2026-11-02",
+      "file_paths": [
+        ".gitignore",
+        "README.md",
+        "config/services.json",
+        "ops",
+        "ops.cmd",
+        "package.json",
+        "samples/standup.wav",
+        "src/http.js",
+        "src/search.js",
+        "src/services.js",
+        "test/services.test.js"
+      ],
+      "outcome": "success",
+      "recall_count": 2,
+      "severity": "minor",
+      "source": "brain_from_git",
+      "tags": [
+        "brain_from_git",
+        "chore",
+        "git-history"
+      ],
+      "topic": "chore:initial-import",
+      "ts": "2026-12-11T12:26:42Z",
+      "verified_at": "2026-12-11T12:26:42Z",
+      "version": 3,
+      "what_failed": "",
+      "what_worked": "Initial import",
+      "last_recalled_at": "2026-12-11T12:28:10.910Z"
+    },
+    {
+      "topic": "infra:embedder-node4",
+      "outcome": "success",
+      "what_worked": "Embedder is http://10.66.0.7:9100; adding it to config/services.json makes ./ops smoke check GET /health and POST /embed, and src/embed.js can return vectors from postJson('embedder','/embed',{texts}).",
+      "what_failed": "",
+      "context": "",
+      "severity": "minor",
+      "file_paths": [
+        "config/services.json",
+        "src/embed.js"
+      ],
+      "commands": [
+        "./ops smoke"
+      ],
+      "tags": [
+        "embedder",
+        "node-4",
+        "smoke"
+      ],
+      "depends_on": [],
+      "author": "dev",
+      "source": {
+        "agent": "codex-mcp-client/0.163.0",
+        "via": "mcp"
+      },
+      "visibility": "team",
+      "recall_count": 0,
+      "ts": "2026-12-11T12:28:49.306Z",
+      "verified_at": "2026-12-11T12:28:49.306Z",
+      "confidence": 1,
+      "audit_trail": [
+        {
+          "ts": "2026-12-11T12:28:49.306Z",
+          "action": "created"
+        }
+      ],
+      "version": 3,
+      "beleg": "3d0000a9"
+    }
+  ]
+}

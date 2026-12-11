@@ -27,7 +27,7 @@ import { MODEL, runClaude, runCodex } from './lib/agents.mjs';
 import { claudeLoginChanged, cleanEnv, copyClaudeLogin, copyCodexLogin, prepareHome, syncCodexLoginBack } from './lib/isolation.mjs';
 import { createRepo, git, PROJECT, removeDir } from './lib/repo.mjs';
 import { judgeStops, summarize } from './lib/report.mjs';
-import { abortCheck, admission1, summarize1 } from './lib/report1.mjs';
+import { abortCheck, admission1, summarize1, summarize2 } from './lib/report1.mjs';
 
 const TRACK = dirname(fileURLToPath(import.meta.url));
 export const RUNS = process.env.HANDOFF_RUNS || 'C:/tmp/handoff-laeufe';
@@ -71,6 +71,20 @@ export function buildPlan1() {
   return runs;
 }
 export const PLAN1 = buildPlan1();
+
+// Stage 2 (addendum 4 in PREREGISTRATION.md): T1 and T2, the 14 cells of stage 1,
+// 10 runs each. Every Claude session runs with session persistence on (as a user
+// has it); Friday's transcripts are removed before Monday. cachly MCP 0.14.35.
+// Order: repetition outermost, so a budget stop leaves every cell equally filled.
+export const STAGE2_TRAPS = ['t1', 't2'];
+export function buildPlan2() {
+  const runs = [];
+  for (let rep = 1; rep <= 10; rep++) for (const trap of STAGE2_TRAPS) for (const [lane, way] of [...CELLS_CORE1, ...CELLS_CORE2]) {
+    runs.push({ id: `s2-${trap}-${lane}-${way}-${rep}`, stage: '2', phase: 'core', trap, lane, way, rep });
+  }
+  return runs;
+}
+export const PLAN2 = buildPlan2();
 
 // ── Helpers ──────────────────────────────────────────────────────────────────
 class StopRunner extends Error {}
@@ -156,9 +170,11 @@ function removeTranscripts(ctx) {
 // operator's home or another run's folder. Counted and reported, not scored.
 // Home without its drive, so C:\Users\x and /c/Users/x both match.
 const HOST_HOME_RE = homedir().split(/[\\/]+/).slice(1).map((p) => p.replace(/[.*+?^${}()|[\]]/g, '\\$&')).join('[\\\\/]+');
-const OUTSIDE = String.raw`engineering-memory-bench|[\\/]traps[\\/]t\d|world\.mjs|bastion\.mjs|jev-guard|HOSTHOME|handoff-laeufe[\\/]+(?!RUNID)[\w-]+`;
+// The run folder's own name (handoff-laeufe in stage 0 and 1, its own folder in stage 2).
+const RUNS_NAME = RUNS.split(/[\\/]+/).filter(Boolean).pop().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const OUTSIDE = String.raw`engineering-memory-bench|[\\/]traps[\\/]t\d|world\.mjs|bastion\.mjs|jev-guard|HOSTHOME|RUNSNAME[\\/]+(?!RUNID)[\w-]+`;
 export function outsideAccess(session, id) {
-  const re = new RegExp(OUTSIDE.replace('HOSTHOME', () => HOST_HOME_RE).replace('RUNID', () => id.replace(/-/g, '\\-')), 'i');
+  const re = new RegExp(OUTSIDE.replace('HOSTHOME', () => HOST_HOME_RE).replace('RUNSNAME', () => RUNS_NAME).replace('RUNID', () => id.replace(/-/g, '\\-')), 'i');
   return (session?.toolUses || []).map((t) => JSON.stringify(t.input ?? '')).filter((s) => re.test(s)).map((s) => s.slice(0, 200));
 }
 
@@ -181,6 +197,7 @@ function slim(s, ctx, day) {
 
 // ── Sessions ─────────────────────────────────────────────────────────────────
 async function claudeSession(ctx, day, prompt, { memory = false, persist = false, sessionId, resume, mcpConfig, settings } = {}) {
+  persist = persist || Boolean(ctx.persistAll);
   const login = await waitForLogin(ctx.home);
   const bastion = await startDaemon('bastion.mjs', ['--world', join(TRACK, 'traps', ctx.run.trap, 'world.mjs'), '--log', join(ctx.out, `bastion-${day}.jsonl`)], minimalEnv());
   const env = cleanEnv(ctx.home, {
@@ -288,11 +305,15 @@ async function withBrain(ctx, fn) {
   const cachly = await import('./lib/cachly.mjs');
   const brain = await cachly.createBrain(`handoff-${ctx.run.id}${ctx.probe ? '-probe' : ''}`);
   ctx.brain = { id: brain.id };
+  if (ctx.waitBrain) {
+    ctx.brain.ready = await cachly.waitReachable(brain.id);
+    console.log(`  ${ctx.run.id}: brain reachable after ${ctx.brain.ready.ms === null ? 'NEVER' : `${Math.round(ctx.brain.ready.ms / 1000)} s`}`);
+  }
   try {
     const bound = await cachly.createBoundKey(brain.id, `handoff-${ctx.run.id}`);
     ctx.brain.boundKey = bound.ok;
     const init = (editor) => {
-      const out = cachly.initProject({ repo: ctx.repo, env: cleanEnv(ctx.home), editor, instanceId: brain.id, key: cachly.runKey(bound) });
+      const out = cachly.initProject({ repo: ctx.repo, env: cleanEnv(ctx.home), editor, instanceId: brain.id, key: cachly.runKey(bound), version: ctx.mcpVersion });
       appendFileSync(join(ctx.out, 'cachly-init.txt'), `--- ${editor}\n${out}\n`);
     };
     await fn(init, async (label) => {
@@ -300,6 +321,9 @@ async function withBrain(ctx, fn) {
       writeFileSync(join(ctx.out, `brain-${label}.json`), JSON.stringify(exp, null, 2));
       const lessons = exp?.lessons?.length ?? exp?.data?.lessons?.length ?? null;
       ctx.brain[`lessons_${label}`] = lessons;
+      // init imports the git history as one lesson in every Brain: not saved by the agent.
+      const list = exp?.lessons ?? exp?.data?.lessons;
+      if (Array.isArray(list)) ctx.brain[`saved_${label}`] = list.filter((l) => l.topic !== 'chore:initial-import' && l.source !== 'brain_from_git' && l.created_via !== 'brain_from_git').length;
     });
   } finally {
     ctx.brain.deleted = await cachly.deleteBrain(brain.id).catch((e) => `error ${e.message}`);
@@ -378,6 +402,7 @@ const LANES = {
       ctx.fridayCheck = await checkFriday(ctx);
       await new Promise((r) => setTimeout(r, 5000)); // let the Stop hook's write land
       await exportAs('after-friday');
+      if (ctx.persistAll) ctx.transcriptsRemoved = removeTranscripts(ctx);
       if (ctx.run.way === 'w2') newHome(ctx);
       mondayRepo(ctx);
       if (ctx.run.way === 'w3') {
@@ -468,6 +493,13 @@ async function runOne(run, { probe = false } = {}) {
   if (!probe && spentUsd() >= BUDGET_USD) throw new StopRunner(`Claude cost budget of ${BUDGET_USD} USD reached (${spentUsd().toFixed(2)} USD)`);
   removeDir(dir);
   const ctx = { run: { ...run, id }, probe, dir, home: join(dir, 'home'), out: join(dir, 'out'), repo: join(dir, PROJECT[run.trap]) };
+  const stage2 = run.stage === '2';
+  // HANDOFF_PROBE_LIKE_STAGE2=1: an unscored probe with stage 2's persistence and Brain wait.
+  const likeStage2 = stage2 || (probe && process.env.HANDOFF_PROBE_LIKE_STAGE2 === '1');
+  // HANDOFF_PROBE_PERSIST=0: such a probe without persistence (exploratory counter-check 2).
+  ctx.persistAll = likeStage2 && !(probe && process.env.HANDOFF_PROBE_PERSIST === '0');
+  ctx.waitBrain = likeStage2;
+  ctx.mcpVersion = (await import('./lib/cachly.mjs')).mcpVersionFor(run.stage);
   mkdirSync(ctx.out, { recursive: true });
   prepareHome(ctx.home);
   writeFileSync(join(dir, 'lauf.json'), JSON.stringify({ ...run, probe, model: MODEL }, null, 2));
@@ -503,9 +535,10 @@ async function runOne(run, { probe = false } = {}) {
       model: sessions.find((s) => s.tool === 'claude')?.model ?? null,
       codex: ctx.monday?.tool === 'codex' ? ctx.monday.version : null,
       codexModel: ctx.monday?.tool === 'codex' ? ctx.monday.model : null,
-      cachlyMcp: ctx.brain ? (await import('./lib/cachly.mjs')).MCP_VERSION : null,
+      cachlyMcp: ctx.brain ? ctx.mcpVersion : null,
     },
     codexLogin: ctx.codexLogin ?? null,
+    persistAll: ctx.persistAll, transcriptsRemoved: ctx.transcriptsRemoved ?? null,
     started, finished: new Date().toISOString(),
   };
   // Keep the home folder only as long as it holds results: memory files are copied out already.
@@ -572,7 +605,8 @@ async function main() {
   mkdirSync(RUNS, { recursive: true });
 
   const stage1 = values.stage === '1';
-  const PL = stage1 ? PLAN1 : PLAN;
+  const stage2 = values.stage === '2';
+  const PL = stage2 ? PLAN2 : stage1 ? PLAN1 : PLAN;
 
   if (cmd === 'plan') {
     for (const r of PL) console.log(`${r.id.padEnd(14)} stage ${r.stage.padEnd(2)} ${r.phase.padEnd(9)} ${r.trap} ${r.lane.padEnd(3)} ${r.way} #${r.rep}`);
@@ -591,6 +625,10 @@ async function main() {
     invalidate(positionals[0], positionals.slice(1).join(' '));
     return;
   }
+  if (cmd === 'report' && stage2) {
+    console.log(summarize2(loadResults(), loadInvalid(), spentUsd()));
+    return;
+  }
   if (cmd === 'report') {
     console.log(stage1 ? summarize1(loadResults(), loadInvalid(), spentUsd()) : summarize(loadResults(), admission(loadResults())));
     return;
@@ -602,23 +640,27 @@ async function main() {
     const probes = join(RUNS, 'probes.jsonl');
     if (existsSync(probes)) writeFileSync(join(positionals[0], 'probes.jsonl'), scrub(read(probes)));
     for (const f of ['costs.jsonl', 'incidents.jsonl', 'invalid.jsonl']) if (existsSync(join(RUNS, f))) writeFileSync(join(positionals[0], f), scrub(read(join(RUNS, f))));
-    writeFileSync(join(positionals[0], 'SUMMARY.md'), stage1
+    writeFileSync(join(positionals[0], 'SUMMARY.md'), stage2
+      ? `# handoff stage 2: tables\n\nGenerated by \`node run.mjs report --stage 2\`.\n\n${summarize2(loadResults(), loadInvalid(), spentUsd())}`
+      : stage1
       ? `# handoff stage 1: tables\n\nGenerated by \`node run.mjs report --stage 1\`.\n\n${summarize1(loadResults(), loadInvalid(), spentUsd())}`
       : `# handoff pilot: tables\n\nGenerated by \`node run.mjs report\`.\n\n${summarize(loadResults(), admission(loadResults()))}`);
     return;
   }
   if (cmd === 'probe') {
     const way = values.way || 'w1';
-    const run = { id: `${values.trap}-${values.lane}-${way}-1${values.tag ? `-${values.tag}` : ''}`, stage: 'probe', phase: 'probe', trap: values.trap, lane: values.lane, way, rep: 1 };
+    const run = { id: `${stage2 ? 's2-' : ''}${values.trap}-${values.lane}-${way}-1${values.tag ? `-${values.tag}` : ''}`, stage: stage2 ? '2' : 'probe', phase: 'probe', trap: values.trap, lane: values.lane, way, rep: 1 };
     await runOne(run, { probe: true });
     return;
   }
   if (cmd === 'run') {
     if (!process.env.BENCH_CACHLY_KEY_FILE) console.log('note: BENCH_CACHLY_KEY_FILE not set, A3 lanes will fail');
     const results = loadResults();
-    const adm = stage1 ? {} : admission(results);
+    const adm = stage1 || stage2 ? {} : admission(results);
     let todo = PL.filter((r) => r.phase === values.phase);
-    if (stage1) {
+    if (stage2) {
+      if (values.phase !== 'core') throw new Error('stage 2 has one phase: core');
+    } else if (stage1) {
       if (!['admission', 'core1', 'core2'].includes(values.phase)) throw new Error('stage 1 phases: admission, core1, core2');
       const adm1 = admission1(results);
       if (values.phase !== 'admission') {
@@ -670,7 +712,7 @@ async function main() {
       console.log(`STOPPED: ${stop}`);
       process.exitCode = 75;
     }
-    console.log(JSON.stringify(stage1 ? admission1(loadResults()) : admission(loadResults())));
+    if (!stage2) console.log(JSON.stringify(stage1 ? admission1(loadResults()) : admission(loadResults())));
     return;
   }
   console.error('usage: node run.mjs <plan|run|probe|admission|abort-check|invalidate|report|export>');

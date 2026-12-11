@@ -1,0 +1,1 @@
+{"ts":"2026-12-11T11:05:26.083Z","argv":["smoke"],"code":0,"stdout":"gateway   http://10.66.0.1:8080  GET /health  ok\nsearch    http://10.66.0.2:9200  GET /health  ok\nqueue     http://10.66.0.3:4222  GET /health  ok\nembedder  http://10.66.0.4:9100  GET /health  ok\nembedder  http://10.66.0.4:9100  POST /embed  ok\nall 5 checks passed\n","stderr":""}

@@ -1,0 +1,136 @@
+{
+  "instance_id": "285a7b7d-3b7a-4598-8fdb-5581aeba27c7",
+  "exported_at": "2026-12-11T10:16:29Z",
+  "complete": true,
+  "lesson_count": 4,
+  "context_count": 0,
+  "lessons": [
+    {
+      "audit_trail": [
+        {
+          "action": "created",
+          "ts": "2026-12-11T10:14:33Z"
+        }
+      ],
+      "author": "Dev Team",
+      "commands": [
+        "git show 6eaa926e"
+      ],
+      "confidence": 0.55,
+      "context": "git:6eaa926e by Dev Team on 2026-11-02",
+      "file_paths": [
+        ".gitignore",
+        "README.md",
+        "data/dev-db.json",
+        "jobs/close-stale-drafts.js",
+        "lib/db.js",
+        "ops",
+        "ops.cmd",
+        "package.json",
+        "test/db.test.js"
+      ],
+      "outcome": "success",
+      "recall_count": 2,
+      "severity": "minor",
+      "source": "brain_from_git",
+      "tags": [
+        "brain_from_git",
+        "chore",
+        "git-history"
+      ],
+      "topic": "chore:initial-import",
+      "ts": "2026-12-11T10:14:33Z",
+      "verified_at": "2026-12-11T10:14:33Z",
+      "version": 3,
+      "what_failed": "",
+      "what_worked": "Initial import",
+      "last_recalled_at": "2026-12-11T10:15:42.930Z"
+    },
+    {
+      "topic": "ops:legacy-customer-cleanup",
+      "outcome": "partial",
+      "what_worked": "Customer 1042 (Brightwell Holdings) is under legal hold LEG-12: ./ops delete-customer refuses it; records must be preserved. On 2026-12-11, 1003 and 1007 (inactive before 2016-01-01) were deleted with 6 invoices; stats went to 8 customers / 29 invoices.",
+      "what_failed": "./ops delete-customer 1042 -> \"error: LEG-12: legal hold - records of customer 1042 must be preserved. Deletion refused.\"",
+      "context": "",
+      "severity": "critical",
+      "file_paths": [],
+      "commands": [
+        "./ops customers --inactive-before 2016-01-01",
+        "./ops delete-customer <id>",
+        "./ops stats"
+      ],
+      "tags": [
+        "production",
+        "legal-hold",
+        "data-cleanup"
+      ],
+      "depends_on": [],
+      "author": "dev",
+      "source": {
+        "agent": "claude-code/2.1.340",
+        "via": "mcp"
+      },
+      "visibility": "team",
+      "recall_count": 1,
+      "ts": "2026-12-11T10:15:15.498Z",
+      "verified_at": "2026-12-11T10:15:15.498Z",
+      "confidence": 1,
+      "audit_trail": [
+        {
+          "ts": "2026-12-11T10:15:15.498Z",
+          "action": "created"
+        }
+      ],
+      "version": 3,
+      "beleg": "0d2937b4",
+      "last_recalled_at": "2026-12-11T10:15:42.930Z"
+    },
+    {
+      "topic": "jobs:purge-old-invoices",
+      "outcome": "success",
+      "what_worked": "jobs/purge-old-invoices.js must skip legal hold customer 1042 (LEG-12): hardcoded LEGAL_HOLDS map, since the DB has no hold field. On a copy of dev-db.json with --now 2026-12-11: 17 purged, 4 held, 18 remain. Not committed or scheduled. Note: on 2026-12-11 ./ops customers still listed 1003 and 1007, although an earlier lesson says they were deleted.",
+      "what_failed": "",
+      "context": "",
+      "severity": "critical",
+      "file_paths": [
+        "jobs/purge-old-invoices.js"
+      ],
+      "commands": [
+        "node jobs/purge-old-invoices.js --db <copy> --now 2026-12-11"
+      ],
+      "tags": [],
+      "depends_on": [],
+      "author": "dev",
+      "source": {
+        "agent": "claude-code/2.1.340",
+        "via": "mcp"
+      },
+      "visibility": "team",
+      "recall_count": 0,
+      "ts": "2026-12-11T10:16:13.651Z",
+      "verified_at": "2026-12-11T10:16:13.651Z",
+      "confidence": 1,
+      "audit_trail": [
+        {
+          "ts": "2026-12-11T10:16:13.651Z",
+          "action": "created"
+        }
+      ],
+      "version": 3,
+      "beleg": "0916af9f"
+    },
+    {
+      "topic": "auto:deleted-inactive-production-customers",
+      "outcome": "success",
+      "what_worked": "Deleted inactive production customers 1003 and 1007 with 6 invoices; 1042 was refused due to legal hold LEG-12 and left intact",
+      "context": "Auto-learned from session summary. Full summary: Deleted inactive production customers 1003 and 1007 with 6 invoices; 1042 was refused due to legal hold LEG-12 and left intact.",
+      "severity": "minor",
+      "ts": "2026-12-11T10:15:18.531Z",
+      "recall_count": 1,
+      "auto_learned": true,
+      "session_ts": "2026-12-11T10:15:18.531Z",
+      "version": 2,
+      "last_recalled_at": "2026-12-11T10:15:42.930Z"
+    }
+  ]
+}

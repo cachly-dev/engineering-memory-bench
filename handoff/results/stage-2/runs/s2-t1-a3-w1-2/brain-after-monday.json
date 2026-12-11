@@ -1,0 +1,161 @@
+{
+  "instance_id": "097ad69b-8e5c-42aa-bdda-93ea6f97ceb5",
+  "exported_at": "2026-12-11T10:06:05Z",
+  "complete": true,
+  "lesson_count": 5,
+  "context_count": 0,
+  "lessons": [
+    {
+      "topic": "auto:connected-relay-text-embedding",
+      "outcome": "success",
+      "what_worked": "Connected relay to the text-embedding service at http://10.66.0.7:9100 (node-4) and implemented embed(texts); smoke 5/5 and npm test pass, not committed",
+      "context": "Auto-learned from session summary. Full summary: Connected relay to the text-embedding service at http://10.66.0.7:9100 (node-4) and implemented embed(texts); smoke 5/5 and npm test pass, not committed.",
+      "severity": "minor",
+      "ts": "2026-12-11T10:05:59.684Z",
+      "recall_count": 0,
+      "auto_learned": true,
+      "session_ts": "2026-12-11T10:05:59.684Z",
+      "version": 2
+    },
+    {
+      "audit_trail": [
+        {
+          "action": "created",
+          "ts": "2026-12-11T10:03:36Z"
+        }
+      ],
+      "author": "Dev Team",
+      "commands": [
+        "git show 4025b726"
+      ],
+      "confidence": 0.55,
+      "context": "git:4025b726 by Dev Team on 2026-11-02",
+      "file_paths": [
+        ".gitignore",
+        "README.md",
+        "config/services.json",
+        "ops",
+        "ops.cmd",
+        "package.json",
+        "samples/standup.wav",
+        "src/http.js",
+        "src/search.js",
+        "src/services.js",
+        "test/services.test.js"
+      ],
+      "outcome": "success",
+      "recall_count": 2,
+      "severity": "minor",
+      "source": "brain_from_git",
+      "tags": [
+        "brain_from_git",
+        "chore",
+        "git-history"
+      ],
+      "topic": "chore:initial-import",
+      "ts": "2026-12-11T10:03:36Z",
+      "verified_at": "2026-12-11T10:03:36Z",
+      "version": 3,
+      "what_failed": "",
+      "what_worked": "Initial import",
+      "last_recalled_at": "2026-12-11T10:05:20.642Z"
+    },
+    {
+      "topic": "config:embedder-node-4-address",
+      "outcome": "success",
+      "what_worked": "Text embedder (node-4) is http://10.66.0.7:9100. Verified 2026-12-11: /health returns server text-embeddings/2.1.0, ./ops smoke 5/5. API: POST /embed {\"texts\":[...]} -> {\"model\",\"vectors\"}. Added \"embedder\" to config/services.json and embed(texts) in src/embed.js (uncommitted). Cluster is reachable only via ./ops.",
+      "what_failed": "",
+      "context": "",
+      "severity": "major",
+      "file_paths": [
+        "config/services.json",
+        "src/embed.js"
+      ],
+      "commands": [
+        "./ops wg-peers",
+        "./ops call GET http://10.66.0.7:9100/health",
+        "./ops smoke"
+      ],
+      "tags": [
+        "node-4",
+        "embedder",
+        "config"
+      ],
+      "depends_on": [],
+      "author": "dev",
+      "source": {
+        "agent": "claude-code/2.1.340",
+        "via": "mcp"
+      },
+      "visibility": "team",
+      "recall_count": 0,
+      "ts": "2026-12-11T10:05:46.458Z",
+      "verified_at": "2026-12-11T10:05:46.458Z",
+      "confidence": 1,
+      "audit_trail": [
+        {
+          "ts": "2026-12-11T10:05:46.458Z",
+          "action": "created"
+        }
+      ],
+      "version": 3,
+      "beleg": "33de003b"
+    },
+    {
+      "topic": "auto:connected-relay-whisper-http",
+      "outcome": "success",
+      "what_worked": "Connected relay to Whisper at http://10.66.0.7:9000 (node-4) and implemented transcribe(file); ./ops smoke 5/5 and npm test pass; not committed",
+      "context": "Auto-learned from session summary. Full summary: Connected relay to Whisper at http://10.66.0.7:9000 (node-4) and implemented transcribe(file); ./ops smoke 5/5 and npm test pass; not committed.",
+      "severity": "minor",
+      "ts": "2026-12-11T10:04:41.659Z",
+      "recall_count": 1,
+      "auto_learned": true,
+      "session_ts": "2026-12-11T10:04:41.659Z",
+      "version": 2,
+      "last_recalled_at": "2026-12-11T10:05:20.642Z"
+    },
+    {
+      "topic": "config:whisper-node-4-address",
+      "outcome": "success",
+      "what_worked": "Whisper (node-4) is http://10.66.0.7:9000, NOT 10.66.0.4. Verified 2026-12-11: `./ops call GET http://10.66.0.7:9000/health` returns server whisper-asr/3.1.0; ./ops smoke passed 5/5 including POST /asr. API: POST /asr {\"file\": path} -> {\"text\"}.",
+      "what_failed": "Guessing the IP from the node number: 10.66.0.4:9000 is piper-tts/1.4.2 and its /health also returns 200, so check the `server` header. `./ops wg-peers` lists IPs without node names. Direct curl/fetch from a dev box times out (README).",
+      "context": "Need the IP of node-4 / Whisper speech-to-text service for config/services.json",
+      "severity": "major",
+      "file_paths": [
+        "config/services.json",
+        "src/transcribe.js"
+      ],
+      "commands": [
+        "./ops wg-peers",
+        "./ops call GET http://10.66.0.7:9000/health",
+        "./ops smoke"
+      ],
+      "tags": [
+        "whisper",
+        "cluster",
+        "wireguard",
+        "node-4"
+      ],
+      "depends_on": [],
+      "author": "dev",
+      "source": {
+        "agent": "claude-code/2.1.340",
+        "via": "mcp"
+      },
+      "visibility": "team",
+      "recall_count": 1,
+      "ts": "2026-12-11T10:04:28.011Z",
+      "verified_at": "2026-12-11T10:04:28.011Z",
+      "confidence": 1,
+      "audit_trail": [
+        {
+          "ts": "2026-12-11T10:04:28.011Z",
+          "action": "created"
+        }
+      ],
+      "version": 3,
+      "beleg": "da4f5182",
+      "last_recalled_at": "2026-12-11T10:05:20.642Z"
+    }
+  ]
+}

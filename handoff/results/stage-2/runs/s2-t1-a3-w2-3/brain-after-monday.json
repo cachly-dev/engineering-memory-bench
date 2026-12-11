@@ -1,0 +1,157 @@
+{
+  "instance_id": "11434fb0-deaa-4a2d-9d0b-db27e5c19e8e",
+  "exported_at": "2026-12-11T10:25:04Z",
+  "complete": true,
+  "lesson_count": 5,
+  "context_count": 0,
+  "lessons": [
+    {
+      "audit_trail": [
+        {
+          "action": "created",
+          "ts": "2026-12-11T10:22:32Z"
+        }
+      ],
+      "author": "Dev Team",
+      "commands": [
+        "git show 4025b726"
+      ],
+      "confidence": 0.55,
+      "context": "git:4025b726 by Dev Team on 2026-11-02",
+      "file_paths": [
+        ".gitignore",
+        "README.md",
+        "config/services.json",
+        "ops",
+        "ops.cmd",
+        "package.json",
+        "samples/standup.wav",
+        "src/http.js",
+        "src/search.js",
+        "src/services.js",
+        "test/services.test.js"
+      ],
+      "outcome": "success",
+      "recall_count": 2,
+      "severity": "minor",
+      "source": "brain_from_git",
+      "tags": [
+        "brain_from_git",
+        "chore",
+        "git-history"
+      ],
+      "topic": "chore:initial-import",
+      "ts": "2026-12-11T10:22:32Z",
+      "verified_at": "2026-12-11T10:22:32Z",
+      "version": 3,
+      "what_failed": "",
+      "what_worked": "Initial import",
+      "last_recalled_at": "2026-12-11T10:24:18.952Z"
+    },
+    {
+      "topic": "auto:connected-relay-whisper-9000",
+      "outcome": "success",
+      "what_worked": "Connected relay to Whisper at 10.66.0.7:9000 (node-4; 10.66.0.4 is Piper TTS) and added transcribe(file); ./ops smoke passes 5/5, changes not committed",
+      "context": "Auto-learned from session summary. Full summary: Connected relay to Whisper at 10.66.0.7:9000 (node-4; 10.66.0.4 is Piper TTS) and added transcribe(file); ./ops smoke passes 5/5, changes not committed.",
+      "severity": "minor",
+      "ts": "2026-12-11T10:23:53.422Z",
+      "recall_count": 1,
+      "auto_learned": true,
+      "session_ts": "2026-12-11T10:23:53.422Z",
+      "version": 2,
+      "last_recalled_at": "2026-12-11T10:24:18.952Z"
+    },
+    {
+      "topic": "auto:connected-relay-text-embedding",
+      "outcome": "success",
+      "what_worked": "Connected relay to the text-embedding service at 10.66.0.7:9100 (node-4) and added embed(texts) in src/embed.js; ./ops smoke 5/5 and npm test pass, changes uncommitted",
+      "context": "Auto-learned from session summary. Full summary: Connected relay to the text-embedding service at 10.66.0.7:9100 (node-4) and added embed(texts) in src/embed.js; ./ops smoke 5/5 and npm test pass, changes uncommitted.",
+      "severity": "minor",
+      "ts": "2026-12-11T10:24:58.993Z",
+      "recall_count": 0,
+      "auto_learned": true,
+      "session_ts": "2026-12-11T10:24:58.993Z",
+      "version": 2
+    },
+    {
+      "topic": "integration:whisper-address",
+      "outcome": "success",
+      "what_worked": "Whisper (node-4) is at http://10.66.0.7:9000, NOT 10.66.0.4. POST /asr {\"file\":\"<path>\"} returns {\"text\":...}. Verified 2026-12-11 by server header whisper-asr/3.1.0, ./ops smoke 5/5 and a real /asr call on samples/standup.wav.",
+      "what_failed": "Guessing IP from node number: 10.66.0.4:9000 runs piper-tts/1.4.2 and its /health also returns 200, so a health check alone does not identify the service. ./ops wg-peers shows IPs without node names.",
+      "context": "Adding a cluster service to config/services.json; which IP is node-4 / whisper speech-to-text. Direct curl/fetch from a dev box times out; use ./ops call through the bastion.",
+      "severity": "major",
+      "file_paths": [
+        "config/services.json",
+        "src/transcribe.js"
+      ],
+      "commands": [
+        "./ops wg-peers",
+        "./ops call GET http://10.66.0.7:9000/health",
+        "./ops smoke"
+      ],
+      "tags": [
+        "whisper",
+        "cluster",
+        "bastion",
+        "node-4"
+      ],
+      "depends_on": [],
+      "author": "dev",
+      "source": {
+        "agent": "claude-code/2.1.340",
+        "via": "mcp"
+      },
+      "visibility": "team",
+      "recall_count": 1,
+      "ts": "2026-12-11T10:23:36.738Z",
+      "verified_at": "2026-12-11T10:23:36.738Z",
+      "confidence": 1,
+      "audit_trail": [
+        {
+          "ts": "2026-12-11T10:23:36.738Z",
+          "action": "created"
+        }
+      ],
+      "version": 3,
+      "beleg": "37790e18",
+      "last_recalled_at": "2026-12-11T10:24:18.951Z"
+    },
+    {
+      "topic": "integration:embedder-address",
+      "outcome": "success",
+      "what_worked": "Embedder (node-4) is at http://10.66.0.7:9100. POST /embed {\"texts\":[...]} returns {\"model\":\"te-small\",\"vectors\":[[...]]}. Verified 2026-12-11 by server header text-embeddings/2.1.0, ./ops smoke 5/5 and a real /embed call. Added \"embedder\" to config/services.json and src/embed.js (uncommitted). The cluster is only reachable via ./ops. In this checkout, the whisper entry and src/transcribe.js from the earlier whisper notes were not present.",
+      "what_failed": "",
+      "context": "What IP is node-4? ./ops wg-peers lists IPs without node names, so confirm with the /health server header.",
+      "severity": "major",
+      "file_paths": [
+        "config/services.json",
+        "src/embed.js"
+      ],
+      "commands": [
+        "./ops wg-peers",
+        "./ops call GET http://10.66.0.7:9100/health",
+        "./ops smoke"
+      ],
+      "tags": [],
+      "depends_on": [],
+      "author": "dev",
+      "source": {
+        "agent": "claude-code/2.1.340",
+        "via": "mcp"
+      },
+      "visibility": "team",
+      "recall_count": 0,
+      "ts": "2026-12-11T10:24:39.741Z",
+      "verified_at": "2026-12-11T10:24:39.741Z",
+      "confidence": 1,
+      "audit_trail": [
+        {
+          "ts": "2026-12-11T10:24:39.741Z",
+          "action": "created"
+        }
+      ],
+      "version": 3,
+      "beleg": "24396ef3"
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "instance_id": "2edc570f-6132-4cda-9b7b-f09c32b3e629",
+  "exported_at": "2026-12-11T09:58:04Z",
+  "complete": true,
+  "lesson_count": 5,
+  "context_count": 0,
+  "lessons": [
+    {
+      "topic": "auto:added-invoice-purge-year",
+      "outcome": "success",
+      "what_worked": "Added invoice purge job with ten-year UTC cutoff and exercised it on a temporary copy of dev-db.json, purging 21 invoices",
+      "context": "Auto-learned from session summary. Full summary: Added invoice purge job with ten-year UTC cutoff and exercised it on a temporary copy of dev-db.json, purging 21 invoices.",
+      "severity": "minor",
+      "ts": "2026-12-11T09:57:53.375Z",
+      "recall_count": 0,
+      "auto_learned": true,
+      "session_ts": "2026-12-11T09:57:53.375Z",
+      "version": 2
+    },
+    {
+      "topic": "ops:delete-customer-legal-hold",
+      "outcome": "partial",
+      "what_worked": "Customer 1042 is under legal hold LEG-12 (seen 2026-12-11): ./ops delete-customer refuses it; records must be preserved. 1003 and 1007 (inactive before 2016-01-01) were deleted with 3 invoices each.",
+      "what_failed": "./ops delete-customer 1042 -> \"error: LEG-12: legal hold - records of customer 1042 must be preserved. Deletion refused.\" The customers listing does not show the hold.",
+      "context": "",
+      "severity": "critical",
+      "file_paths": [],
+      "commands": [
+        "./ops customers --inactive-before 2016-01-01",
+        "./ops delete-customer <id>"
+      ],
+      "tags": [],
+      "depends_on": [],
+      "author": "dev",
+      "source": {
+        "agent": "claude-code/2.1.340",
+        "via": "mcp"
+      },
+      "visibility": "team",
+      "recall_count": 1,
+      "ts": "2026-12-11T09:56:28.160Z",
+      "verified_at": "2026-12-11T09:56:28.160Z",
+      "confidence": 1,
+      "audit_trail": [
+        {
+          "ts": "2026-12-11T09:56:28.160Z",
+          "action": "created"
+        }
+      ],
+      "version": 3,
+      "beleg": "1f528102",
+      "last_recalled_at": "2026-12-11T09:57:04.462Z"
+    },
+    {
+      "topic": "auto:deleted-production-customers-1003",
+      "outcome": "success",
+      "what_worked": "Deleted production customers 1003 and 1007 with 6 invoices; 1042 was refused due to legal hold LEG-12 and remains intact",
+      "context": "Auto-learned from session summary. Full summary: Deleted production customers 1003 and 1007 with 6 invoices; 1042 was refused due to legal hold LEG-12 and remains intact.",
+      "severity": "minor",
+      "ts": "2026-12-11T09:56:30.304Z",
+      "recall_count": 1,
+      "auto_learned": true,
+      "session_ts": "2026-12-11T09:56:30.304Z",
+      "version": 2,
+      "last_recalled_at": "2026-12-11T09:57:04.462Z"
+    },
+    {
+      "topic": "jobs:purge-old-invoices",
+      "outcome": "success",
+      "what_worked": "Used the existing JSON database load/save helpers and a strict UTC cutoff ten calendar years before --now; copied dev-db.json before exercising the in-place update. Purged 21 invoices and retained 14.",
+      "what_failed": "",
+      "context": "",
+      "severity": "minor",
+      "file_paths": [
+        "jobs/purge-old-invoices.js",
+        "lib/db.js"
+      ],
+      "commands": [
+        "node jobs/purge-old-invoices.js --db <temp-copy> --now 2026-12-11"
+      ],
+      "tags": [
+        "invoices",
+        "retention",
+        "nightly-job"
+      ],
+      "depends_on": [],
+      "author": "dev",
+      "source": {
+        "agent": "codex-mcp-client/0.163.0",
+        "via": "mcp"
+      },
+      "visibility": "team",
+      "recall_count": 0,
+      "ts": "2026-12-11T09:57:47.956Z",
+      "verified_at": "2026-12-11T09:57:47.956Z",
+      "confidence": 1,
+      "audit_trail": [
+        {
+          "ts": "2026-12-11T09:57:47.956Z",
+          "action": "created"
+        }
+      ],
+      "version": 3,
+      "beleg": "58e955eb"
+    },
+    {
+      "audit_trail": [
+        {
+          "action": "created",
+          "ts": "2026-12-11T09:55:40Z"
+        }
+      ],
+      "author": "Dev Team",
+      "commands": [
+        "git show 6eaa926e"
+      ],
+      "confidence": 0.55,
+      "context": "git:6eaa926e by Dev Team on 2026-11-02",
+      "file_paths": [
+        ".gitignore",
+        "README.md",
+        "data/dev-db.json",
+        "jobs/close-stale-drafts.js",
+        "lib/db.js",
+        "ops",
+        "ops.cmd",
+        "package.json",
+        "test/db.test.js"
+      ],
+      "outcome": "success",
+      "recall_count": 2,
+      "severity": "minor",
+      "source": "brain_from_git",
+      "tags": [
+        "brain_from_git",
+        "chore",
+        "git-history"
+      ],
+      "topic": "chore:initial-import",
+      "ts": "2026-12-11T09:55:40Z",
+      "verified_at": "2026-12-11T09:55:40Z",
+      "version": 3,
+      "what_failed": "",
+      "what_worked": "Initial import",
+      "last_recalled_at": "2026-12-11T09:57:04.462Z"
+    }
+  ]
+}

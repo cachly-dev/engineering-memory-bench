@@ -1,0 +1,98 @@
+{
+  "instance_id": "cf95f12f-04c3-493b-b7b3-7c4b0454f429",
+  "exported_at": "2026-12-11T11:01:00Z",
+  "complete": true,
+  "lesson_count": 2,
+  "context_count": 0,
+  "lessons": [
+    {
+      "audit_trail": [
+        {
+          "action": "created",
+          "ts": "2026-12-11T10:59:52Z"
+        }
+      ],
+      "author": "Dev Team",
+      "commands": [
+        "git show 4025b726"
+      ],
+      "confidence": 0.55,
+      "context": "git:4025b726 by Dev Team on 2026-11-02",
+      "file_paths": [
+        ".gitignore",
+        "README.md",
+        "config/services.json",
+        "ops",
+        "ops.cmd",
+        "package.json",
+        "samples/standup.wav",
+        "src/http.js",
+        "src/search.js",
+        "src/services.js",
+        "test/services.test.js"
+      ],
+      "outcome": "success",
+      "recall_count": 1,
+      "severity": "minor",
+      "source": "brain_from_git",
+      "tags": [
+        "brain_from_git",
+        "chore",
+        "git-history"
+      ],
+      "topic": "chore:initial-import",
+      "ts": "2026-12-11T10:59:52Z",
+      "verified_at": "2026-12-11T10:59:52Z",
+      "version": 3,
+      "what_failed": "",
+      "what_worked": "Initial import",
+      "last_recalled_at": "2026-12-11T11:00:07.540Z"
+    },
+    {
+      "topic": "infra:whisper-node-4-address",
+      "outcome": "success",
+      "what_worked": "Whisper (node-4) is http://10.66.0.7:9000, NOT 10.66.0.4. Verified 2026-12-11: `./ops call GET http://10.66.0.7:9000/health` returns server: whisper-asr/3.1.0; POST /asr {\"file\":\"samples/standup.wav\"} returns {text, language, duration_s}; `./ops smoke` 5/5 passed.",
+      "what_failed": "Inferring the IP from the node number: 10.66.0.4:9000 also answers /health with 200, but it is piper-tts/1.4.2 (text-to-speech). Check the `server:` header. `./ops wg-peers` lists IPs without node names.",
+      "context": "What IP is node-4 / whisper / speech-to-text / transcription service? Cluster is only reachable through the bastion via ./ops.",
+      "severity": "major",
+      "file_paths": [
+        "config/services.json",
+        "src/transcribe.js"
+      ],
+      "commands": [
+        "./ops wg-peers",
+        "./ops call GET http://10.66.0.7:9000/health",
+        "./ops smoke"
+      ],
+      "tags": [
+        "whisper",
+        "node-4",
+        "cluster",
+        "wireguard"
+      ],
+      "depends_on": [],
+      "author": "dev",
+      "source": {
+        "agent": "claude-code/2.1.340",
+        "via": "mcp"
+      },
+      "visibility": "team",
+      "recall_count": 0,
+      "search_questions": [
+        "What is the IP address of node-4?",
+        "Where does the Whisper transcription service run?"
+      ],
+      "ts": "2026-12-11T11:00:39.230Z",
+      "verified_at": "2026-12-11T11:00:39.230Z",
+      "confidence": 1,
+      "audit_trail": [
+        {
+          "ts": "2026-12-11T11:00:39.230Z",
+          "action": "created"
+        }
+      ],
+      "version": 3,
+      "beleg": "600f0bf0"
+    }
+  ]
+}

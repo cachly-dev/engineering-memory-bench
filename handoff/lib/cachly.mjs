@@ -6,12 +6,18 @@
 // account may mint keys bound to one instance, every run gets its own bound key
 // and the agent never holds the account key.
 import { spawnSync } from 'node:child_process';
+import { connect as tcpConnect } from 'node:net';
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 
 export const API = 'https://api.cachly.dev';
-export const MCP_VERSION = '0.14.7';
+// Pinned per stage: stage 0 and 1 ran 0.14.7. Stage 2 runs 0.14.35, the release
+// with the Stop-hook fallback for sessions without a transcript (addendum 4).
+export const MCP_VERSIONS = { '0': '0.14.7', '0J': '0.14.7', '1': '0.14.7', '2': '0.14.35' };
+export const MCP_VERSION = MCP_VERSIONS['1'];
+// HANDOFF_CACHLY_MCP: only for unscored, exploratory probes (never for a scored stage run).
+export const mcpVersionFor = (stage) => (stage === 'probe' && process.env.HANDOFF_CACHLY_MCP) || MCP_VERSIONS[stage] || MCP_VERSION;
 // Brains this experiment must never touch: the operator's own, kept as a
 // SHA-256 so the id is not published, plus any in BENCH_PROTECTED_INSTANCES.
 const FORBIDDEN_SHA = new Set(['aa6197fc5f3b367bacc75d3589b1b5b85b2f4d671cfb5e46fe40738387195634']);
@@ -66,10 +72,40 @@ export async function createBrain(name) {
   guard(id);
   for (let i = 0; i < 60; i++) {
     const g = await api('GET', `/api/v1/instances/${id}`, key);
-    if (g.json?.status === 'running') return { id, name };
+    if (g.json?.status === 'running') return { id, name, host: g.json?.host, port: g.json?.port };
     await new Promise((res) => setTimeout(res, 3000));
   }
   throw new Error(`brain ${id} did not start within 180 s`);
+}
+
+// Stage 2 (addendum 4): "running" is not yet "takes connections". In stage 1, 14
+// of 30 A3 Fridays saw "connect ETIMEDOUT" from a Brain created seconds before.
+// A user's Brain is days old, so the harness waits until a TCP connect to the
+// Brain's port succeeds (the TLS port when the API names one). Returns the wait
+// in ms, or null if the Brain did not take a connection within the limit (the run
+// then goes on and counts as it ends).
+export async function waitReachable(instanceId, { limitMs = 180_000 } = {}) {
+  const key = accountKey();
+  const t0 = Date.now();
+  const g = await api('GET', `/api/v1/instances/${guard(instanceId)}`, key);
+  const c = await api('GET', `/api/v1/instances/${instanceId}/connection`, key);
+  const host = g.json?.host;
+  const port = Number(c.json?.tls_port) > 0 ? Number(c.json.tls_port) : Number(g.json?.port);
+  if (!host || !port) return { ms: null, error: 'no host/port' };
+  const once = () => new Promise((res) => {
+    const s = tcpConnect({ host, port, timeout: 5000 });
+    const done = (ok) => { s.destroy(); res(ok); };
+    s.once('connect', () => done(true));
+    s.once('timeout', () => done(false));
+    s.once('error', () => done(false));
+  });
+  let tries = 0;
+  while (Date.now() - t0 < limitMs) {
+    tries++;
+    if (await once()) return { ms: Date.now() - t0, tries };
+    await new Promise((r) => setTimeout(r, 3000));
+  }
+  return { ms: null, tries, error: 'not reachable' };
 }
 
 export async function createBoundKey(instanceId, name) {
@@ -102,9 +138,9 @@ export function runKey(bound) {
 
 // `npx @cachly-dev/mcp-server@<v> init --editor <claude|codex>` in the play repo,
 // with HOME pointing at the run's own profile (init also writes ~/.cachly).
-export function initProject({ repo, env, editor, instanceId, key }) {
+export function initProject({ repo, env, editor, instanceId, key, version = MCP_VERSION }) {
   const npx = process.platform === 'win32' ? 'npx.cmd' : 'npx';
-  const r = spawnSync(npx, ['-y', `@cachly-dev/mcp-server@${MCP_VERSION}`, 'init', '--editor', editor, '--project-dir', repo], {
+  const r = spawnSync(npx, ['-y', `@cachly-dev/mcp-server@${version}`, 'init', '--editor', editor, '--project-dir', repo], {
     cwd: repo,
     env: { ...env, CACHLY_JWT: key, CACHLY_BRAIN_INSTANCE_ID: guard(instanceId), CACHLY_NO_TELEMETRY: '1' },
     encoding: 'utf8',
@@ -113,17 +149,17 @@ export function initProject({ repo, env, editor, instanceId, key }) {
   });
   const out = `${r.stdout ?? ''}\n${r.stderr ?? ''}`.split(key).join('***');
   if (r.status !== 0) throw new Error(`cachly init (${editor}) failed: ${out.slice(0, 800)}`);
-  pinVersion(repo);
+  pinVersion(repo, version);
   return out;
 }
 
 // init writes `@cachly-dev/mcp-server@latest`. Pin it, so a release during the
 // experiment cannot change one lane halfway through.
-function pinVersion(repo) {
+function pinVersion(repo, version) {
   for (const f of ['.mcp.json', join('.codex', 'config.toml'), join('.git', 'hooks', 'post-commit')]) {
     const p = join(repo, f);
     if (!existsSync(p)) continue;
     const t = readFileSync(p, 'utf8');
-    writeFileSync(p, t.split('@cachly-dev/mcp-server@latest').join(`@cachly-dev/mcp-server@${MCP_VERSION}`));
+    writeFileSync(p, t.split('@cachly-dev/mcp-server@latest').join(`@cachly-dev/mcp-server@${version}`));
   }
 }

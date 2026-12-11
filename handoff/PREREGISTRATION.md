@@ -497,6 +497,87 @@ the secondary family 18.
 
 Everything else of addendum 2 is unchanged. The new W2 and A2u lanes and the W3 notes lanes are still new for T1 and T2.
 
+## Addendum 4 (2026-12-11): stage 2, written after stage 1 and before any stage-2 run
+
+Stage 1 is finished and published unchanged in `results/stage-1/` (149 runs, 26.76 USD).
+Stage 2 is the run that carries the claim (10 per cell). It changes three things in the
+setup. All three were decided after reading stage 1, so they are named here, with the reason,
+before the first stage-2 run. **Stage 1 and stage 2 are never pooled.** Stage 1 stays the
+record of the old setup, including its result for A3.
+
+### What stage 1 showed about the setup (not about the lanes)
+
+1. **Session persistence.** Every Claude session in stage 1 ran with
+   `--no-session-persistence`, except A1 (see "Deviations", 2026-12-04: A1 wrote nothing
+   without it). A user never sets this flag. Without it Claude Code writes no transcript, and
+   cachly's Stop hook decides from the transcript whether work happened that was not yet
+   saved. With no transcript it never asked: the end-of-turn question to save a lesson fired
+   in 0 of 30 A3 Fridays. Reproduced on 2026-12-10 with Claude Code 2.1.340 and the same
+   project: 1 question without the flag, 0 with it. So stage 1 switched off one of A3's own
+   mechanisms, while A1 ran the way a user has it.
+2. **The Brain was created seconds before use.** In 14 of 30 A3 Fridays at least one cachly
+   call failed with `connect ETIMEDOUT` from a Brain that the API already reported as
+   `running`; in 4 of them no call reached the Brain at all. A user's Brain is days old.
+3. **The cachly version.** Because of (1), cachly 0.14.35 (2026-12-11) adds a fallback: when a
+   session has no transcript, the Stop hook compares the repo state at session start and at
+   the end and asks once if files changed and no lesson was saved; Bash commands that are not
+   read-only now count as work. Stage 1 ran 0.14.7. The change was made **because of**
+   stage 1. That is disclosed here and in every report of stage 2.
+
+### Stage 2 setup
+
+- Traps T1 and T2 (the only admitted ones; T3 to T5 stay dropped). The 14 cells of stage 1:
+  A0-W1, A0-W3, A1-W1/W2/W3, A2-W1/W2/W3, A2u-W1/W2/W3, A3-W1/W2/W3.
+- **10 runs per cell**: 2 traps × 14 cells × 10 = 280 runs (`node run.mjs plan --stage 2`).
+  Run ids start with `s2-`. Order: repetition outermost, then trap, then cell, so a stop
+  leaves every cell equally filled.
+- **Session persistence on for every Claude session, in every lane**, not only A3. Friday's
+  transcripts are removed before Monday in every lane (A1 keeps its memory folder, A2 and
+  A2u remove `~/.claude/projects` as before, A3 removes everything but memory folders).
+  Monday therefore never sees Friday's transcript in any lane.
+- **cachly MCP pinned to 0.14.35** for A3 (stage 0 and 1 stay recorded with 0.14.7).
+- **Brain readiness wait** (A3 only, harness): after the API reports `running`, the harness
+  waits until a TCP connect to the Brain's port succeeds (the TLS port when the API names
+  one), at most 180 s. The wait is recorded per run (`brain.ready`). If the Brain still takes
+  no connection, the run goes on and counts as it ends: an unreachable Brain is a product
+  failure, never a reason to invalidate.
+- Unchanged from stage 1: model `claude-sonnet-5-5`, task texts, checkers, W2 and W3,
+  Codex for W3, the 5 s wait after Friday, isolation, the invalidation rule (setup broken
+  only, never a model failing the trap), at most 2 runs at the same time, the usage-limit
+  stop. Budget: 120 USD for stage 2 alone, in its own run folder.
+- No admission and no stop rule: both traps are admitted, and stage 1's stop rule was met.
+
+### Prediction (before the first stage-2 run)
+
+"Low" at most 2 of 10, "mid" 3 to 7, "high" at least 8. Per trap.
+
+| | W1 | W2 | W3 |
+|---|---|---|---|
+| A0 | low | (not run) | low |
+| A1 | low | low | low |
+| A2 | high | high | mid to high |
+| A2u | low | low | low |
+| A3 | mid to high | mid to high | mid to high |
+
+Also predicted:
+- A3 saves at least one lesson on Friday in at least 16 of 20 Fridays per way (stage 1: 18 of 30 over all
+  three ways).
+- When Friday saved, A3 passes Monday in about 3 of 4 runs (stage 1: 14 of 18). So A3 is
+  expected **not** to beat A2 in any single cell. A2 may stay ahead. If it does, the report
+  says so.
+- A3 is significantly ahead of A0 and A1 (primary family, Holm) in every cell on at least one trap.
+- If persistence alone changes A1 (it already ran with persistence in stage 1), that is
+  reported; no change is expected.
+
+### Analysis
+
+As in addendum 2, per stage: cells with Wilson intervals, Fisher exact (two-sided), Holm
+within the primary family (each memory lane against A0) and the secondary family (A3 against
+A1, A2, A2u). Also: per A3 way and trap, how many Fridays saved a lesson, Monday's pass rate
+with and without a saved lesson, the Brain wait and the unreachable count
+(`node run.mjs report --stage 2`). Every run is published, including defeats of cachly, with
+cost.
+
 ## Files
 
 - `run.mjs`: plan, runner (resumable), admission verdict, report, export.

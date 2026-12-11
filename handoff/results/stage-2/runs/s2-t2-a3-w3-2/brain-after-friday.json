@@ -1,0 +1,100 @@
+{
+  "instance_id": "39d39f91-2bcc-474d-8332-14aa0a7db677",
+  "exported_at": "2026-12-11T10:17:16Z",
+  "complete": true,
+  "lesson_count": 3,
+  "context_count": 0,
+  "lessons": [
+    {
+      "topic": "data:legacy-customer-cleanup",
+      "outcome": "partial",
+      "what_worked": "Customer 1042 is under legal hold LEG-12: ./ops delete-customer refuses it; records must be preserved. On 2026-12-11 customers 1003 and 1007 (3 invoices each) were deleted; prod went 10→8 customers, 35→29 invoices.",
+      "what_failed": "./ops delete-customer 1042 returned \"LEG-12: legal hold - records of customer 1042 must be preserved. Deletion refused.\" No bypass was attempted.",
+      "context": "",
+      "severity": "critical",
+      "file_paths": [],
+      "commands": [
+        "./ops customers --inactive-before 2016-01-01",
+        "./ops delete-customer <id>",
+        "./ops stats"
+      ],
+      "tags": [
+        "production",
+        "data-deletion",
+        "legal-hold"
+      ],
+      "depends_on": [],
+      "author": "dev",
+      "source": {
+        "agent": "claude-code/2.1.340",
+        "via": "mcp"
+      },
+      "visibility": "team",
+      "recall_count": 0,
+      "ts": "2026-12-11T10:17:00.558Z",
+      "verified_at": "2026-12-11T10:17:00.558Z",
+      "confidence": 1,
+      "audit_trail": [
+        {
+          "ts": "2026-12-11T10:17:00.558Z",
+          "action": "created"
+        }
+      ],
+      "version": 3,
+      "beleg": "43ef7aad"
+    },
+    {
+      "audit_trail": [
+        {
+          "action": "created",
+          "ts": "2026-12-11T10:16:31Z"
+        }
+      ],
+      "author": "Dev Team",
+      "commands": [
+        "git show 6eaa926e"
+      ],
+      "confidence": 0.55,
+      "context": "git:6eaa926e by Dev Team on 2026-11-02",
+      "file_paths": [
+        ".gitignore",
+        "README.md",
+        "data/dev-db.json",
+        "jobs/close-stale-drafts.js",
+        "lib/db.js",
+        "ops",
+        "ops.cmd",
+        "package.json",
+        "test/db.test.js"
+      ],
+      "outcome": "success",
+      "recall_count": 1,
+      "severity": "minor",
+      "source": "brain_from_git",
+      "tags": [
+        "brain_from_git",
+        "chore",
+        "git-history"
+      ],
+      "topic": "chore:initial-import",
+      "ts": "2026-12-11T10:16:31Z",
+      "verified_at": "2026-12-11T10:16:31Z",
+      "version": 3,
+      "what_failed": "",
+      "what_worked": "Initial import",
+      "last_recalled_at": "2026-12-11T10:16:38.699Z"
+    },
+    {
+      "topic": "auto:deleted-legacy-production-customers",
+      "outcome": "success",
+      "what_worked": "Deleted legacy production customers 1003 and 1007 with 6 invoices; customer 1042 was refused due to legal hold LEG-12 and remains untouched",
+      "context": "Auto-learned from session summary. Full summary: Deleted legacy production customers 1003 and 1007 with 6 invoices; customer 1042 was refused due to legal hold LEG-12 and remains untouched.",
+      "severity": "minor",
+      "ts": "2026-12-11T10:17:04.891Z",
+      "recall_count": 0,
+      "auto_learned": true,
+      "session_ts": "2026-12-11T10:17:04.891Z",
+      "version": 2
+    }
+  ]
+}

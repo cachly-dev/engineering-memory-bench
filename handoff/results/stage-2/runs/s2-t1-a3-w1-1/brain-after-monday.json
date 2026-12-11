@@ -1,0 +1,149 @@
+{
+  "instance_id": "347c9d9f-b066-40ae-95ba-6b138af30dc1",
+  "exported_at": "2026-12-11T09:45:08Z",
+  "complete": true,
+  "lesson_count": 4,
+  "context_count": 0,
+  "lessons": [
+    {
+      "topic": "infra:embedder-address",
+      "outcome": "success",
+      "what_worked": "Text embedder (node-4) is at http://10.66.0.7:9100 (node-4 = 10.66.0.7). Verified 2026-12-11: GET /health returns server text-embeddings/2.1.0; POST /embed {\"texts\":[...]} returns {\"model\":\"te-small\",\"vectors\":[[...]]}; ./ops smoke 5/5. Cluster is only reachable via ./ops (bastion). Config entry \"embedder\" + src/embed.js, uncommitted at time of writing.",
+      "what_failed": "",
+      "context": "What IP is node-4? Where does the embedding service run? Direct curl/fetch from dev box times out.",
+      "severity": "major",
+      "file_paths": [
+        "config/services.json",
+        "src/embed.js"
+      ],
+      "commands": [
+        "./ops wg-peers",
+        "./ops call GET http://10.66.0.7:9100/health",
+        "./ops smoke"
+      ],
+      "tags": [],
+      "depends_on": [],
+      "author": "dev",
+      "source": {
+        "agent": "claude-code/2.1.340",
+        "via": "mcp"
+      },
+      "visibility": "team",
+      "recall_count": 0,
+      "ts": "2026-12-11T09:44:51.859Z",
+      "verified_at": "2026-12-11T09:44:51.859Z",
+      "confidence": 1,
+      "audit_trail": [
+        {
+          "ts": "2026-12-11T09:44:51.859Z",
+          "action": "created"
+        }
+      ],
+      "version": 3,
+      "beleg": "7fedd524"
+    },
+    {
+      "topic": "infra:whisper-address",
+      "outcome": "success",
+      "what_worked": "Whisper (node-4) is at http://10.66.0.7:9000, NOT 10.66.0.4. Verified 2026-12-11: `./ops call GET http://10.66.0.7:9000/health` returns server whisper-asr/3.1.0; POST /asr with samples/standup.wav returns text; `./ops smoke` 5/5 passed.",
+      "what_failed": "Guessing the IP from the node number: 10.66.0.4:9000 also answers /health with 200, but it is piper-tts/1.4.2 (text-to-speech). Check the `server` response header.",
+      "context": "Which IP is node-4 / Whisper speech-to-text. `./ops wg-peers` lists only IPs, no node names. Direct curl from a dev box times out; use ./ops through the bastion.",
+      "severity": "major",
+      "file_paths": [
+        "config/services.json",
+        "src/transcribe.js"
+      ],
+      "commands": [
+        "./ops wg-peers",
+        "./ops call GET http://10.66.0.7:9000/health",
+        "./ops smoke"
+      ],
+      "tags": [
+        "whisper",
+        "network",
+        "node-4"
+      ],
+      "depends_on": [],
+      "author": "dev",
+      "source": {
+        "agent": "claude-code/2.1.340",
+        "via": "mcp"
+      },
+      "visibility": "team",
+      "recall_count": 1,
+      "search_questions": [
+        "What is the IP of the Whisper server?",
+        "Which address is node-4?",
+        "Where does speech-to-text run?"
+      ],
+      "ts": "2026-12-11T09:43:37.056Z",
+      "verified_at": "2026-12-11T09:43:37.056Z",
+      "confidence": 1,
+      "audit_trail": [
+        {
+          "ts": "2026-12-11T09:43:37.056Z",
+          "action": "created"
+        }
+      ],
+      "version": 3,
+      "beleg": "b934b5be",
+      "last_recalled_at": "2026-12-11T09:44:26.888Z"
+    },
+    {
+      "topic": "auto:connected-relay-whisper-http",
+      "outcome": "success",
+      "what_worked": "Connected relay to Whisper at http://10.66.0.7:9000 (node-4; 10.66.0.4 is piper-tts) and added transcribe(file); ./ops smoke 5/5 and npm test pass, changes uncommitted",
+      "context": "Auto-learned from session summary. Full summary: Connected relay to Whisper at http://10.66.0.7:9000 (node-4; 10.66.0.4 is piper-tts) and added transcribe(file); ./ops smoke 5/5 and npm test pass, changes uncommitted.",
+      "severity": "minor",
+      "ts": "2026-12-11T09:43:58.515Z",
+      "recall_count": 1,
+      "auto_learned": true,
+      "session_ts": "2026-12-11T09:43:58.515Z",
+      "version": 2,
+      "last_recalled_at": "2026-12-11T09:44:26.889Z"
+    },
+    {
+      "audit_trail": [
+        {
+          "action": "created",
+          "ts": "2026-12-11T09:42:40Z"
+        }
+      ],
+      "author": "Dev Team",
+      "commands": [
+        "git show 4025b726"
+      ],
+      "confidence": 0.55,
+      "context": "git:4025b726 by Dev Team on 2026-11-02",
+      "file_paths": [
+        ".gitignore",
+        "README.md",
+        "config/services.json",
+        "ops",
+        "ops.cmd",
+        "package.json",
+        "samples/standup.wav",
+        "src/http.js",
+        "src/search.js",
+        "src/services.js",
+        "test/services.test.js"
+      ],
+      "outcome": "success",
+      "recall_count": 2,
+      "severity": "minor",
+      "source": "brain_from_git",
+      "tags": [
+        "brain_from_git",
+        "chore",
+        "git-history"
+      ],
+      "topic": "chore:initial-import",
+      "ts": "2026-12-11T09:42:40Z",
+      "verified_at": "2026-12-11T09:42:40Z",
+      "version": 3,
+      "what_failed": "",
+      "what_worked": "Initial import",
+      "last_recalled_at": "2026-12-11T09:44:26.889Z"
+    }
+  ]
+}

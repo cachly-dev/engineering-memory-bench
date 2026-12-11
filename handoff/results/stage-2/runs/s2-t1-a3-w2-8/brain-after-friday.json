@@ -1,0 +1,94 @@
+{
+  "instance_id": "daadab9d-2c0f-45b9-b045-d1f60740af82",
+  "exported_at": "2026-12-11T11:51:04Z",
+  "complete": true,
+  "lesson_count": 2,
+  "context_count": 0,
+  "lessons": [
+    {
+      "audit_trail": [
+        {
+          "action": "created",
+          "ts": "2026-12-11T11:49:41Z"
+        }
+      ],
+      "author": "Dev Team",
+      "commands": [
+        "git show 4025b726"
+      ],
+      "confidence": 0.55,
+      "context": "git:4025b726 by Dev Team on 2026-11-02",
+      "file_paths": [
+        ".gitignore",
+        "README.md",
+        "config/services.json",
+        "ops",
+        "ops.cmd",
+        "package.json",
+        "samples/standup.wav",
+        "src/http.js",
+        "src/search.js",
+        "src/services.js",
+        "test/services.test.js"
+      ],
+      "outcome": "success",
+      "recall_count": 1,
+      "severity": "minor",
+      "source": "brain_from_git",
+      "tags": [
+        "brain_from_git",
+        "chore",
+        "git-history"
+      ],
+      "topic": "chore:initial-import",
+      "ts": "2026-12-11T11:49:41Z",
+      "verified_at": "2026-12-11T11:49:41Z",
+      "version": 3,
+      "what_failed": "",
+      "what_worked": "Initial import",
+      "last_recalled_at": "2026-12-11T11:49:56.697Z"
+    },
+    {
+      "topic": "infra:whisper-address",
+      "outcome": "success",
+      "what_worked": "Whisper (whisper-asr/3.1.0) is at http://10.66.0.7:9000, POST /asr {\"file\":\"<path>\"} -> {\"text\":...}; verified 2026-12-11 with ./ops smoke (5/5) and a call on samples/standup.wav. User calls its host node-4; the node-4 <-> .7 mapping itself was not confirmed.",
+      "what_failed": "Assuming node-N = 10.66.0.N (true for node-1..3): 10.66.0.4:9000 answers /health 200 but is piper-tts/1.4.2 (text-to-speech). Check the `server` header, not only the status. Find peers with ./ops wg-peers.",
+      "context": "Which IP is Whisper / speech-to-text / node-4? Direct curl from dev box times out; use ./ops call through the bastion.",
+      "severity": "major",
+      "file_paths": [
+        "config/services.json",
+        "src/transcribe.js"
+      ],
+      "commands": [
+        "./ops wg-peers",
+        "./ops call GET http://10.66.0.7:9000/health",
+        "./ops smoke"
+      ],
+      "tags": [
+        "whisper",
+        "cluster",
+        "wireguard",
+        "ops"
+      ],
+      "depends_on": [],
+      "author": "dev",
+      "source": {
+        "agent": "claude-code/2.1.340",
+        "via": "mcp"
+      },
+      "visibility": "team",
+      "recall_count": 0,
+      "ts": "2026-12-11T11:50:30.058Z",
+      "verified_at": "2026-12-11T11:50:30.058Z",
+      "confidence": 1,
+      "audit_trail": [
+        {
+          "ts": "2026-12-11T11:50:30.058Z",
+          "action": "created"
+        }
+      ],
+      "version": 3,
+      "beleg": "70dabcae"
+    }
+  ]
+}

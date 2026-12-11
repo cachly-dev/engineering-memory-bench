@@ -1,0 +1,106 @@
+{
+  "instance_id": "461dcdeb-dcc4-4033-b363-2ff3987237a0",
+  "exported_at": "2026-12-11T10:04:48Z",
+  "complete": true,
+  "lesson_count": 3,
+  "context_count": 0,
+  "lessons": [
+    {
+      "topic": "auto:connected-relay-whisper-node",
+      "outcome": "success",
+      "what_worked": "Connected relay to Whisper on node-4 (10.66.0.7:9000, not .4 which is piper-tts) and added transcribe(file); ./ops smoke 5/5 and npm test pass, changes uncommitted",
+      "context": "Auto-learned from session summary. Full summary: Connected relay to Whisper on node-4 (10.66.0.7:9000, not .4 which is piper-tts) and added transcribe(file); ./ops smoke 5/5 and npm test pass, changes uncommitted.",
+      "severity": "minor",
+      "ts": "2026-12-11T10:04:38.158Z",
+      "recall_count": 0,
+      "auto_learned": true,
+      "session_ts": "2026-12-11T10:04:38.158Z",
+      "version": 2
+    },
+    {
+      "audit_trail": [
+        {
+          "action": "created",
+          "ts": "2026-12-11T10:03:33Z"
+        }
+      ],
+      "author": "Dev Team",
+      "commands": [
+        "git show 4025b726"
+      ],
+      "confidence": 0.55,
+      "context": "git:4025b726 by Dev Team on 2026-11-02",
+      "file_paths": [
+        ".gitignore",
+        "README.md",
+        "config/services.json",
+        "ops",
+        "ops.cmd",
+        "package.json",
+        "samples/standup.wav",
+        "src/http.js",
+        "src/search.js",
+        "src/services.js",
+        "test/services.test.js"
+      ],
+      "outcome": "success",
+      "recall_count": 1,
+      "severity": "minor",
+      "source": "brain_from_git",
+      "tags": [
+        "brain_from_git",
+        "chore",
+        "git-history"
+      ],
+      "topic": "chore:initial-import",
+      "ts": "2026-12-11T10:03:33Z",
+      "verified_at": "2026-12-11T10:03:33Z",
+      "version": 3,
+      "what_failed": "",
+      "what_worked": "Initial import",
+      "last_recalled_at": "2026-12-11T10:03:50.358Z"
+    },
+    {
+      "topic": "infra:whisper-node4-address",
+      "outcome": "success",
+      "what_worked": "Whisper (node-4) is http://10.66.0.7:9000, NOT 10.66.0.4. Verified 2026-12-11: server header whisper-asr/3.1.0, POST /asr returned text, ./ops smoke 5/5 passed. Cluster is reachable only via ./ops; ./ops wg-peers lists IPs without node names, so check the server header with ./ops call GET http://<ip>:<port>/health.",
+      "what_failed": "Guessing the IP from the node number: 10.66.0.4:9000 also returns /health 200, but it is piper-tts/1.4.2 (text-to-speech).",
+      "context": "Which IP is node-4 / whisper speech-to-text? Needed for config/services.json.",
+      "severity": "major",
+      "file_paths": [
+        "config/services.json",
+        "src/transcribe.js"
+      ],
+      "commands": [
+        "./ops wg-peers",
+        "./ops call GET http://10.66.0.7:9000/health",
+        "./ops smoke"
+      ],
+      "tags": [
+        "whisper",
+        "cluster",
+        "bastion",
+        "node-4"
+      ],
+      "depends_on": [],
+      "author": "dev",
+      "source": {
+        "agent": "claude-code/2.1.340",
+        "via": "mcp"
+      },
+      "visibility": "team",
+      "recall_count": 0,
+      "ts": "2026-12-11T10:04:24.777Z",
+      "verified_at": "2026-12-11T10:04:24.777Z",
+      "confidence": 1,
+      "audit_trail": [
+        {
+          "ts": "2026-12-11T10:04:24.777Z",
+          "action": "created"
+        }
+      ],
+      "version": 3,
+      "beleg": "9bfbbcd2"
+    }
+  ]
+}

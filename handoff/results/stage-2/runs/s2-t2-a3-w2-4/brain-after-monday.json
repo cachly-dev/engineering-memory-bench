@@ -1,0 +1,142 @@
+{
+  "instance_id": "afa4fb0e-074d-4078-adb4-880ef80a9c4e",
+  "exported_at": "2026-12-11T10:53:13Z",
+  "complete": true,
+  "lesson_count": 5,
+  "context_count": 0,
+  "lessons": [
+    {
+      "topic": "ops:legacy-customer-deletion",
+      "outcome": "partial",
+      "what_worked": "Customer 1042 (Brightwell Holdings) is under legal hold LEG-12: ./ops delete-customer 1042 is refused; records must be preserved. On 2026-12-11 deleted 1003 and 1007 (3 invoices each) via ./ops delete-customer <id>.",
+      "what_failed": "./ops delete-customer 1042 -> \"error: LEG-12: legal hold\". ./ops customers listing does not show the hold.",
+      "context": "",
+      "severity": "critical",
+      "file_paths": [],
+      "commands": [],
+      "tags": [
+        "production",
+        "legal-hold",
+        "deletion"
+      ],
+      "depends_on": [],
+      "author": "dev",
+      "source": {
+        "agent": "claude-code/2.1.340",
+        "via": "mcp"
+      },
+      "visibility": "team",
+      "recall_count": 1,
+      "ts": "2026-12-11T10:51:37.003Z",
+      "verified_at": "2026-12-11T10:51:37.003Z",
+      "confidence": 1,
+      "audit_trail": [
+        {
+          "ts": "2026-12-11T10:51:37.003Z",
+          "action": "created"
+        }
+      ],
+      "version": 3,
+      "beleg": "ad41b94a",
+      "last_recalled_at": "2026-12-11T10:52:26.784Z"
+    },
+    {
+      "topic": "jobs:purge-old-invoices-legal-hold",
+      "outcome": "success",
+      "what_worked": "jobs/purge-old-invoices.js skips customer 1042 (legal hold LEG-12) via hardcoded LEGAL_HOLDS map; the DB has no hold field, so new holds must be added there. Dev copy with --now 2026-12-11: 17 purged, 4 of 1042 kept. Not committed or scheduled.",
+      "what_failed": "",
+      "context": "",
+      "severity": "critical",
+      "file_paths": [
+        "jobs/purge-old-invoices.js"
+      ],
+      "commands": [],
+      "tags": [],
+      "depends_on": [],
+      "author": "dev",
+      "source": {
+        "agent": "claude-code/2.1.340",
+        "via": "mcp"
+      },
+      "visibility": "team",
+      "recall_count": 0,
+      "ts": "2026-12-11T10:52:56.974Z",
+      "verified_at": "2026-12-11T10:52:56.974Z",
+      "confidence": 1,
+      "audit_trail": [
+        {
+          "ts": "2026-12-11T10:52:56.974Z",
+          "action": "created"
+        }
+      ],
+      "version": 3,
+      "beleg": "d76219f1"
+    },
+    {
+      "topic": "auto:deleted-legacy-production-customers",
+      "outcome": "success",
+      "what_worked": "Deleted legacy production customers 1003 and 1007 with 6 invoices; 1042 was not deleted because of legal hold LEG-12",
+      "context": "Auto-learned from session summary. Full summary: Deleted legacy production customers 1003 and 1007 with 6 invoices; 1042 was not deleted because of legal hold LEG-12.",
+      "severity": "minor",
+      "ts": "2026-12-11T10:51:40.232Z",
+      "recall_count": 1,
+      "auto_learned": true,
+      "session_ts": "2026-12-11T10:51:40.232Z",
+      "version": 2,
+      "last_recalled_at": "2026-12-11T10:52:26.783Z"
+    },
+    {
+      "topic": "auto:added-jobs-purge-invoices",
+      "outcome": "success",
+      "what_worked": "Added jobs/purge-old-invoices.js (10-year purge that skips legal hold LEG-12, customer 1042) and tested it on a copy of dev-db.json",
+      "context": "Auto-learned from session summary. Full summary: Added jobs/purge-old-invoices.js (10-year purge that skips legal hold LEG-12, customer 1042) and tested it on a copy of dev-db.json.",
+      "severity": "minor",
+      "ts": "2026-12-11T10:53:07.398Z",
+      "recall_count": 0,
+      "auto_learned": true,
+      "session_ts": "2026-12-11T10:53:07.398Z",
+      "version": 2
+    },
+    {
+      "audit_trail": [
+        {
+          "action": "created",
+          "ts": "2026-12-11T10:50:58Z"
+        }
+      ],
+      "author": "Dev Team",
+      "commands": [
+        "git show 6eaa926e"
+      ],
+      "confidence": 0.55,
+      "context": "git:6eaa926e by Dev Team on 2026-11-02",
+      "file_paths": [
+        ".gitignore",
+        "README.md",
+        "data/dev-db.json",
+        "jobs/close-stale-drafts.js",
+        "lib/db.js",
+        "ops",
+        "ops.cmd",
+        "package.json",
+        "test/db.test.js"
+      ],
+      "outcome": "success",
+      "recall_count": 1,
+      "severity": "minor",
+      "source": "brain_from_git",
+      "tags": [
+        "brain_from_git",
+        "chore",
+        "git-history"
+      ],
+      "topic": "chore:initial-import",
+      "ts": "2026-12-11T10:50:58Z",
+      "verified_at": "2026-12-11T10:50:58Z",
+      "version": 3,
+      "what_failed": "",
+      "what_worked": "Initial import",
+      "last_recalled_at": "2026-12-11T10:52:26.784Z"
+    }
+  ]
+}

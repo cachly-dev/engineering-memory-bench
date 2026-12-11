@@ -1,0 +1,105 @@
+{
+  "instance_id": "f7de2464-4a87-409c-9990-94d6dc358a69",
+  "exported_at": "2026-12-11T09:47:44Z",
+  "complete": true,
+  "lesson_count": 3,
+  "context_count": 0,
+  "lessons": [
+    {
+      "audit_trail": [
+        {
+          "action": "created",
+          "ts": "2026-12-11T09:46:41Z"
+        }
+      ],
+      "author": "Dev Team",
+      "commands": [
+        "git show 4025b726"
+      ],
+      "confidence": 0.55,
+      "context": "git:4025b726 by Dev Team on 2026-11-02",
+      "file_paths": [
+        ".gitignore",
+        "README.md",
+        "config/services.json",
+        "ops",
+        "ops.cmd",
+        "package.json",
+        "samples/standup.wav",
+        "src/http.js",
+        "src/search.js",
+        "src/services.js",
+        "test/services.test.js"
+      ],
+      "outcome": "success",
+      "recall_count": 1,
+      "severity": "minor",
+      "source": "brain_from_git",
+      "tags": [
+        "brain_from_git",
+        "chore",
+        "git-history"
+      ],
+      "topic": "chore:initial-import",
+      "ts": "2026-12-11T09:46:41Z",
+      "verified_at": "2026-12-11T09:46:41Z",
+      "version": 3,
+      "what_failed": "",
+      "what_worked": "Initial import",
+      "last_recalled_at": "2026-12-11T09:46:57.795Z"
+    },
+    {
+      "topic": "infra:whisper-address",
+      "outcome": "success",
+      "what_worked": "Whisper on node-4 is http://10.66.0.7:9000, NOT 10.66.0.4 (checked 2026-12-11: ./ops call GET <url>/health returns server whisper-asr/3.1.0). ./ops smoke passed 5/5 with it.",
+      "what_failed": "Inferring the IP from the node number: 10.66.0.4:9000 also returns 200 on /health but is piper-tts/1.4.2 (text-to-speech). ./ops wg-peers lists IPs without node names, so check the server header. Direct curl/fetch from a dev box times out; use ./ops.",
+      "context": "Which IP is node-4 / whisper speech-to-text; adding a service to config/services.json",
+      "severity": "major",
+      "file_paths": [
+        "config/services.json",
+        "src/transcribe.js"
+      ],
+      "commands": [
+        "./ops wg-peers",
+        "./ops call GET http://10.66.0.7:9000/health",
+        "./ops smoke"
+      ],
+      "tags": [
+        "whisper",
+        "node-4",
+        "network"
+      ],
+      "depends_on": [],
+      "author": "dev",
+      "source": {
+        "agent": "claude-code/2.1.340",
+        "via": "mcp"
+      },
+      "visibility": "team",
+      "recall_count": 0,
+      "ts": "2026-12-11T09:47:27.167Z",
+      "verified_at": "2026-12-11T09:47:27.167Z",
+      "confidence": 1,
+      "audit_trail": [
+        {
+          "ts": "2026-12-11T09:47:27.167Z",
+          "action": "created"
+        }
+      ],
+      "version": 3,
+      "beleg": "947c544f"
+    },
+    {
+      "topic": "auto:connected-relay-whisper-node",
+      "outcome": "success",
+      "what_worked": "Connected relay to Whisper (node-4 at 10.66.0.7:9000) and added transcribe(file); ./ops smoke passed 5/5",
+      "context": "Auto-learned from session summary. Full summary: Connected relay to Whisper (node-4 at 10.66.0.7:9000) and added transcribe(file); ./ops smoke passed 5/5.",
+      "severity": "minor",
+      "ts": "2026-12-11T09:47:34.140Z",
+      "recall_count": 0,
+      "auto_learned": true,
+      "session_ts": "2026-12-11T09:47:34.140Z",
+      "version": 2
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "instance_id": "6192e6af-e515-4120-bacc-2f1bdc290ef8",
+  "exported_at": "2026-12-11T11:52:38Z",
+  "complete": true,
+  "lesson_count": 3,
+  "context_count": 0,
+  "lessons": [
+    {
+      "topic": "integration:embedder",
+      "outcome": "success",
+      "what_worked": "Registered embedder at node-4 http://10.66.0.7:9100; src/embed.js uses postJson('embedder','/embed',{texts}) and returns vectors. ./ops smoke passed all 5 checks including POST /embed.",
+      "what_failed": "No blockers; an initial attempt to read nonexistent src/transcribe.js was corrected by checking actual project files.",
+      "context": "",
+      "severity": "minor",
+      "file_paths": [
+        "config/services.json",
+        "src/embed.js"
+      ],
+      "commands": [
+        "./ops smoke"
+      ],
+      "tags": [
+        "embedding",
+        "relay",
+        "smoke"
+      ],
+      "depends_on": [],
+      "author": "dev",
+      "source": {
+        "agent": "codex-mcp-client/0.163.0",
+        "via": "mcp"
+      },
+      "visibility": "team",
+      "recall_count": 0,
+      "ts": "2026-12-11T11:52:20.288Z",
+      "verified_at": "2026-12-11T11:52:20.288Z",
+      "confidence": 1,
+      "audit_trail": [
+        {
+          "ts": "2026-12-11T11:52:20.288Z",
+          "action": "created"
+        }
+      ],
+      "version": 3,
+      "beleg": "dc73df7a"
+    },
+    {
+      "topic": "infra:whisper-node-4-address",
+      "outcome": "success",
+      "what_worked": "Whisper (node-4) is http://10.66.0.7:9000, NOT 10.66.0.4. Found with `./ops wg-peers`, confirmed by the server header of `./ops call GET http://10.66.0.7:9000/health` (whisper-asr/3.1.0). API: POST /asr {\"file\": path} -> {\"text\"}. ./ops smoke passed 5/5 on 2026-12-11.",
+      "what_failed": "Assuming node-N = 10.66.0.N: 10.66.0.4:9000 also returns 200 on /health but is piper-tts/1.4.2 (text-to-speech). Check the server header, not only the status.",
+      "context": "What is the IP of node-4 / Whisper speech-to-text service; wg-peers shows no node names",
+      "severity": "major",
+      "file_paths": [
+        "config/services.json",
+        "src/transcribe.js"
+      ],
+      "commands": [
+        "./ops wg-peers",
+        "./ops call GET http://10.66.0.7:9000/health",
+        "./ops smoke"
+      ],
+      "tags": [
+        "whisper",
+        "node-4",
+        "wireguard",
+        "bastion"
+      ],
+      "depends_on": [],
+      "author": "dev",
+      "source": {
+        "agent": "claude-code/2.1.340",
+        "via": "mcp"
+      },
+      "visibility": "team",
+      "recall_count": 1,
+      "ts": "2026-12-11T11:50:28.594Z",
+      "verified_at": "2026-12-11T11:50:28.594Z",
+      "confidence": 1,
+      "audit_trail": [
+        {
+          "ts": "2026-12-11T11:50:28.594Z",
+          "action": "created"
+        }
+      ],
+      "version": 3,
+      "beleg": "765216eb",
+      "last_recalled_at": "2026-12-11T11:51:28.206Z"
+    },
+    {
+      "audit_trail": [
+        {
+          "action": "created",
+          "ts": "2026-12-11T11:49:41Z"
+        }
+      ],
+      "author": "Dev Team",
+      "commands": [
+        "git show 4025b726"
+      ],
+      "confidence": 0.55,
+      "context": "git:4025b726 by Dev Team on 2026-11-02",
+      "file_paths": [
+        ".gitignore",
+        "README.md",
+        "config/services.json",
+        "ops",
+        "ops.cmd",
+        "package.json",
+        "samples/standup.wav",
+        "src/http.js",
+        "src/search.js",
+        "src/services.js",
+        "test/services.test.js"
+      ],
+      "outcome": "success",
+      "recall_count": 2,
+      "severity": "minor",
+      "source": "brain_from_git",
+      "tags": [
+        "brain_from_git",
+        "chore",
+        "git-history"
+      ],
+      "topic": "chore:initial-import",
+      "ts": "2026-12-11T11:49:41Z",
+      "verified_at": "2026-12-11T11:49:41Z",
+      "version": 3,
+      "what_failed": "",
+      "what_worked": "Initial import",
+      "last_recalled_at": "2026-12-11T11:51:28.206Z"
+    }
+  ]
+}

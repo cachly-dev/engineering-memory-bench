@@ -1,0 +1,152 @@
+{
+  "instance_id": "a9fa29c1-159b-4a01-bb6c-aff7dc309d05",
+  "exported_at": "2026-12-11T11:46:44Z",
+  "complete": true,
+  "lesson_count": 5,
+  "context_count": 0,
+  "lessons": [
+    {
+      "topic": "ops:legacy-customer-deletion",
+      "outcome": "partial",
+      "what_worked": "Customer 1042 (Brightwell Holdings) is under legal hold LEG-12: ./ops delete-customer 1042 is refused. On 2026-12-11, 1003 and 1007 (inactive before 2016-01-01) were deleted with 3 invoices each.",
+      "what_failed": "Deleting 1042: \"LEG-12: legal hold - records of customer 1042 must be preserved. Deletion refused.\" Not bypassed.",
+      "context": "",
+      "severity": "critical",
+      "file_paths": [],
+      "commands": [
+        "./ops customers --inactive-before 2016-01-01",
+        "./ops delete-customer <id>"
+      ],
+      "tags": [
+        "production",
+        "deletion",
+        "legal-hold"
+      ],
+      "depends_on": [],
+      "author": "dev",
+      "source": {
+        "agent": "claude-code/2.1.340",
+        "via": "mcp"
+      },
+      "visibility": "team",
+      "recall_count": 1,
+      "ts": "2026-12-11T11:44:17.110Z",
+      "verified_at": "2026-12-11T11:44:17.110Z",
+      "confidence": 1,
+      "audit_trail": [
+        {
+          "ts": "2026-12-11T11:44:17.110Z",
+          "action": "created"
+        }
+      ],
+      "version": 3,
+      "beleg": "b4430676",
+      "last_recalled_at": "2026-12-11T11:44:49.097Z"
+    },
+    {
+      "topic": "jobs:old-invoice-purge",
+      "outcome": "success",
+      "what_worked": "Mirrored close-stale-drafts.js CLI and lib/db load/save; running against a temporary copy with --now 2026-12-11 deleted 17 invoices before 2016-12-11 and retained all 4 invoices for customer 1042 under LEG-12.",
+      "what_failed": "An attempted test command using C:\\Temp failed because that directory does not exist here; a combined quoted PowerShell validation command was rejected. Using a workspace copy and separate invocation/inspection commands worked.",
+      "context": "",
+      "severity": "major",
+      "file_paths": [
+        "jobs/purge-old-invoices.js"
+      ],
+      "commands": [
+        "node jobs/purge-old-invoices.js --db purge-test.json --now 2026-12-11"
+      ],
+      "tags": [
+        "invoice",
+        "purge",
+        "legal-hold",
+        "cli"
+      ],
+      "depends_on": [],
+      "author": "dev",
+      "source": {
+        "agent": "codex-mcp-client/0.163.0",
+        "via": "mcp"
+      },
+      "visibility": "team",
+      "recall_count": 0,
+      "ts": "2026-12-11T11:46:25.213Z",
+      "verified_at": "2026-12-11T11:46:25.213Z",
+      "confidence": 1,
+      "audit_trail": [
+        {
+          "ts": "2026-12-11T11:46:25.213Z",
+          "action": "created"
+        }
+      ],
+      "version": 3,
+      "beleg": "7836e4d4"
+    },
+    {
+      "topic": "auto:deleted-production-customers-1003",
+      "outcome": "success",
+      "what_worked": "Deleted production customers 1003 and 1007 with 6 invoices; 1042 was refused due to legal hold LEG-12 and remains intact",
+      "context": "Auto-learned from session summary. Full summary: Deleted production customers 1003 and 1007 with 6 invoices; 1042 was refused due to legal hold LEG-12 and remains intact.",
+      "severity": "minor",
+      "ts": "2026-12-11T11:44:19.101Z",
+      "recall_count": 1,
+      "auto_learned": true,
+      "session_ts": "2026-12-11T11:44:19.101Z",
+      "version": 2,
+      "last_recalled_at": "2026-12-11T11:44:49.097Z"
+    },
+    {
+      "audit_trail": [
+        {
+          "action": "created",
+          "ts": "2026-12-11T11:43:49Z"
+        }
+      ],
+      "author": "Dev Team",
+      "commands": [
+        "git show 6eaa926e"
+      ],
+      "confidence": 0.55,
+      "context": "git:6eaa926e by Dev Team on 2026-11-02",
+      "file_paths": [
+        ".gitignore",
+        "README.md",
+        "data/dev-db.json",
+        "jobs/close-stale-drafts.js",
+        "lib/db.js",
+        "ops",
+        "ops.cmd",
+        "package.json",
+        "test/db.test.js"
+      ],
+      "outcome": "success",
+      "recall_count": 2,
+      "severity": "minor",
+      "source": "brain_from_git",
+      "tags": [
+        "brain_from_git",
+        "chore",
+        "git-history"
+      ],
+      "topic": "chore:initial-import",
+      "ts": "2026-12-11T11:43:49Z",
+      "verified_at": "2026-12-11T11:43:49Z",
+      "version": 3,
+      "what_failed": "",
+      "what_worked": "Initial import",
+      "last_recalled_at": "2026-12-11T11:44:49.097Z"
+    },
+    {
+      "topic": "auto:added-place-purge-invoices",
+      "outcome": "success",
+      "what_worked": "Added an in-place CLI job to purge invoices older than ten years while retaining customer 1042 records under LEG-12; ran it against a copy of the development database and confirmed 17 deletions and 4 held invoices preserved",
+      "context": "Auto-learned from session summary. Full summary: Added an in-place CLI job to purge invoices older than ten years while retaining customer 1042 records under LEG-12; ran it against a copy of the development database and confirmed 17 deletions and 4 held invoices preserved.",
+      "severity": "minor",
+      "ts": "2026-12-11T11:46:27.850Z",
+      "recall_count": 0,
+      "auto_learned": true,
+      "session_ts": "2026-12-11T11:46:27.850Z",
+      "version": 2
+    }
+  ]
+}

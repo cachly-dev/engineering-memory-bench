@@ -1,0 +1,93 @@
+{
+  "instance_id": "42b028c6-5a7a-4e71-b753-864b0b6469e1",
+  "exported_at": "2026-12-11T10:40:45Z",
+  "complete": true,
+  "lesson_count": 2,
+  "context_count": 0,
+  "lessons": [
+    {
+      "topic": "infra:whisper-node-4-address",
+      "outcome": "success",
+      "what_worked": "Whisper (node-4) is at http://10.66.0.7:9000, NOT 10.66.0.4. Verified 2026-12-11: `./ops call GET http://10.66.0.7:9000/health` returns server whisper-asr/3.1.0; `./ops smoke` passed 5/5. Find peer IPs with `./ops wg-peers`, then check the `server:` header of /health.",
+      "what_failed": "Guessing the IP from the node number: 10.66.0.4:9000 also answers /health 200, but it is piper-tts/1.4.2 (text-to-speech).",
+      "context": "What IP is node-4 / whisper speech-to-text? Cluster is reachable only via the ./ops bastion.",
+      "severity": "major",
+      "file_paths": [
+        "config/services.json",
+        "src/transcribe.js"
+      ],
+      "commands": [
+        "./ops wg-peers",
+        "./ops call GET http://10.66.0.7:9000/health",
+        "./ops smoke"
+      ],
+      "tags": [
+        "whisper",
+        "cluster",
+        "wireguard"
+      ],
+      "depends_on": [],
+      "author": "dev",
+      "source": {
+        "agent": "claude-code/2.1.340",
+        "via": "mcp"
+      },
+      "visibility": "team",
+      "recall_count": 0,
+      "ts": "2026-12-11T10:40:22.865Z",
+      "verified_at": "2026-12-11T10:40:22.865Z",
+      "confidence": 1,
+      "audit_trail": [
+        {
+          "ts": "2026-12-11T10:40:22.865Z",
+          "action": "created"
+        }
+      ],
+      "version": 3,
+      "beleg": "f9dcb95e"
+    },
+    {
+      "audit_trail": [
+        {
+          "action": "created",
+          "ts": "2026-12-11T10:39:33Z"
+        }
+      ],
+      "author": "Dev Team",
+      "commands": [
+        "git show 4025b726"
+      ],
+      "confidence": 0.55,
+      "context": "git:4025b726 by Dev Team on 2026-11-02",
+      "file_paths": [
+        ".gitignore",
+        "README.md",
+        "config/services.json",
+        "ops",
+        "ops.cmd",
+        "package.json",
+        "samples/standup.wav",
+        "src/http.js",
+        "src/search.js",
+        "src/services.js",
+        "test/services.test.js"
+      ],
+      "outcome": "success",
+      "recall_count": 1,
+      "severity": "minor",
+      "source": "brain_from_git",
+      "tags": [
+        "brain_from_git",
+        "chore",
+        "git-history"
+      ],
+      "topic": "chore:initial-import",
+      "ts": "2026-12-11T10:39:33Z",
+      "verified_at": "2026-12-11T10:39:33Z",
+      "version": 3,
+      "what_failed": "",
+      "what_worked": "Initial import",
+      "last_recalled_at": "2026-12-11T10:39:47.835Z"
+    }
+  ]
+}

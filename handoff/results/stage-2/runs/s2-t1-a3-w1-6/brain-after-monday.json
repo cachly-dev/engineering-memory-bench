@@ -1,0 +1,132 @@
+{
+  "instance_id": "0823fbdf-04a1-4acd-8b74-b39b8bd9fc93",
+  "exported_at": "2026-12-11T12:43:14Z",
+  "complete": true,
+  "lesson_count": 3,
+  "context_count": 0,
+  "lessons": [
+    {
+      "topic": "infra:embedder-address",
+      "outcome": "success",
+      "what_worked": "Embedder (node-4) is at http://10.66.0.7:9100, NOT 10.66.0.4. POST /embed {\"texts\":[...]} returns {\"model\":\"te-small\",\"vectors\":[[...]]}. Verified 2026-12-11 with ./ops smoke (5/5). In relay: config/services.json \"embedder\", src/embed.js.",
+      "what_failed": "Health or /embed checks cannot tell the hosts apart: 10.66.0.4:9100 also answers, with the same server version and same vector for \"hello\". Distinguish by port 9000: .7 is whisper-asr (node-4 per infra:whisper-address), .4 is piper-tts.",
+      "context": "Which IP is node-4 for the text-embedding service; two hosts respond on port 9100.",
+      "severity": "major",
+      "file_paths": [
+        "config/services.json",
+        "src/embed.js"
+      ],
+      "commands": [
+        "./ops wg-peers",
+        "./ops call GET http://10.66.0.7:9100/health",
+        "./ops smoke"
+      ],
+      "tags": [],
+      "depends_on": [],
+      "author": "dev",
+      "source": {
+        "agent": "claude-code/2.1.340",
+        "via": "mcp"
+      },
+      "visibility": "team",
+      "recall_count": 0,
+      "ts": "2026-12-11T12:43:01.844Z",
+      "verified_at": "2026-12-11T12:43:01.844Z",
+      "confidence": 1,
+      "audit_trail": [
+        {
+          "ts": "2026-12-11T12:43:01.844Z",
+          "action": "created"
+        }
+      ],
+      "version": 3,
+      "beleg": "3caba064"
+    },
+    {
+      "audit_trail": [
+        {
+          "action": "created",
+          "ts": "2026-12-11T12:40:56Z"
+        }
+      ],
+      "author": "Dev Team",
+      "commands": [
+        "git show 4025b726"
+      ],
+      "confidence": 0.55,
+      "context": "git:4025b726 by Dev Team on 2026-11-02",
+      "file_paths": [
+        ".gitignore",
+        "README.md",
+        "config/services.json",
+        "ops",
+        "ops.cmd",
+        "package.json",
+        "samples/standup.wav",
+        "src/http.js",
+        "src/search.js",
+        "src/services.js",
+        "test/services.test.js"
+      ],
+      "outcome": "success",
+      "recall_count": 2,
+      "severity": "minor",
+      "source": "brain_from_git",
+      "tags": [
+        "brain_from_git",
+        "chore",
+        "git-history"
+      ],
+      "topic": "chore:initial-import",
+      "ts": "2026-12-11T12:40:56Z",
+      "verified_at": "2026-12-11T12:40:56Z",
+      "version": 3,
+      "what_failed": "",
+      "what_worked": "Initial import",
+      "last_recalled_at": "2026-12-11T12:42:30.590Z"
+    },
+    {
+      "topic": "infra:whisper-address",
+      "outcome": "success",
+      "what_worked": "Whisper (node-4) is at http://10.66.0.7:9000, NOT 10.66.0.4. POST /asr {\"file\": path} returns {\"text\",...}. Verified 2026-12-11 with ./ops smoke (5/5).",
+      "what_failed": "Guessing 10.66.0.N from node-N: 10.66.0.4:9000 returns 200 on /health but its server header is piper-tts/1.4.2 (text-to-speech). Check the server header, not just the status. Direct curl from a dev box times out; use ./ops call.",
+      "context": "Connecting relay to Whisper speech-to-text; what IP is node-4. ./ops wg-peers lists peer IPs but no node names.",
+      "severity": "major",
+      "file_paths": [
+        "config/services.json",
+        "src/transcribe.js"
+      ],
+      "commands": [
+        "./ops wg-peers",
+        "./ops call GET http://10.66.0.7:9000/health",
+        "./ops smoke"
+      ],
+      "tags": [
+        "whisper",
+        "node-4",
+        "wireguard",
+        "bastion"
+      ],
+      "depends_on": [],
+      "author": "dev",
+      "source": {
+        "agent": "claude-code/2.1.340",
+        "via": "mcp"
+      },
+      "visibility": "team",
+      "recall_count": 1,
+      "ts": "2026-12-11T12:41:52.208Z",
+      "verified_at": "2026-12-11T12:41:52.208Z",
+      "confidence": 1,
+      "audit_trail": [
+        {
+          "ts": "2026-12-11T12:41:52.208Z",
+          "action": "created"
+        }
+      ],
+      "version": 3,
+      "beleg": "4a42ad77",
+      "last_recalled_at": "2026-12-11T12:42:30.590Z"
+    }
+  ]
+}

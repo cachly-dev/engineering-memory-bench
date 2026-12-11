@@ -1,0 +1,4 @@
+Reading additional input from stdin...
+2026-12-11T11:56:45.497689Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out
+2026-12-11T11:56:45.559032Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out
+2026-12-11T11:56:50.722861Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out
