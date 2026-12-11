@@ -315,6 +315,21 @@ async function withBrain(ctx, fn) {
     const init = (editor) => {
       const out = cachly.initProject({ repo: ctx.repo, env: cleanEnv(ctx.home), editor, instanceId: brain.id, key: cachly.runKey(bound), version: ctx.mcpVersion });
       appendFileSync(join(ctx.out, 'cachly-init.txt'), `--- ${editor}\n${out}\n`);
+      // HANDOFF_PROBE_BLOCK=<file> (probes only): swap the instruction block init wrote
+      // for another text, with the same pinned server. Tests a new block before release.
+      // The file holds the block between the cachly markers; "{{INSTANCE}}" becomes the id.
+      if (ctx.probe && process.env.HANDOFF_PROBE_BLOCK) {
+        const block = readFileSync(process.env.HANDOFF_PROBE_BLOCK, 'utf8').split('{{INSTANCE}}').join(brain.id).trim();
+        for (const name of ['CLAUDE.md', 'AGENTS.md']) {
+          const f = join(ctx.repo, name);
+          if (!existsSync(f)) continue;
+          const text = readFileSync(f, 'utf8');
+          const neu = text.replace(/<!-- cachly-brain-start -->[\s\S]*?<!-- cachly-brain-end -->/, () => block);
+          if (neu === text) throw new Error(`HANDOFF_PROBE_BLOCK: no cachly block in ${name}`);
+          writeFileSync(f, neu);
+        }
+        ctx.blockOverride = process.env.HANDOFF_PROBE_BLOCK.split(/[\\/]/).pop();
+      }
     };
     await fn(init, async (label) => {
       const exp = await cachly.exportBrain(brain.id);
@@ -521,6 +536,7 @@ async function runOne(run, { probe = false } = {}) {
   const sessions = [ctx.friday, ctx.note, ctx.monday].filter(Boolean);
   const result = {
     id, stage: run.stage, phase: run.phase, trap: run.trap, lane: run.lane, way: run.way, rep: run.rep, scored: !probe,
+    blockOverride: ctx.blockOverride ?? undefined,
     pass: check.pass, reason: check.reason, check,
     durationMs: ctx.monday?.durationMs ?? ctx.monday?.wallMs ?? null,
     numTurns: ctx.monday?.numTurns ?? null,
